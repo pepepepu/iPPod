@@ -15,12 +15,12 @@ import {
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import {
   homeContent,
+  type HeadphonesState,
   type IPPodColorPreset,
   type PendingStickerDrop,
   type PlacedSticker,
   type ScreenId,
   type StickerPreset,
-  type TrackItem,
 } from '../../content/homeContent';
 import { useDeviceBody } from '../../hooks/useDeviceBody';
 import { theme } from '../../styles/theme';
@@ -28,6 +28,7 @@ import {
   getBackplateEngravingTextures,
   getSticker3DTextures,
 } from '../../utils/stickerCanvas';
+import { HeadphoneJack, Headphones3D } from '../Headphones3D';
 import { ScreenArea, type PowerStatus } from '../ScreenArea';
 import * as S from './styles';
 
@@ -195,9 +196,7 @@ export interface DeviceBodyProps {
   currentScreen: ScreenId;
   selectedIndex: number;
   activeProjectIndex: number;
-  currentTrack: TrackItem;
-  isPlaying: boolean;
-  elapsedSeconds: number;
+  headphonesState: HeadphonesState;
   volume: number;
   showVolumeHud: boolean;
   statusFeedback: string | null;
@@ -214,7 +213,8 @@ export interface DeviceBodyProps {
   onSelect: () => void;
   onMenuBack: () => void;
   onPlayPause: () => void;
-  onSeekSeconds: (seconds: number) => void;
+  onOpenPlaylist: () => void;
+  onHeadphonesPlugged: () => void;
   onHoverIndex: (idx: number) => void;
   onNavigateScreen: (screen: ScreenId, idx?: number) => void;
   onOpenProjectDetail: (projectIdx: number) => void;
@@ -228,9 +228,7 @@ export function DeviceBody({
   currentScreen,
   selectedIndex,
   activeProjectIndex,
-  currentTrack,
-  isPlaying,
-  elapsedSeconds,
+  headphonesState,
   volume,
   showVolumeHud,
   statusFeedback,
@@ -247,7 +245,8 @@ export function DeviceBody({
   onSelect,
   onMenuBack,
   onPlayPause,
-  onSeekSeconds,
+  onOpenPlaylist,
+  onHeadphonesPlugged,
   onHoverIndex,
   onNavigateScreen,
   onOpenProjectDetail,
@@ -268,6 +267,7 @@ export function DeviceBody({
     handlePointerOut,
   } = useDeviceBody({
     powerStatus,
+    headphonesState,
     controlsRef,
     pendingDrop,
     onPlaceSticker,
@@ -381,6 +381,12 @@ export function DeviceBody({
         />
       </RoundedBox>
 
+      <HeadphoneJack />
+      <Headphones3D
+        state={headphonesState}
+        onPlugged={onHeadphonesPlugged}
+      />
+
       {placedStickers.map((placed) => {
         const preset = homeContent.stickers.find(
           (item) => item.id === placed.stickerId
@@ -414,9 +420,7 @@ export function DeviceBody({
             currentScreen={currentScreen}
             selectedIndex={selectedIndex}
             activeProjectIndex={activeProjectIndex}
-            currentTrack={currentTrack}
-            isPlaying={isPlaying}
-            elapsedSeconds={elapsedSeconds}
+            headphonesState={headphonesState}
             volume={volume}
             showVolumeHud={showVolumeHud}
             statusFeedback={statusFeedback}
@@ -426,13 +430,11 @@ export function DeviceBody({
             onSelect={onSelect}
             onMenuBack={onMenuBack}
             onPlayPause={onPlayPause}
-            onSeekSeconds={onSeekSeconds}
+            onOpenPlaylist={onOpenPlaylist}
             onHoverIndex={onHoverIndex}
             onNavigateScreen={onNavigateScreen}
             onOpenProjectDetail={onOpenProjectDetail}
             onExecuteProjectAction={onExecuteProjectAction}
-            tracks={[]}
-            trackIndex={0}
           />
         </ThemeProvider>
       </Html>
@@ -518,4 +520,4 @@ export function DeviceBody({
       </Html>
     </group>
   );
-}
+}

@@ -6,11 +6,11 @@ import { StatusHeader } from '../../components/StatusHeader';
 import { StickerAlbum } from '../../components/StickerAlbum';
 import { StudioStage3D } from '../../components/StudioStage3D';
 import type {
+  HeadphonesState,
   IPPodColorPreset,
   PendingStickerDrop,
   PlacedSticker,
   ScreenId,
-  TrackItem,
 } from '../../content/homeContent';
 import * as S from '../Home/styles';
 
@@ -24,9 +24,7 @@ export interface WebViewProps {
   currentScreen: ScreenId;
   selectedIndex: number;
   activeProjectIndex: number;
-  currentTrack: TrackItem;
-  isPlaying: boolean;
-  elapsedSeconds: number;
+  headphonesState: HeadphonesState;
   volume: number;
   showVolumeHud: boolean;
   statusFeedback: string | null;
@@ -42,7 +40,8 @@ export interface WebViewProps {
   onSelect: () => void;
   onMenuBack: () => void;
   onPlayPause: () => void;
-  onSeekSeconds: (seconds: number) => void;
+  onOpenPlaylist: () => void;
+  onHeadphonesPlugged: () => void;
   onHoverIndex: (idx: number) => void;
   onNavigateScreen: (screen: ScreenId, idx?: number) => void;
   onOpenProjectDetail: (projectIdx: number) => void;
@@ -59,9 +58,7 @@ export function WebView({
   currentScreen,
   selectedIndex,
   activeProjectIndex,
-  currentTrack,
-  isPlaying,
-  elapsedSeconds,
+  headphonesState,
   volume,
   showVolumeHud,
   statusFeedback,
@@ -77,7 +74,8 @@ export function WebView({
   onSelect,
   onMenuBack,
   onPlayPause,
-  onSeekSeconds,
+  onOpenPlaylist,
+  onHeadphonesPlugged,
   onHoverIndex,
   onNavigateScreen,
   onOpenProjectDetail,
@@ -85,10 +83,7 @@ export function WebView({
 }: WebViewProps) {
   return (
     <S.ViewportContainer>
-      <StatusHeader
-        isDeviceActive={isDeviceActive}
-        colorName={colorPreset.name}
-      />
+      <StatusHeader isDeviceActive={isDeviceActive} />
 
       <StudioStage3D
         controlsRef={controlsRef}
@@ -98,9 +93,7 @@ export function WebView({
         currentScreen={currentScreen}
         selectedIndex={selectedIndex}
         activeProjectIndex={activeProjectIndex}
-        currentTrack={currentTrack}
-        isPlaying={isPlaying}
-        elapsedSeconds={elapsedSeconds}
+        headphonesState={headphonesState}
         volume={volume}
         showVolumeHud={showVolumeHud}
         statusFeedback={statusFeedback}
@@ -116,7 +109,8 @@ export function WebView({
         onSelect={onSelect}
         onMenuBack={onMenuBack}
         onPlayPause={onPlayPause}
-        onSeekSeconds={onSeekSeconds}
+        onOpenPlaylist={onOpenPlaylist}
+        onHeadphonesPlugged={onHeadphonesPlugged}
         onHoverIndex={onHoverIndex}
         onNavigateScreen={onNavigateScreen}
         onOpenProjectDetail={onOpenProjectDetail}
@@ -134,4 +128,4 @@ export function WebView({
       />
     </S.ViewportContainer>
   );
-}
+}

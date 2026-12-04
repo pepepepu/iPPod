@@ -1,6 +1,7 @@
 import { aboutContent } from './sections/aboutContent';
 import { contactContent } from './sections/contactContent';
 import {
+  SPOTIFY_PLAYLIST_URL,
   colorPresetsContent,
   deviceInfoContent,
   mainMenuContent,
@@ -10,11 +11,11 @@ import {
   projectsContent,
 } from './sections/projectsContent';
 import { stickersContent } from './sections/stickersContent';
-import { tracksContent } from './sections/tracksContent';
 import { whatIDoContent } from './sections/whatIDoContent';
 
 export type {
   ContactLinkItem,
+  HeadphonesState,
   IPPodColorPreset,
   MainMenuItem,
   PendingStickerDrop,
@@ -26,7 +27,7 @@ export type {
   TrackItem
 } from './types';
 
-export { getProjectDetailActions };
+export { SPOTIFY_PLAYLIST_URL, getProjectDetailActions };
 
 export const homeContent = {
   ...deviceInfoContent,
@@ -36,6 +37,5 @@ export const homeContent = {
   about: aboutContent,
   whatIDo: whatIDoContent,
   projects: projectsContent,
-  tracks: tracksContent,
   contact: contactContent,
 };

@@ -4,7 +4,7 @@ export type ScreenId =
   | 'skills'
   | 'projects'
   | 'project-detail'
-  | 'now-playing'
+  | 'playlist'
   | 'contact';
 
 export interface IPPodColorPreset {
@@ -96,3 +96,5 @@ export interface MainMenuItem {
   y2kGradient: string;
   badge: string;
 }
+
+export type HeadphonesState = 'idle' | 'plugging' | 'plugged';

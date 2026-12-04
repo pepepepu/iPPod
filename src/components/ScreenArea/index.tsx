@@ -1,20 +1,16 @@
 import { useEffect, useRef } from 'react';
-import {
-  BsFillPlayFill,
-  BsPauseFill,
-  BsVolumeUpFill,
-} from 'react-icons/bs';
+import { BsHeadphones, BsVolumeUpFill } from 'react-icons/bs';
 import {
   homeContent,
+  type HeadphonesState,
   type ScreenId,
-  type TrackItem,
 } from '../../content/homeContent';
 import { HomeScreen } from '../ScreenContent/01-home';
 import { AboutScreen } from '../ScreenContent/02-about';
 import { SkillsScreen } from '../ScreenContent/03-skills';
 import { ProjectsScreen } from '../ScreenContent/04-projects';
 import { ProjectDetailScreen } from '../ScreenContent/05-project-detail';
-import { NowPlayingScreen } from '../ScreenContent/06-now-playing';
+import { PlaylistScreen } from '../ScreenContent/06-playlist';
 import { ContactScreen } from '../ScreenContent/07-contact';
 import * as S from './styles';
 
@@ -26,10 +22,7 @@ export interface ScreenAreaProps {
   currentScreen: ScreenId;
   selectedIndex: number;
   activeProjectIndex: number;
-  tracks: TrackItem[];
-  trackIndex: number;
-  isPlaying: boolean;
-  elapsedSeconds: number;
+  headphonesState: HeadphonesState;
   volume: number;
   showVolumeHud: boolean;
   statusFeedback: string | null;
@@ -39,7 +32,7 @@ export interface ScreenAreaProps {
   onSelect: () => void;
   onMenuBack: () => void;
   onPlayPause: () => void;
-  onSeekSeconds?: (seconds: number) => void;
+  onOpenPlaylist: () => void;
   onHoverIndex: (index: number) => void;
   onNavigateScreen: (screen: ScreenId, index?: number) => void;
   onOpenProjectDetail: (projectIdx: number) => void;
@@ -52,9 +45,7 @@ export function ScreenArea({
   currentScreen,
   selectedIndex,
   activeProjectIndex,
-  currentTrack,
-  isPlaying,
-  elapsedSeconds,
+  headphonesState,
   volume,
   showVolumeHud,
   statusFeedback,
@@ -64,12 +55,12 @@ export function ScreenArea({
   onSelect,
   onMenuBack,
   onPlayPause,
-  onSeekSeconds,
+  onOpenPlaylist,
   onHoverIndex,
   onNavigateScreen,
   onOpenProjectDetail,
   onExecuteProjectAction,
-}: ScreenAreaProps & { currentTrack: TrackItem }) {
+}: ScreenAreaProps) {
   const listContainerRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -97,8 +88,8 @@ export function ScreenArea({
         return `Meus Projetos (${homeContent.projects.length})`;
       case 'project-detail':
         return homeContent.projects[activeProjectIndex]?.title || 'Projeto';
-      case 'now-playing':
-        return 'Tocando Agora';
+      case 'playlist':
+        return 'Minha Playlist';
       case 'contact':
         return homeContent.contact.title;
     }
@@ -171,17 +162,12 @@ export function ScreenArea({
             onExecuteProjectAction={onExecuteProjectAction}
           />
         );
-      case 'now-playing':
+      case 'playlist':
         return (
-          <NowPlayingScreen
+          <PlaylistScreen
             isMobile={isMobile}
-            currentTrack={currentTrack}
-            elapsedSeconds={elapsedSeconds}
-            isPlaying={isPlaying}
-            onPlayPause={onPlayPause}
-            onPrev={onPrev}
-            onNext={onNext}
-            onSeekSeconds={onSeekSeconds}
+            headphonesState={headphonesState}
+            onOpenPlaylist={onOpenPlaylist}
           />
         );
       case 'contact':
@@ -202,7 +188,7 @@ export function ScreenArea({
       <S.StatusBar>
         <span>{getHeaderTitle()}</span>
         <S.StatusRight>
-          {isPlaying ? <BsFillPlayFill size={16} /> : <BsPauseFill size={16} />}
+          {headphonesState === 'plugged' && <BsHeadphones size={14} />}
           <S.BatteryIcon>
             <S.BatteryFill />
           </S.BatteryIcon>
@@ -230,11 +216,11 @@ export function ScreenArea({
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onPrev}>
             <S.FooterKeyBadge>|&lt;&lt;</S.FooterKeyBadge>
-            <span>{currentScreen === 'now-playing' ? '-3s' : 'Cima'}</span>
+            <span>Cima</span>
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onNext}>
             <S.FooterKeyBadge>&gt;&gt;|</S.FooterKeyBadge>
-            <span>{currentScreen === 'now-playing' ? '+3s' : 'Baixo'}</span>
+            <span>Baixo</span>
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onPlayPause}>
             <S.FooterKeyBadge>▶||</S.FooterKeyBadge>
@@ -257,11 +243,11 @@ export function ScreenArea({
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onPrev}>
             <S.FooterKeyBadge>↑</S.FooterKeyBadge>
-            <span>{currentScreen === 'now-playing' ? '-3s' : 'Cima'}</span>
+            <span>Cima</span>
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onNext}>
             <S.FooterKeyBadge>↓</S.FooterKeyBadge>
-            <span>{currentScreen === 'now-playing' ? '+3s' : 'Baixo'}</span>
+            <span>Baixo</span>
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onTogglePower}>
             <S.FooterKeyBadge>P</S.FooterKeyBadge>

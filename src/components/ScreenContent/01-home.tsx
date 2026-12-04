@@ -7,7 +7,7 @@ export interface HomeScreenProps {
   selectedIndex: number;
   listContainerRef: RefObject<HTMLUListElement | null>;
   onHoverIndex: (index: number) => void;
-  onNavigateScreen: (screenId: 'about' | 'skills' | 'projects' | 'now-playing' | 'contact', index?: number) => void;
+  onNavigateScreen: (screenId: 'about' | 'skills' | 'projects' | 'playlist' | 'contact', index?: number) => void;
 }
 
 export function HomeScreen({

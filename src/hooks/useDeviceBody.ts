@@ -12,12 +12,14 @@ import { Raycaster, Vector2, type Group, type Mesh } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PowerStatus } from '../components/ScreenArea';
 import type {
+  HeadphonesState,
   PendingStickerDrop,
   PlacedSticker,
 } from '../content/homeContent';
 
 export interface UseDeviceBodyParams {
   powerStatus: PowerStatus;
+  headphonesState: HeadphonesState;
   controlsRef: RefObject<OrbitControlsImpl | null>;
   pendingDrop: PendingStickerDrop | null;
   onPlaceSticker: (sticker: PlacedSticker) => void;
@@ -28,6 +30,7 @@ export interface UseDeviceBodyParams {
 
 export function useDeviceBody({
   powerStatus,
+  headphonesState,
   controlsRef,
   pendingDrop,
   onPlaceSticker,
@@ -43,6 +46,9 @@ export function useDeviceBody({
   const [isFrontFacing, setIsFrontFacing] = useState(true);
   const { camera, gl } = useThree();
   const isActive = powerStatus !== 'off';
+  // Enquanto o fone é plugado, o iPPod dá zoom out (mesma pose de desligado)
+  // para mostrar a entrada P2; ao terminar, volta ao zoom normal.
+  const isShowcase = isActive && headphonesState === 'plugging';
 
   useFrame(() => {
     if (!ipodGroupRef.current) return;
@@ -157,7 +163,29 @@ export function useDeviceBody({
       },
     });
 
-    if (isActive) {
+    if (isShowcase) {
+      gsap.to(ipodGroupRef.current.scale, {
+        x: 0.76,
+        y: 0.76,
+        z: 0.76,
+        duration: 0.85,
+        ease: 'power3.inOut',
+      });
+      gsap.to(ipodGroupRef.current.position, {
+        x: 0,
+        y: 0,
+        z: 0,
+        duration: 0.85,
+        ease: 'power3.inOut',
+      });
+      gsap.to(ipodGroupRef.current.rotation, {
+        x: 0,
+        y: 0,
+        z: 0,
+        duration: 0.85,
+        ease: 'power3.inOut',
+      });
+    } else if (isActive) {
       gsap.to(ipodGroupRef.current.scale, {
         x: 1.55,
         y: 1.55,
@@ -202,7 +230,7 @@ export function useDeviceBody({
         ease: 'power3.inOut',
       });
     }
-  }, [isActive, camera, controlsRef]);
+  }, [isActive, isShowcase, camera, controlsRef]);
 
   const handleWheelScroll = (event: WheelEvent<HTMLDivElement>) => {
     if (powerStatus !== 'on') return;
@@ -273,4 +301,4 @@ export function useDeviceBody({
     handlePointerOver,
     handlePointerOut,
   };
-}
+}
