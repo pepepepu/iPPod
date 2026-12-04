@@ -2,10 +2,10 @@ import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
 import { MobileClickWheel } from '../../components/MobileClickWheel';
 import { ScreenArea, type PowerStatus } from '../../components/ScreenArea';
 import type {
+  HeadphonesState,
   IPPodColorPreset,
   PlacedSticker,
   ScreenId,
-  TrackItem,
 } from '../../content/homeContent';
 import { getStickerDataUrl } from '../../utils/stickerCanvas';
 import * as S from '../Home/styles';
@@ -19,9 +19,7 @@ export interface MobileViewProps {
   currentScreen: ScreenId;
   selectedIndex: number;
   activeProjectIndex: number;
-  currentTrack: TrackItem;
-  isPlaying: boolean;
-  elapsedSeconds: number;
+  headphonesState: HeadphonesState;
   volume: number;
   showVolumeHud: boolean;
   statusFeedback: string | null;
@@ -31,7 +29,7 @@ export interface MobileViewProps {
   onSelect: () => void;
   onMenuBack: () => void;
   onPlayPause: () => void;
-  onSeekSeconds: (seconds: number) => void;
+  onOpenPlaylist: () => void;
   onHoverIndex: (idx: number) => void;
   onNavigateScreen: (screen: ScreenId, idx?: number) => void;
   onOpenProjectDetail: (projectIdx: number) => void;
@@ -50,9 +48,7 @@ export function MobileView({
   currentScreen,
   selectedIndex,
   activeProjectIndex,
-  currentTrack,
-  isPlaying,
-  elapsedSeconds,
+  headphonesState,
   volume,
   showVolumeHud,
   statusFeedback,
@@ -62,7 +58,7 @@ export function MobileView({
   onSelect,
   onMenuBack,
   onPlayPause,
-  onSeekSeconds,
+  onOpenPlaylist,
   onHoverIndex,
   onNavigateScreen,
   onOpenProjectDetail,
@@ -113,9 +109,7 @@ export function MobileView({
             currentScreen={currentScreen}
             selectedIndex={selectedIndex}
             activeProjectIndex={activeProjectIndex}
-            currentTrack={currentTrack}
-            isPlaying={isPlaying}
-            elapsedSeconds={elapsedSeconds}
+            headphonesState={headphonesState}
             volume={volume}
             showVolumeHud={showVolumeHud}
             statusFeedback={statusFeedback}
@@ -125,13 +119,11 @@ export function MobileView({
             onSelect={onSelect}
             onMenuBack={onMenuBack}
             onPlayPause={onPlayPause}
-            onSeekSeconds={onSeekSeconds}
+            onOpenPlaylist={onOpenPlaylist}
             onHoverIndex={onHoverIndex}
             onNavigateScreen={onNavigateScreen}
             onOpenProjectDetail={onOpenProjectDetail}
             onExecuteProjectAction={onExecuteProjectAction}
-            tracks={[]}
-            trackIndex={0}
           />
         </S.MobileScreenInnerWrap>
       </S.MobileScreenBezel>

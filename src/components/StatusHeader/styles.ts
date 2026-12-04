@@ -25,3 +25,15 @@ export const StatusDot = styled.span<{ $isOn: boolean }>`
     ${({ $isOn }) =>
     $isOn ? 'rgba(57, 255, 20, 0.8)' : 'rgba(239, 68, 68, 0.6)'};
 `;
+export const TopRightCredit = styled.span`
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  font-family: ${theme.fonts.display};
+  font-size: 0.76rem;
+  letter-spacing: 2px;
+  color: #3a4250;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+`;

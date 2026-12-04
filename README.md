@@ -31,7 +31,8 @@ Quando desligado no Desktop, o **iPPod** flutua em um estúdio 3D onde pode ser 
   * **Desktop:** Cartela interativa estilo anos 2000 ancorada no canto inferior esquerdo. Ao puxar um adesivo (*peel-off*), você pode arrastá-lo e colá-lo em qualquer parte livre da frente, traseira ou borda da tela. A malha 3D (`FoldedStickerMesh`) calcula a curvatura do chassi para dobrar o adesivo nas quinas sem nunca invadir o vidro do visor LCD, utilizando `<meshPhysicalMaterial>` com iridescência e verniz (*clearcoat*).
   * **Mobile:** No primeiro acesso mobile, o sistema sorteia automaticamente um preset de cor e gera uma colagem procedural exclusiva de adesivos ao redor da *Click Wheel* e na moldura da tela, salvando a identidade única do aparelho no `localStorage`.
 * **6 Acabamentos Metálicos (`ColorPicker`):** Troca instantânea de chassi com persistência local entre *Cinza Espacial*, *Prata Clássico*, *Azul Metálico*, *Verde Y2K*, *Rosa Cyber* e *Vermelho Special*.
-* **Live Sync Musical (`Last.fm` + `iTunes Preview API`):** A tela **Tocando Agora** sincroniza em tempo real o que estou escutando no Spotify via **Last.fm** e encadeia uma busca automática na API da **Apple Music / iTunes** para reproduzir a prévia real de 30 segundos da faixa (com sintetizador *Web Audio API* nativo de fallback), permitindo avançar, retroceder e pausar o áudio direto pela *Click Wheel* ou pelos botões em tela.
+* **Minha Playlist + Entrada P2 (`Headphones3D`):** Ao abrir **Minha Playlist** no Desktop, o iPPod recua com um *zoom out*, um plugue P2 estilo EarPods (modelado proceduralmente, com ponta TRRS cromada) sobe de baixo da tela e encaixa com um clique na entrada de fone perto do canto inferior direito. Em seguida o aparelho volta com *zoom in* já na tela da playlist, de onde o visitante escolhe se quer abrir minha playlist no **Spotify**. O cabo continua plugado e pendurado enquanto se navega pelos menus, e até com o iPPod desligado. No Mobile, a tela abre direto com o botão do Spotify.
+* **Barra de Status do Estúdio (`StatusHeader`):** Dica contextual no canto superior esquerdo (*Clique em [P] para ligar* / *Use as setas para navegar*) e assinatura *Powered by Pedro Paulo* no canto superior direito.
 * **Dual View Responsiva (`WebView` & `MobileView`):** Palco WebGL 3D completo no Desktop e versão *Full-Bleed Virtual Device* no Mobile com suporte a gestos circulares de toque na *Click Wheel*.
 
 ---
@@ -41,10 +42,10 @@ Quando desligado no Desktop, o **iPPod** flutua em um estúdio 3D onde pode ser 
 | Ação | Atalho de Teclado (Desktop) | Click Wheel / Hardware |
 | :--- | :---: | :---: |
 | **Ligar / Desligar Sistema** | `Tecla P` | Botão superior direito do chassi / Centro (quando desligado) |
-| **Navegar na Lista / Scrubbing (`-3s` / `+3s`)** | `↑` / `↓` | Girar a Click Wheel (ou botões `\|<<` e `>>\|`) |
-| **Selecionar / Abrir Item** | `→` ou `Enter` | Botão Central da Click Wheel |
+| **Navegar na Lista** | `↑` / `↓` | Girar a Click Wheel (ou botões `\|<<` e `>>\|`) |
+| **Selecionar / Abrir Item** (em *Minha Playlist*, abre o Spotify) | `→` ou `Enter` | Botão Central da Click Wheel |
 | **Voltar ao Menu Anterior** | `←`, `Backspace` ou `Esc` | Botão `MENU` (topo da Click Wheel) |
-| **Play / Pause da Prévia Musical** | `Espaço` | Botão `▶\|\|` (base da Click Wheel) |
+| **Abrir a Playlist no Spotify** (na tela *Minha Playlist*) | `Espaço` | Botão `▶\|\|` (base da Click Wheel) |
 | **Volume (`+10%` / `-10%`)** | — | Botões laterais esquerdos do chassi 3D |
 
 ---
@@ -71,7 +72,7 @@ Quando desligado no Desktop, o **iPPod** flutua em um estúdio 3D onde pode ser 
 * **3D & Shaders:** Three.js + React Three Fiber (`@react-three/fiber`) + Drei (`@react-three/drei`)
 * **Motion & Física de Câmera:** GSAP (GreenSock)
 * **Estilização:** Styled Components + Design Tokens Y2K (`Orbitron`, `VT323`, `Tahoma`)
-* **Áudio & Integrações:** Last.fm Scrobbler API + iTunes Search API + HTML5 Audio / Web Audio API
+* **Integrações:** Link para playlist no Spotify (sem APIs externas ou chaves)
 * **Persistência:** Web Storage API (`localStorage` isolado por plataforma)
 
 ---
@@ -83,19 +84,20 @@ src/
 ├── components/
 │   ├── ColorPicker/         # Seletor de cores metálicas do chassi
 │   ├── DeviceBody/          # Malha 3D do iPPod, botões físicos e FoldedStickerMesh
+│   ├── Headphones3D/        # Entrada P2, plugue estilo EarPods e cabo pendurado (animação GSAP)
 │   ├── MobileClickWheel/    # Click Wheel tátil 2D e adesivos na view mobile
 │   ├── ScreenArea/          # Moldura LCD, barra de status, HUD de volume e boot :P
-│   ├── ScreenContent/       # Telas internas (01-home a 07-contact)
-│   ├── StatusHeader/        # Badge superior de status (ONLINE / OFFLINE)
+│   ├── ScreenContent/       # Telas internas (01-home a 07-contact, incluindo 06-playlist)
+│   ├── StatusHeader/        # Dica de status (esquerda) e "Powered by Pedro Paulo" (direita)
 │   ├── StickerAlbum/        # Cartela Y2K animada com drag-and-drop e peel-off
 │   └── StudioStage3D/       # Palco Three.js, iluminação Studio e OrbitControls
 ├── content/
-│   ├── sections/            # Dados modulares (device, about, skills, projects, stickers, tracks, contact)
+│   ├── sections/            # Dados modulares (device + link da playlist, about, skills, projects, stickers, contact)
 │   ├── homeContent.ts       # Agregador central de conteúdo
 │   └── types.ts             # Contratos e interfaces TypeScript
 ├── hooks/
-│   ├── useDeviceBody.ts     # Animações GSAP de câmera, Raycaster 3D de adesivos e giro da Wheel
-│   └── useHome.ts           # Estado global do iPPod, áudio HTML5, teclado e Last.fm polling
+│   ├── useDeviceBody.ts     # Animações GSAP de câmera (incl. zoom da Playlist), Raycaster de adesivos e giro da Wheel
+│   └── useHome.ts           # Estado global do iPPod, teclado e estado do fone (idle / plugging / plugged)
 ├── pages/
 │   ├── Home/                # Ponto de entrada e estilos base do viewport
 │   └── Views/               # Separação entre webView.tsx (3D) e mobileView.tsx (Virtual)
@@ -103,7 +105,6 @@ src/
 ├── styles/                  # Theme tokens, tipografia e CSS Reset
 └── utils/
     ├── colorStorage.ts      # Persistência de cor (manual no Desktop / sorteada no Mobile)
-    ├── lastFMServices.ts    # Integração Last.fm + prévia de áudio iTunes + fallback WAV synth
     ├── stickerCanvas.ts     # Geração procedural 2D/3D dos adesivos e relevo traseiro
     └── stickerStorage.ts    # Persistência e distribuição procedural de adesivos
 ```
@@ -119,13 +120,8 @@ src/
    npm install
    ```
 
-2. **Configure as variáveis de ambiente (opcional para sincronização ao vivo com o Last.fm):**
-   Crie um arquivo `.env` na raiz do projeto:
-   ```env
-   VITE_LASTFM_API_KEY=sua_api_key_do_lastfm
-   VITE_LASTFM_USERNAME=seu_usuario_do_lastfm
-   ```
-   *(Caso não sejam informadas, o iPPod utiliza automaticamente a faixa autoral de fallback com áudio sintetizado via Web Audio API).*
+2. **Configure o link da sua playlist (opcional):**
+   Em `src/content/sections/deviceContent.ts`, troque o valor de `SPOTIFY_PLAYLIST_URL` pelo link da playlist (*Spotify > Compartilhar > Copiar link da playlist*). Nenhuma variável de ambiente é necessária.
 
 3. **Inicie o servidor de desenvolvimento:**
    ```bash

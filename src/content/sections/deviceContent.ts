@@ -1,5 +1,10 @@
 import type { IPPodColorPreset, MainMenuItem } from '../types';
 
+// TODO: troque pelo link da sua playlist no Spotify
+// (Spotify > playlist > Compartilhar > Copiar link da playlist)
+export const SPOTIFY_PLAYLIST_URL =
+  'https://open.spotify.com/playlist/COLE_AQUI_O_ID_DA_PLAYLIST';
+
 export const deviceInfoContent = {
   deviceName: 'iPPod',
   storageInfo: '127GB',
@@ -91,13 +96,13 @@ export const mainMenuContent: MainMenuItem[] = [
     badge: '10 TRACKS',
   },
   {
-    id: 'now-playing',
-    label: 'Tocando Agora',
-    previewTitle: 'Spotify // Last.fm Sync',
-    previewSubtitle: 'O que está tocando nos meus fones em tempo real',
+    id: 'playlist',
+    label: 'Minha Playlist',
+    previewTitle: 'Spotify // Minha Playlist',
+    previewSubtitle: 'Pluga o fone e ouve o que anda tocando por aqui',
     y2kGradient:
-      'linear-gradient(135deg, #ff6b00 0%, #ff0055 55%, #1a002c 100%)',
-    badge: 'LIVE SYNC',
+      'linear-gradient(135deg, #1ed760 0%, #00b4d8 55%, #0b1a12 100%)',
+    badge: 'P2 • 3.5MM',
   },
   {
     id: 'contact',

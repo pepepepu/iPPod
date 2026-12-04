@@ -16,9 +16,7 @@ export function Home() {
     selectedIndex,
     setSelectedIndex,
     activeProjectIndex,
-    currentTrack,
-    isPlaying,
-    elapsedSeconds,
+    headphonesState,
     volume,
     showVolumeHud,
     statusFeedback,
@@ -30,7 +28,8 @@ export function Home() {
     handleTogglePower,
     handleVolumeUp,
     handleVolumeDown,
-    handleSeekSeconds,
+    openPlaylist,
+    handleHeadphonesPlugged,
     navigateToScreen,
     handleOpenProjectDetail,
     executeProjectAction,
@@ -55,9 +54,7 @@ export function Home() {
         currentScreen={currentScreen}
         selectedIndex={selectedIndex}
         activeProjectIndex={activeProjectIndex}
-        currentTrack={currentTrack}
-        isPlaying={isPlaying}
-        elapsedSeconds={elapsedSeconds}
+        headphonesState={headphonesState}
         volume={volume}
         showVolumeHud={showVolumeHud}
         statusFeedback={statusFeedback}
@@ -67,7 +64,7 @@ export function Home() {
         onSelect={handleSelect}
         onMenuBack={handleMenuBack}
         onPlayPause={handlePlayPause}
-        onSeekSeconds={handleSeekSeconds}
+        onOpenPlaylist={openPlaylist}
         onHoverIndex={setSelectedIndex}
         onNavigateScreen={navigateToScreen}
         onOpenProjectDetail={handleOpenProjectDetail}
@@ -90,9 +87,7 @@ export function Home() {
       currentScreen={currentScreen}
       selectedIndex={selectedIndex}
       activeProjectIndex={activeProjectIndex}
-      currentTrack={currentTrack}
-      isPlaying={isPlaying}
-      elapsedSeconds={elapsedSeconds}
+      headphonesState={headphonesState}
       volume={volume}
       showVolumeHud={showVolumeHud}
       statusFeedback={statusFeedback}
@@ -108,11 +103,12 @@ export function Home() {
       onSelect={handleSelect}
       onMenuBack={handleMenuBack}
       onPlayPause={handlePlayPause}
-      onSeekSeconds={handleSeekSeconds}
+      onOpenPlaylist={openPlaylist}
+      onHeadphonesPlugged={handleHeadphonesPlugged}
       onHoverIndex={setSelectedIndex}
       onNavigateScreen={navigateToScreen}
       onOpenProjectDetail={handleOpenProjectDetail}
       onExecuteProjectAction={executeProjectAction}
     />
   );
-}
+}

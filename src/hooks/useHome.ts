@@ -7,19 +7,19 @@ import {
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PowerStatus } from '../components/ScreenArea';
 import {
+  SPOTIFY_PLAYLIST_URL,
   getProjectDetailActions,
   homeContent,
+  type HeadphonesState,
   type IPPodColorPreset,
   type PendingStickerDrop,
   type PlacedSticker,
   type ScreenId,
-  type TrackItem,
 } from '../content/homeContent';
 import {
   getSavedColorPreset,
   saveColorPresetId,
 } from '../utils/colorStorage';
-import { fetchLastFmCurrentTrack } from '../utils/lastFMServices';
 import {
   getSavedStickers,
   savePlacedStickers,
@@ -31,7 +31,6 @@ export function useHome() {
   const lastMobileAngleRef = useRef<number | null>(null);
   const bootTimerRef = useRef<number | null>(null);
   const volumeTimerRef = useRef<number | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth <= 768 : false
@@ -53,88 +52,11 @@ export function useHome() {
   const [currentScreen, setCurrentScreen] = useState<ScreenId>('home');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-  const [currentTrack, setCurrentTrack] = useState<TrackItem>(() => ({
-    ...homeContent.tracks[0],
-    number: 'Faixa 01 de 01',
-    duration: 30,
-    isLiveNow: true,
-  }));
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [headphonesState, setHeadphonesState] =
+    useState<HeadphonesState>('idle');
   const [volume, setVolume] = useState(70);
   const [showVolumeHud, setShowVolumeHud] = useState(false);
   const [statusFeedback, setStatusFeedback] = useState<string | null>(null);
-
-  useEffect(() => {
-    const audio = new Audio();
-    audio.preload = 'auto';
-    audio.loop = true;
-    audio.volume = 0.7;
-
-    const handleTimeUpdate = () => {
-      setElapsedSeconds(Math.floor(audio.currentTime));
-    };
-
-    const handleLoadedMetadata = () => {
-      if (audio.duration && Number.isFinite(audio.duration)) {
-        const dur = Math.round(audio.duration);
-        setCurrentTrack((prev) =>
-          prev.duration === dur ? prev : { ...prev, duration: dur }
-        );
-      }
-    };
-
-    audio.addEventListener('timeupdate', handleTimeUpdate);
-    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
-    audioRef.current = audio;
-
-    return () => {
-      audio.pause();
-      audio.removeEventListener('timeupdate', handleTimeUpdate);
-      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      audioRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !currentTrack.previewUrl) return;
-
-    if (audio.src !== currentTrack.previewUrl) {
-      audio.src = currentTrack.previewUrl;
-      audio.currentTime = 0;
-      setElapsedSeconds(0);
-      if (powerStatus === 'on' && isPlaying) {
-        void audio.play().catch(() => {
-          setIsPlaying(false);
-        });
-      }
-    }
-  }, [currentTrack.previewUrl, powerStatus, isPlaying]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (powerStatus !== 'on') {
-      audio.pause();
-      return;
-    }
-
-    if (isPlaying && currentTrack.previewUrl) {
-      void audio.play().catch(() => {
-        setIsPlaying(false);
-      });
-    } else {
-      audio.pause();
-    }
-  }, [powerStatus, isPlaying, currentTrack.previewUrl]);
-
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = Math.max(0, Math.min(1, volume / 100));
-    }
-  }, [volume]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -149,38 +71,6 @@ export function useHome() {
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadLatestTrack = async () => {
-      const latest = await fetchLastFmCurrentTrack();
-      if (isMounted) {
-        setCurrentTrack((prev) => {
-          if (prev.title === latest.title && prev.artist === latest.artist) {
-            return {
-              ...prev,
-              coverUrl: latest.coverUrl || prev.coverUrl,
-              previewUrl: latest.previewUrl || prev.previewUrl,
-              trackUrl: latest.trackUrl || prev.trackUrl,
-            };
-          }
-          setElapsedSeconds(0);
-          return latest;
-        });
-      }
-    };
-
-    void loadLatestTrack();
-    const pollingInterval = window.setInterval(() => {
-      void loadLatestTrack();
-    }, 20000);
-
-    return () => {
-      isMounted = false;
-      window.clearInterval(pollingInterval);
-    };
   }, []);
 
   const clearBootTimer = () => {
@@ -205,7 +95,7 @@ export function useHome() {
           homeContent.projects[activeProjectIndex] || homeContent.projects[0];
         return getProjectDetailActions(proj).length;
       }
-      case 'now-playing':
+      case 'playlist':
         return 1;
       case 'contact':
         return homeContent.contact.links.length;
@@ -256,7 +146,13 @@ export function useHome() {
       handleTurnOnOnly();
     } else {
       clearBootTimer();
-      setIsPlaying(false);
+      // Se desligar no meio da animação, cancela; se já estiver plugado,
+      // o fone continua plugado (cabo pendurado) com o iPPod desligado.
+      setHeadphonesState((prev) => (prev === 'plugging' ? 'idle' : prev));
+      if (currentScreen === 'playlist') {
+        setCurrentScreen('home');
+        setSelectedIndex(0);
+      }
       setPowerStatus('off');
     }
   };
@@ -281,33 +177,38 @@ export function useHome() {
     triggerVolumeHud(Math.max(0, volume - 10));
   };
 
-  const handleSeekSeconds = (targetSeconds: number) => {
-    const clamped = Math.max(
-      0,
-      Math.min(currentTrack.duration - 1, targetSeconds)
-    );
-    setElapsedSeconds(clamped);
-    if (audioRef.current) {
-      audioRef.current.currentTime = clamped;
-    }
-  };
-
   const navigateToScreen = (nextScreen: ScreenId, initialIdx = 0) => {
     setCurrentScreen(nextScreen);
     setSelectedIndex(initialIdx);
     setStatusFeedback(null);
 
-    if (nextScreen === 'now-playing') {
-      setIsPlaying(true);
-      if (audioRef.current && currentTrack.previewUrl) {
-        if (audioRef.current.src !== currentTrack.previewUrl) {
-          audioRef.current.src = currentTrack.previewUrl;
-        }
-        void audioRef.current.play().catch(() => {
-          setIsPlaying(false);
-        });
+    if (nextScreen === 'playlist') {
+      // Desktop: se o fone ainda não está plugado, o iPPod dá zoom out, o P2
+      // é plugado e o iPPod volta com zoom in já na tela Minha Playlist.
+      // O Spotify só abre quando a pessoa escolher, na própria tela.
+      if (!isMobile && headphonesState === 'idle') {
+        setHeadphonesState('plugging');
       }
     }
+  };
+
+  const openPlaylist = () => {
+    const tab = window.open(
+      SPOTIFY_PLAYLIST_URL,
+      '_blank',
+      'noopener,noreferrer'
+    );
+    // window.open com noopener retorna null mesmo quando abre; só
+    // consideramos bloqueio se o documento continuar com foco.
+    window.setTimeout(() => {
+      if (!tab && document.hasFocus()) {
+        setStatusFeedback('TOQUE EM ABRIR NO SPOTIFY');
+      }
+    }, 400);
+  };
+
+  const handleHeadphonesPlugged = () => {
+    setHeadphonesState((prev) => (prev === 'plugging' ? 'plugged' : prev));
   };
 
   const handleOpenProjectDetail = (idx: number) => {
@@ -335,20 +236,12 @@ export function useHome() {
 
   const handleNext = () => {
     if (powerStatus !== 'on') return;
-    if (currentScreen === 'now-playing') {
-      handleSeekSeconds(elapsedSeconds + 3);
-      return;
-    }
     const len = getListLength(currentScreen);
     setSelectedIndex((prev) => (prev + 1) % len);
   };
 
   const handlePrev = () => {
     if (powerStatus !== 'on') return;
-    if (currentScreen === 'now-playing') {
-      handleSeekSeconds(elapsedSeconds - 3);
-      return;
-    }
     const len = getListLength(currentScreen);
     setSelectedIndex((prev) => (prev - 1 + len) % len);
   };
@@ -373,8 +266,8 @@ export function useHome() {
       return;
     }
 
-    if (currentScreen === 'now-playing') {
-      setIsPlaying((prev) => !prev);
+    if (currentScreen === 'playlist') {
+      openPlaylist();
       return;
     }
 
@@ -403,7 +296,7 @@ export function useHome() {
 
   const handlePlayPause = () => {
     if (powerStatus !== 'on') return;
-    setIsPlaying((prev) => !prev);
+    if (currentScreen === 'playlist') openPlaylist();
   };
 
   const computeMobileWheelAngle = (clientX: number, clientY: number) => {
@@ -507,9 +400,7 @@ export function useHome() {
     selectedIndex,
     setSelectedIndex,
     activeProjectIndex,
-    currentTrack,
-    isPlaying,
-    elapsedSeconds,
+    headphonesState,
     volume,
     showVolumeHud,
     statusFeedback,
@@ -521,8 +412,9 @@ export function useHome() {
     handleTogglePower,
     handleVolumeUp,
     handleVolumeDown,
-    handleSeekSeconds,
     navigateToScreen,
+    openPlaylist,
+    handleHeadphonesPlugged,
     handleOpenProjectDetail,
     executeProjectAction,
     handleNext,
@@ -534,4 +426,4 @@ export function useHome() {
     handleMobileWheelPointerMove,
     handleMobileWheelPointerUp,
   };
-}
+}
