@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BsHeadphones, BsVolumeUpFill } from 'react-icons/bs';
 import {
+  getAlbumIndexForProject,
   homeContent,
   type HeadphonesState,
   type ScreenId,
@@ -8,6 +9,7 @@ import {
 import { HomeScreen } from '../ScreenContent/01-home';
 import { AboutScreen } from '../ScreenContent/02-about';
 import { SkillsScreen } from '../ScreenContent/03-skills';
+import { AlbumScreen } from '../ScreenContent/04-album';
 import { ProjectsScreen } from '../ScreenContent/04-projects';
 import { ProjectDetailScreen } from '../ScreenContent/05-project-detail';
 import { PlaylistScreen } from '../ScreenContent/06-playlist';
@@ -85,7 +87,10 @@ export function ScreenArea({
       case 'skills':
         return homeContent.whatIDo.title;
       case 'projects':
-        return `Meus Projetos (${homeContent.projects.length})`;
+        return 'Meus Projetos';
+      case 'album':
+        return homeContent.albums[getAlbumIndexForProject(activeProjectIndex)]
+          .title;
       case 'project-detail':
         return homeContent.projects[activeProjectIndex]?.title || 'Projeto';
       case 'playlist':
@@ -94,6 +99,8 @@ export function ScreenArea({
         return homeContent.contact.title;
     }
   };
+
+  const isCoverFlow = currentScreen === 'projects';
 
   if (powerStatus === 'off') {
     return (
@@ -146,6 +153,16 @@ export function ScreenArea({
       case 'projects':
         return (
           <ProjectsScreen
+            isMobile={isMobile}
+            selectedIndex={selectedIndex}
+            onHoverIndex={onHoverIndex}
+            onSelect={onSelect}
+          />
+        );
+      case 'album':
+        return (
+          <AlbumScreen
+            activeProjectIndex={activeProjectIndex}
             selectedIndex={selectedIndex}
             listContainerRef={listContainerRef}
             onHoverIndex={onHoverIndex}
@@ -216,11 +233,11 @@ export function ScreenArea({
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onPrev}>
             <S.FooterKeyBadge>|&lt;&lt;</S.FooterKeyBadge>
-            <span>Cima</span>
+            <span>{isCoverFlow ? 'Anterior' : 'Cima'}</span>
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onNext}>
             <S.FooterKeyBadge>&gt;&gt;|</S.FooterKeyBadge>
-            <span>Baixo</span>
+            <span>{isCoverFlow ? 'Próximo' : 'Baixo'}</span>
           </S.FooterControlBtn>
           <S.FooterControlBtn type="button" onClick={onPlayPause}>
             <S.FooterKeyBadge>▶||</S.FooterKeyBadge>
@@ -229,6 +246,29 @@ export function ScreenArea({
           <S.FooterControlBtn type="button" onClick={onSelect}>
             <S.FooterKeyBadge>●</S.FooterKeyBadge>
             <span>Abrir</span>
+          </S.FooterControlBtn>
+        </S.ScreenFixedFooter>
+      ) : isCoverFlow ? (
+        <S.ScreenFixedFooter>
+          <S.FooterControlBtn type="button" onClick={onMenuBack}>
+            <S.FooterKeyBadge>Esc</S.FooterKeyBadge>
+            <span>Voltar</span>
+          </S.FooterControlBtn>
+          <S.FooterControlBtn type="button" onClick={onPrev}>
+            <S.FooterKeyBadge>←</S.FooterKeyBadge>
+            <span>Anterior</span>
+          </S.FooterControlBtn>
+          <S.FooterControlBtn type="button" onClick={onNext}>
+            <S.FooterKeyBadge>→</S.FooterKeyBadge>
+            <span>Próximo</span>
+          </S.FooterControlBtn>
+          <S.FooterControlBtn type="button" onClick={onSelect}>
+            <S.FooterKeyBadge>Espaço</S.FooterKeyBadge>
+            <span>Abrir</span>
+          </S.FooterControlBtn>
+          <S.FooterControlBtn type="button" onClick={onTogglePower}>
+            <S.FooterKeyBadge>P</S.FooterKeyBadge>
+            <span>Desligar</span>
           </S.FooterControlBtn>
         </S.ScreenFixedFooter>
       ) : (

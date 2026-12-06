@@ -1,59 +1,75 @@
-import type { RefObject } from 'react';
-import { BsChevronRight } from 'react-icons/bs';
-import { homeContent } from '../../content/homeContent';
+import { homeContent, getAlbumProjects } from '../../content/homeContent';
+import { AlbumCover } from '../AlbumCover';
 import * as S from './styles';
 
 export interface ProjectsScreenProps {
+  isMobile: boolean;
   selectedIndex: number;
-  listContainerRef: RefObject<HTMLUListElement | null>;
   onHoverIndex: (index: number) => void;
-  onOpenProjectDetail: (index: number) => void;
+  onSelect: () => void;
 }
 
+const getCoverTransform = (offset: number, spread: number) => {
+  if (offset === 0) {
+    return 'translateX(-50%) translateZ(30px) rotateY(0deg)';
+  }
+
+  const direction = Math.sign(offset);
+  const distance = Math.abs(offset);
+  const x = direction * (spread + (distance - 1) * spread * 0.4);
+
+  return `translateX(calc(-50% + ${x}px)) translateZ(-70px) rotateY(${
+    -direction * 60
+  }deg)`;
+};
+
 export function ProjectsScreen({
+  isMobile,
   selectedIndex,
-  listContainerRef,
   onHoverIndex,
-  onOpenProjectDetail,
+  onSelect,
 }: ProjectsScreenProps) {
-  const activeProj =
-    homeContent.projects[selectedIndex] || homeContent.projects[0];
+  const { albums } = homeContent;
+  const activeAlbum = albums[selectedIndex] || albums[0];
+  const trackCount = getAlbumProjects(activeAlbum).length;
+  const coverSize = isMobile ? 84 : 150;
+  const spread = isMobile ? 68 : 132;
 
   return (
-    <S.SplitBody>
-      <S.LeftPane>
-        <S.MenuList ref={listContainerRef}>
-          {homeContent.projects.map((proj, idx) => (
-            <S.MenuItemRow
-              key={proj.id}
-              $active={idx === selectedIndex}
-              onMouseEnter={() => onHoverIndex(idx)}
-              onClick={() => onOpenProjectDetail(idx)}
-            >
-              <span className="truncate">
-                {proj.trackNumber}. {proj.title}
-              </span>
-              <BsChevronRight size={14} />
-            </S.MenuItemRow>
-          ))}
-        </S.MenuList>
-      </S.LeftPane>
+    <S.CoverFlowBody>
+      <S.CoverFlowStage $size={coverSize}>
+        {albums.map((album, idx) => {
+          const offset = idx - selectedIndex;
+          const isActive = offset === 0;
 
-      <S.RightPane>
-        <S.RightPaneInner>
-          <S.Y2KGradientCover $gradient={activeProj.y2kGradient}>
-            <S.AlbumOpticalRing />
-            <S.ArtworkBadge>{activeProj.discCode}</S.ArtworkBadge>
-          </S.Y2KGradientCover>
-          <S.PreviewTitle>{activeProj.title}</S.PreviewTitle>
-          <S.PreviewSubtitle>{activeProj.contextLabel}</S.PreviewSubtitle>
-          <S.TagRow>
-            {activeProj.tags.slice(0, 4).map((tech) => (
-              <S.MiniTag key={tech}>{tech}</S.MiniTag>
-            ))}
-          </S.TagRow>
-        </S.RightPaneInner>
-      </S.RightPane>
-    </S.SplitBody>
+          return (
+            <S.CoverFlowItem
+              key={album.id}
+              type="button"
+              $size={coverSize}
+              title={album.title}
+              onClick={() => (isActive ? onSelect() : onHoverIndex(idx))}
+              style={{
+                transform: getCoverTransform(offset, spread),
+                zIndex: 10 - Math.abs(offset),
+                opacity: Math.abs(offset) > 2 ? 0 : 1,
+                filter: isActive ? 'none' : 'brightness(0.86)',
+              }}
+            >
+              <AlbumCover albumId={album.id} title={album.title} />
+            </S.CoverFlowItem>
+          );
+        })}
+      </S.CoverFlowStage>
+
+      <S.CoverFlowCaption>
+        <h2>{activeAlbum.title}</h2>
+        <p>{activeAlbum.artist}</p>
+        <span>
+          {trackCount} {trackCount === 1 ? 'faixa' : 'faixas'} •{' '}
+          {activeAlbum.year}
+        </span>
+      </S.CoverFlowCaption>
+    </S.CoverFlowBody>
   );
 }

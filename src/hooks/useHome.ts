@@ -8,6 +8,8 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PowerStatus } from '../components/ScreenArea';
 import {
   SPOTIFY_PLAYLIST_URL,
+  getAlbumIndexForProject,
+  getAlbumProjects,
   getProjectDetailActions,
   homeContent,
   type HeadphonesState,
@@ -80,6 +82,26 @@ export function useHome() {
     }
   };
 
+  const getActiveAlbumTracks = () =>
+    getAlbumProjects(
+      homeContent.albums[getAlbumIndexForProject(activeProjectIndex)]
+    );
+
+  const getTrackPositionInAlbum = (projectIdx: number) => {
+    const projectId = homeContent.projects[projectIdx]?.id;
+    const position = getAlbumProjects(
+      homeContent.albums[getAlbumIndexForProject(projectIdx)]
+    ).findIndex((track) => track.id === projectId);
+    return position >= 0 ? position : 0;
+  };
+
+  const getProjectIndexById = (projectId: string | undefined) => {
+    const index = homeContent.projects.findIndex(
+      (project) => project.id === projectId
+    );
+    return index >= 0 ? index : 0;
+  };
+
   const getListLength = (screen: ScreenId): number => {
     switch (screen) {
       case 'home':
@@ -89,7 +111,9 @@ export function useHome() {
       case 'skills':
         return homeContent.whatIDo.topics.length;
       case 'projects':
-        return homeContent.projects.length;
+        return homeContent.albums.length;
+      case 'album':
+        return getActiveAlbumTracks().length;
       case 'project-detail': {
         const proj =
           homeContent.projects[activeProjectIndex] || homeContent.projects[0];
@@ -146,8 +170,6 @@ export function useHome() {
       handleTurnOnOnly();
     } else {
       clearBootTimer();
-      // Se desligar no meio da animação, cancela; se já estiver plugado,
-      // o fone continua plugado (cabo pendurado) com o iPPod desligado.
       setHeadphonesState((prev) => (prev === 'plugging' ? 'idle' : prev));
       if (currentScreen === 'playlist') {
         setCurrentScreen('home');
@@ -183,9 +205,6 @@ export function useHome() {
     setStatusFeedback(null);
 
     if (nextScreen === 'playlist') {
-      // Desktop: se o fone ainda não está plugado, o iPPod dá zoom out, o P2
-      // é plugado e o iPPod volta com zoom in já na tela Minha Playlist.
-      // O Spotify só abre quando a pessoa escolher, na própria tela.
       if (!isMobile && headphonesState === 'idle') {
         setHeadphonesState('plugging');
       }
@@ -198,8 +217,6 @@ export function useHome() {
       '_blank',
       'noopener,noreferrer'
     );
-    // window.open com noopener retorna null mesmo quando abre; só
-    // consideramos bloqueio se o documento continuar com foco.
     window.setTimeout(() => {
       if (!tab && document.hasFocus()) {
         setStatusFeedback('TOQUE EM ABRIR NO SPOTIFY');
@@ -224,7 +241,7 @@ export function useHome() {
     if (!chosen) return;
 
     if (chosen.type === 'back') {
-      navigateToScreen('projects', activeProjectIndex);
+      navigateToScreen('album', getTrackPositionInAlbum(activeProjectIndex));
       return;
     }
 
@@ -256,7 +273,17 @@ export function useHome() {
     }
 
     if (currentScreen === 'projects') {
-      setActiveProjectIndex(selectedIndex);
+      const album = homeContent.albums[selectedIndex];
+      if (!album) return;
+      setActiveProjectIndex(getProjectIndexById(album.projectIds[0]));
+      navigateToScreen('album', 0);
+      return;
+    }
+
+    if (currentScreen === 'album') {
+      const track = getActiveAlbumTracks()[selectedIndex];
+      if (!track) return;
+      setActiveProjectIndex(getProjectIndexById(track.id));
       navigateToScreen('project-detail', 0);
       return;
     }
@@ -283,7 +310,11 @@ export function useHome() {
   const handleMenuBack = () => {
     if (powerStatus !== 'on') return;
     if (currentScreen === 'project-detail') {
-      navigateToScreen('projects', activeProjectIndex);
+      navigateToScreen('album', getTrackPositionInAlbum(activeProjectIndex));
+      return;
+    }
+    if (currentScreen === 'album') {
+      navigateToScreen('projects', getAlbumIndexForProject(activeProjectIndex));
       return;
     }
     if (currentScreen !== 'home') {
@@ -358,6 +389,23 @@ export function useHome() {
       }
 
       if (powerStatus !== 'on') return;
+
+      if (currentScreen === 'projects') {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          handlePrev();
+        } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          handleNext();
+        } else if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          handleSelect();
+        } else if (event.key === 'Backspace' || event.key === 'Escape') {
+          event.preventDefault();
+          handleMenuBack();
+        }
+        return;
+      }
 
       if (event.key === 'ArrowUp') {
         event.preventDefault();

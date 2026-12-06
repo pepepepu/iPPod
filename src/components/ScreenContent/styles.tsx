@@ -679,3 +679,206 @@ export const InfoTextCard = styled.div`
     }
   }
 `;
+export const PlaylistTrackList = styled.ol`
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  background: #ffffff;
+  border: 1px solid #cfd8e6;
+  border-radius: 6px;
+  max-height: 128px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #9aa6b8;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 6px;
+    max-height: 96px;
+  }
+`;
+
+export const PlaylistTrackRow = styled.a`
+  display: grid;
+  grid-template-columns: 16px 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #e4ebf5;
+  color: #14181f;
+  text-decoration: none;
+
+  &:hover {
+    background: linear-gradient(180deg, #3d8dff 0%, #1362d6 100%);
+    color: #ffffff;
+  }
+
+  &:hover span,
+  &:hover small {
+    color: #ffffff;
+  }
+
+  img {
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+
+  span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #5a6578;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  strong {
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    font-size: 10px;
+    color: #1362d6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 14px 20px 1fr auto;
+    gap: 6px;
+    padding: 3px 6px;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+
+    strong {
+      font-size: 10px;
+    }
+
+    small,
+    span {
+      font-size: 9px;
+    }
+  }
+`;
+
+export const CoverFlowBody = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f8 55%, #cfd8e6 100%);
+  z-index: 2;
+  padding: 6px 0 10px;
+`;
+
+export const CoverFlowStage = styled.div<{ $size: number }>`
+  position: relative;
+  width: 100%;
+  height: ${({ $size }) => `${Math.round($size * 1.32)}px`};
+  perspective: 720px;
+  transform-style: preserve-3d;
+  margin-top: 4px;
+`;
+
+export const CoverFlowItem = styled.button<{ $size: number }>`
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: ${({ $size }) => `${$size}px`};
+  height: ${({ $size }) => `${$size}px`};
+  padding: 0;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease,
+    filter 0.35s ease;
+  box-shadow: 0 10px 18px rgba(10, 14, 22, 0.28);
+  -webkit-box-reflect: below 2px
+    linear-gradient(transparent 62%, rgba(255, 255, 255, 0.38));
+`;
+
+export const CoverFlowCaption = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  padding: 0 16px;
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #14181f;
+  }
+
+  p {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1362d6;
+  }
+
+  span {
+    font-size: 10.5px;
+    color: #5a6578;
+    letter-spacing: 0.4px;
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 13px;
+    }
+
+    p {
+      font-size: 10.5px;
+    }
+
+    span {
+      font-size: 9px;
+    }
+  }
+`;
+
+export const AlbumArtFrame = styled.div<{
+  $size: number;
+  $mobileSize?: number;
+}>`
+  width: ${({ $size }) => `${$size}px`};
+  height: ${({ $size }) => `${$size}px`};
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(10, 14, 22, 0.12);
+  transform: perspective(300px) rotateY(-10deg);
+
+  @media (max-width: 768px) {
+    width: ${({ $size, $mobileSize }) => `${$mobileSize ?? $size}px`};
+    height: ${({ $size, $mobileSize }) => `${$mobileSize ?? $size}px`};
+    margin-bottom: 6px;
+  }
+`;

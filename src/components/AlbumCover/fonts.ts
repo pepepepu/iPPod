@@ -1,0 +1,16 @@
+export const COVER_FONTS = {
+  audiowide: "'Cover Audiowide', sans-serif",
+  bebas: "'Cover Bebas Neue', Impact, sans-serif",
+  majorMono: "'Cover Major Mono', monospace",
+  michroma: "'Cover Michroma', sans-serif",
+  monoton: "'Cover Monoton', sans-serif",
+  orbitron: "'Cover Orbitron', sans-serif",
+  pacifico: "'Cover Pacifico', cursive",
+  marker: "'Cover Permanent Marker', cursive",
+  playfair: "'Cover Playfair', Georgia, serif",
+  pressStart: "'Cover Press Start', monospace",
+  rubikMono: "'Cover Rubik Mono', sans-serif",
+  stencil: "'Cover Saira Stencil', sans-serif",
+  typewriter: "'Cover Special Elite', 'Courier New', monospace",
+  vt323: "'Cover VT323', monospace",
+};
