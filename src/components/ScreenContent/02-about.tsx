@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { homeContent } from '../../content/homeContent';
+import { CoverArt } from '../AlbumCover';
 import * as S from './styles';
 
 export interface AboutScreenProps {
@@ -37,13 +38,9 @@ export function AboutScreen({
 
       <S.RightPane>
         <S.RightPaneInner>
-          <S.Y2KGradientCover
-            $gradient={homeContent.about.y2kGradient}
-            $size={94}
-          >
-            <S.AlbumOpticalRing />
-            <S.ArtworkBadge>{activeBioTrack.tag}</S.ArtworkBadge>
-          </S.Y2KGradientCover>
+          <S.AlbumArtFrame $size={94} $mobileSize={60}>
+            <CoverArt coverId={activeBioTrack.id} title={activeBioTrack.label} />
+          </S.AlbumArtFrame>
           <S.PreviewTitle>{homeContent.about.title}</S.PreviewTitle>
           <S.PreviewSubtitle>{homeContent.about.subtitle}</S.PreviewSubtitle>
           <S.InfoTextCard>

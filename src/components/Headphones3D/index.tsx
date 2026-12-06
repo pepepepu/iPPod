@@ -10,23 +10,8 @@ import {
 } from 'three';
 import type { HeadphonesState } from '../../content/homeContent';
 
-/**
- * Plugue P2 (estilo EarPods) + cabo pendurado, modelados proceduralmente.
- * Os fones em si não aparecem: a ideia é que já estão no ouvido.
- *
- * Coordenadas locais ao grupo do iPPod (componente filho do DeviceBody).
- *
- * Fluxo:
- *  - plugging: espera o zoom out do iPPod, o plugue sobe de baixo da tela e
- *    encaixa na entrada P2 → onPlugged() (o iPPod volta com zoom in).
- *  - plugged: plugue encaixado e cabo pendurado para baixo.
- *  - idle: nada aparece.
- */
-
-// Entrada P2 no fundo do iPPod, perto do canto inferior direito.
 const JACK_POSITION: [number, number, number] = [0.95, -2.25, 0];
 
-// Medidas do plugue (origem do grupo = ponta do plugue, eixo +Y).
 const SHAFT_LENGTH = 0.61;
 const HOUSING_LENGTH = 0.5;
 const RELIEF_LENGTH = 0.3;
@@ -36,10 +21,8 @@ const PLUG_INSERTED_Y = JACK_POSITION[1] + SHAFT_LENGTH;
 const PLUG_ALIGNED_Y = JACK_POSITION[1] - 0.4;
 const PLUG_START_Y = JACK_POSITION[1] - 4.5;
 
-// Ponto bem abaixo da tela onde o cabo "termina" (vai até o ouvido).
 const CABLE_END = new Vector3(JACK_POSITION[0] + 0.25, -22, 0.1);
 
-// Tempo do zoom out do iPPod antes de o plugue aparecer.
 const ZOOM_OUT_DELAY = 0.85;
 
 const WHITE = '#f7f8fa';
@@ -73,24 +56,20 @@ function P2Plug() {
 
   return (
     <group>
-      {/* Ponta */}
       <mesh position={[0, -0.03, 0]}>
         <cylinderGeometry args={[0.026, 0.058, 0.06, 24]} />
         {chrome}
       </mesh>
-      {/* Haste metálica */}
       <mesh position={[0, shaftCenter, 0]}>
         <cylinderGeometry args={[0.058, 0.058, SHAFT_LENGTH - 0.06, 24]} />
         {chrome}
       </mesh>
-      {/* Anéis isolantes (TRRS, como no EarPods) */}
       {[-0.13, -0.27, -0.41].map((y) => (
         <mesh key={y} position={[0, y, 0]}>
           <cylinderGeometry args={[0.06, 0.06, 0.028, 24]} />
           <meshStandardMaterial color="#15171b" roughness={0.6} />
         </mesh>
       ))}
-      {/* Corpo branco */}
       <mesh position={[0, housingCenter, 0]} castShadow>
         <cylinderGeometry args={[0.088, 0.082, HOUSING_LENGTH, 32]} />
         <GlossyWhite />
@@ -99,7 +78,6 @@ function P2Plug() {
         <cylinderGeometry args={[0.07, 0.088, 0.03, 32]} />
         <GlossyWhite />
       </mesh>
-      {/* Alívio de tensão */}
       <mesh position={[0, reliefCenter, 0]}>
         <cylinderGeometry args={[0.05, 0.032, RELIEF_LENGTH, 20]} />
         <meshStandardMaterial color={WHITE} roughness={0.35} />
@@ -139,22 +117,18 @@ export function Headphones3D({ state, onPlugged }: Headphones3DProps) {
       return;
     }
 
-    // plugging
     plug.position.set(JACK_POSITION[0], PLUG_START_Y, JACK_POSITION[2]);
     const tl = gsap.timeline({
       delay: ZOOM_OUT_DELAY,
       onComplete: () => onPluggedRef.current(),
     });
-    // Sobe de baixo da tela até alinhar com a entrada…
     tl.to(plug.position, { y: PLUG_ALIGNED_Y, duration: 0.65, ease: 'power3.out' })
-      // …e encaixa
       .to(plug.position, {
         y: PLUG_INSERTED_Y + 0.03,
         duration: 0.25,
         ease: 'power2.in',
         delay: 0.12,
       })
-      // "clique" do encaixe + pausa curta antes do zoom in
       .to(plug.position, { y: PLUG_INSERTED_Y, duration: 0.08, ease: 'power1.out' })
       .to({}, { duration: 0.35 });
 
@@ -169,7 +143,6 @@ export function Headphones3D({ state, onPlugged }: Headphones3DProps) {
     []
   );
 
-  // Recalcula o cabo (plugue → abaixo da tela) enquanto o plugue se move.
   const lastPlugY = useRef<number | null>(null);
   useFrame(() => {
     const root = rootRef.current;
@@ -212,7 +185,6 @@ export function Headphones3D({ state, onPlugged }: Headphones3DProps) {
   );
 }
 
-/** Entrada P2 (furo + anel cromado) no fundo do iPPod. */
 export function HeadphoneJack() {
   const [x, y, z] = JACK_POSITION;
   return (

@@ -1,10 +1,10 @@
-import type { ProjectItem } from '../types';
+import type { ProjectAlbum, ProjectItem } from '../types';
 
 export const projectsContent: ProjectItem[] = [
   {
     id: 'aura',
     trackNumber: '01',
-    category: 'authorial',
+    albumId: 'autorais',
     contextLabel: 'Faixa Autoral // Visualizador Musical',
     title: 'aura',
     description:
@@ -12,7 +12,7 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'TypeScript', 'GSAP', 'Last.fm API'],
     y2kGradient:
       'linear-gradient(135deg, #ff007f 0%, #7928ca 48%, #00f0ff 100%)',
-    discCode: 'CD-01 // AURA',
+    discCode: 'AUT-01 // AURA',
     liveUrl: 'https://aaauraaa.vercel.app',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/aura',
@@ -20,7 +20,7 @@ export const projectsContent: ProjectItem[] = [
   {
     id: 'gap',
     trackNumber: '02',
-    category: 'authorial',
+    albumId: 'autorais',
     contextLabel: 'Faixa Autoral // Editor Gráfico Experimental',
     title: 'gap[]',
     description:
@@ -28,7 +28,7 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'TypeScript', 'UI/UX', 'Canvas API'],
     y2kGradient:
       'linear-gradient(135deg, #39ff14 0%, #3b82f6 48%, #0f172a 100%)',
-    discCode: 'CD-02 // GAP',
+    discCode: 'AUT-02 // GAP',
     liveUrl: 'https://g-a-p.vercel.app/',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/gap',
@@ -36,7 +36,7 @@ export const projectsContent: ProjectItem[] = [
   {
     id: 'media',
     trackNumber: '03',
-    category: 'authorial',
+    albumId: 'autorais',
     contextLabel: 'Faixa Autoral // Cultural Hub',
     title: 'media .',
     description:
@@ -44,7 +44,7 @@ export const projectsContent: ProjectItem[] = [
     tags: ['Product Design', 'UX/UI', 'Figma', 'Branding'],
     y2kGradient:
       'linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #1d3557 100%)',
-    discCode: 'CD-03 // MEDIA',
+    discCode: 'AUT-03 // MEDIA',
     liveUrl:
       'https://www.behance.net/gallery/241873165/media-Cultural-Identity-Hub-Dashboard',
     liveLabel: 'Ver no Behance',
@@ -52,7 +52,7 @@ export const projectsContent: ProjectItem[] = [
   {
     id: 'landing-ppage',
     trackNumber: '04',
-    category: 'authorial',
+    albumId: 'autorais',
     contextLabel: 'Faixa Autoral // High-Conversion Web',
     title: 'landingPPage',
     description:
@@ -60,7 +60,7 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'GSAP', 'TypeScript', 'UI/UX', 'Styled Components'],
     y2kGradient:
       'linear-gradient(135deg, #39ff14 0%, #00b4d8 52%, #03045e 100%)',
-    discCode: 'CD-04 // LP-PRO',
+    discCode: 'AUT-04 // LP-PRO',
     liveUrl: 'https://landing-ppage-model.vercel.app/',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/landing-page.git',
@@ -68,7 +68,7 @@ export const projectsContent: ProjectItem[] = [
   {
     id: 'zine',
     trackNumber: '05',
-    category: 'authorial',
+    albumId: 'autorais',
     contextLabel: 'Faixa Autoral // Estúdio DIY & Xerox',
     title: 'Zine',
     description:
@@ -76,15 +76,45 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'GSAP', 'TypeScript', 'UI/UX', 'PDF'],
     y2kGradient:
       'linear-gradient(135deg, #ffbe0b 0%, #ff006e 52%, #3a0ca3 100%)',
-    discCode: 'CD-05 // ZINE',
+    discCode: 'AUT-05 // ZINE',
     liveUrl: 'https://make-my-zine.vercel.app/',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/zine',
   },
   {
+    id: 'cafe-com-case-13',
+    trackNumber: '01',
+    albumId: 'campus-sessions',
+    contextLabel: 'LAWD / UFS // Evento Tech',
+    title: 'Café com Case',
+    description:
+      'Landing page comemorativa da 13ª edição do evento Café com Case na UFS, produzida junto à Liga Acadêmica LAWD.',
+    tags: ['React', 'UI/UX Design', 'Motion', 'LAWD — UFS'],
+    y2kGradient:
+      'linear-gradient(135deg, #fb923c 0%, #db2777 55%, #1f122b 100%)',
+    discCode: 'UFS-01 // CAFE',
+    liveUrl: 'https://www.cafecomcase.com.br',
+    liveLabel: 'Visitar Site',
+  },
+  {
+    id: 'sgd-ebserh',
+    trackNumber: '02',
+    albumId: 'campus-sessions',
+    contextLabel: 'EBSERH / UFS / FAPESE // Web App',
+    title: 'Projeto SGD',
+    description:
+      'Plataforma de gerenciamento de demandas, cestas de entrega e fluxo de faturamento para projetos hospitalares e acadêmicos.',
+    tags: ['React', 'TypeScript', 'Faturamento', 'UI/UX'],
+    y2kGradient:
+      'linear-gradient(135deg, #f43f5e 0%, #9333ea 52%, #0f172a 100%)',
+    discCode: 'UFS-02 // SGD',
+    liveUrl: 'https://portalsgd.com.br',
+    liveLabel: 'Visitar Site',
+  },
+  {
     id: 'portal-do-servidor',
-    trackNumber: '06',
-    category: 'collaborative',
+    trackNumber: '01',
+    albumId: 'expediente',
     contextLabel: 'SEAD / ZDoc // Plataforma Web',
     title: 'Portal do Servidor',
     description:
@@ -92,14 +122,14 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'TypeScript', 'UI/UX', 'GovTech'],
     y2kGradient:
       'linear-gradient(135deg, #38bdf8 0%, #1d4ed8 55%, #0f172a 100%)',
-    discCode: 'CD-06 // PORTAL',
+    discCode: 'EXP-01 // PORTAL',
     liveUrl: 'https://portaldoservidor.sead.se.gov.br',
     liveLabel: 'Visitar Portal',
   },
   {
     id: 'servidor-se-mobile',
-    trackNumber: '07',
-    category: 'collaborative',
+    trackNumber: '02',
+    albumId: 'expediente',
     contextLabel: 'SEAD / ZDoc // App iOS & Android',
     title: 'Servidor.SE',
     description:
@@ -107,71 +137,87 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React Native', 'TypeScript', 'Mobile UI', 'iOS & Android'],
     y2kGradient:
       'linear-gradient(135deg, #00f0ff 0%, #3b82f6 50%, #1e1b4b 100%)',
-    discCode: 'CD-07 // MOBILE',
+    discCode: 'EXP-02 // MOBILE',
     liveUrl: 'https://apps.apple.com/br/app/servidor-se/id6743541650',
     liveLabel: 'Conhecer App',
   },
   {
     id: 'agenda-facil',
-    trackNumber: '08',
-    category: 'collaborative',
+    trackNumber: '03',
+    albumId: 'expediente',
     contextLabel: 'SEAD / ZDoc // Sistema Cidadão',
-    title: 'AgendaFácil',
+    title: 'AgendaFÁCIL',
     description:
       'Sistema estadual de agendamento para atendimento nas unidades CEAC em Sergipe, focado em clareza e acessibilidade.',
     tags: ['React', 'TypeScript', 'UI/UX', 'Serviço Público'],
     y2kGradient:
       'linear-gradient(135deg, #4ade80 0%, #0284c7 55%, #0f172a 100%)',
-    discCode: 'CD-08 // AGENDA',
+    discCode: 'EXP-03 // AGENDA',
     liveUrl: 'https://agendafacil.se.gov.br',
     liveLabel: 'Visitar Site',
   },
   {
     id: 'agenda-facil-admin',
-    trackNumber: '09',
-    category: 'collaborative',
+    trackNumber: '04',
+    albumId: 'expediente',
     contextLabel: 'SEAD / ZDoc // Painel de Controle',
-    title: 'AgendaFácil ADMIN',
+    title: 'AgendaADMIN',
     description:
       'Console administrativo para controle de vagas, guichês, unidades CEAC e métricas operacionais de atendimento.',
     tags: ['React', 'TypeScript', 'Dashboard', 'Front-End'],
     y2kGradient:
       'linear-gradient(135deg, #a855f7 0%, #4f46e5 52%, #090d16 100%)',
-    discCode: 'CD-09 // ADMIN',
+    discCode: 'EXP-04 // ADMIN',
     liveUrl: 'https://agendaadmin.se.gov.br',
     liveLabel: 'Visitar Site',
   },
+];
+
+export const projectAlbumsContent: ProjectAlbum[] = [
   {
-    id: 'sgd-ebserh',
-    trackNumber: '10',
-    category: 'collaborative',
-    contextLabel: 'EBSERH / UFS / FAPESE // Web App',
-    title: 'Sistema SGD',
-    description:
-      'Plataforma de gerenciamento de demandas, cestas de entrega e fluxo de faturamento para projetos hospitalares e acadêmicos.',
-    tags: ['React', 'TypeScript', 'Faturamento', 'UI/UX'],
-    y2kGradient:
-      'linear-gradient(135deg, #f43f5e 0%, #9333ea 52%, #0f172a 100%)',
-    discCode: 'CD-10 // SGD',
-    liveUrl: 'https://portalsgd.com.br',
-    liveLabel: 'Visitar Site',
+    id: 'autorais',
+    title: 'Autorais',
+    artist: 'Pedro Paulo',
+    credits: 'Faixas autorais, do rascunho ao deploy',
+    year: 'LADO A',
+    projectIds: ['aura', 'gap', 'media', 'landing-ppage', 'zine'],
   },
   {
-    id: 'cafe-com-case-13',
-    trackNumber: '11',
-    category: 'collaborative',
-    contextLabel: 'LAWD / UFS // Evento Tech',
-    title: '13º Café com Case',
-    description:
-      'Landing page comemorativa da 13ª edição do evento Café com Case na UFS, produzida junto à Liga Acadêmica LAWD.',
-    tags: ['React', 'UI/UX Design', 'Motion', 'LAWD — UFS'],
-    y2kGradient:
-      'linear-gradient(135deg, #fb923c 0%, #db2777 55%, #1f122b 100%)',
-    discCode: 'CD-11 // CAFE',
-    liveUrl: '#',
-    liveLabel: 'Visitar Site',
+    id: 'campus-sessions',
+    title: 'Campus Sessions',
+    artist: 'Pedro Paulo feat. UFS',
+    credits: 'Projetos gravados ao vivo na Universidade Federal de Sergipe',
+    year: 'AO VIVO',
+    projectIds: ['cafe-com-case-13', 'sgd-ebserh'],
+  },
+  {
+    id: 'expediente',
+    title: 'Expediente',
+    artist: 'Pedro Paulo feat. SEAD / ZDoc',
+    credits: 'Sistemas do serviço público de Sergipe, feitos em horário comercial',
+    year: '9 ÀS 18',
+    projectIds: [
+      'portal-do-servidor',
+      'servidor-se-mobile',
+      'agenda-facil',
+      'agenda-facil-admin',
+    ],
   },
 ];
+
+export function getAlbumProjects(album: ProjectAlbum) {
+  return album.projectIds
+    .map((id) => projectsContent.find((project) => project.id === id))
+    .filter((project): project is ProjectItem => Boolean(project));
+}
+
+export function getAlbumIndexForProject(projectIndex: number) {
+  const project = projectsContent[projectIndex];
+  const albumIndex = projectAlbumsContent.findIndex(
+    (album) => album.id === project?.albumId
+  );
+  return albumIndex >= 0 ? albumIndex : 0;
+}
 
 export function getProjectDetailActions(project: ProjectItem) {
   const actions: { label: string; type: 'live' | 'repo' | 'back'; url?: string }[] = [];
@@ -193,7 +239,7 @@ export function getProjectDetailActions(project: ProjectItem) {
   }
 
   actions.push({
-    label: 'Voltar para Meus Projetos',
+    label: 'Voltar para o álbum',
     type: 'back',
   });
 

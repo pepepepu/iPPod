@@ -5,9 +5,13 @@ import {
   colorPresetsContent,
   deviceInfoContent,
   mainMenuContent,
+  spotifyPlaylistContent,
 } from './sections/deviceContent';
 import {
+  getAlbumIndexForProject,
+  getAlbumProjects,
   getProjectDetailActions,
+  projectAlbumsContent,
   projectsContent,
 } from './sections/projectsContent';
 import { stickersContent } from './sections/stickersContent';
@@ -20,6 +24,8 @@ export type {
   MainMenuItem,
   PendingStickerDrop,
   PlacedSticker,
+  ProjectAlbum,
+  ProjectAlbumId,
   ProjectItem,
   ScreenId,
   SkillHighlightItem,
@@ -27,7 +33,13 @@ export type {
   TrackItem
 } from './types';
 
-export { SPOTIFY_PLAYLIST_URL, getProjectDetailActions };
+export {
+  SPOTIFY_PLAYLIST_URL,
+  getAlbumIndexForProject,
+  getAlbumProjects,
+  getProjectDetailActions,
+  spotifyPlaylistContent,
+};
 
 export const homeContent = {
   ...deviceInfoContent,
@@ -37,5 +49,6 @@ export const homeContent = {
   about: aboutContent,
   whatIDo: whatIDoContent,
   projects: projectsContent,
+  albums: projectAlbumsContent,
   contact: contactContent,
 };

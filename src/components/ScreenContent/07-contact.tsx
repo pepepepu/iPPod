@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import { BsLink45Deg } from 'react-icons/bs';
 import { homeContent } from '../../content/homeContent';
+import { CoverArt } from '../AlbumCover';
 import * as S from './styles';
 
 export interface ContactScreenProps {
@@ -40,10 +41,9 @@ export function ContactScreen({
 
       <S.RightPane>
         <S.RightPaneInner>
-          <S.Y2KGradientCover $gradient={activeContact.y2kGradient} $size={96}>
-            <S.AlbumOpticalRing />
-            <S.ArtworkBadge>{activeContact.protocol}</S.ArtworkBadge>
-          </S.Y2KGradientCover>
+          <S.AlbumArtFrame $size={96} $mobileSize={60}>
+            <CoverArt coverId={activeContact.id} title={activeContact.label} />
+          </S.AlbumArtFrame>
           <S.PreviewTitle>{activeContact.label}</S.PreviewTitle>
           <S.PreviewSubtitle>{activeContact.value}</S.PreviewSubtitle>
           <S.InfoTextCard>

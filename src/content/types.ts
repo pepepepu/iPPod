@@ -3,6 +3,7 @@ export type ScreenId =
   | 'about'
   | 'skills'
   | 'projects'
+  | 'album'
   | 'project-detail'
   | 'playlist'
   | 'contact';
@@ -39,10 +40,21 @@ export interface PendingStickerDrop {
   clientY: number;
 }
 
+export type ProjectAlbumId = 'autorais' | 'campus-sessions' | 'expediente';
+
+export interface ProjectAlbum {
+  id: ProjectAlbumId;
+  title: string;
+  artist: string;
+  credits: string;
+  year: string;
+  projectIds: string[];
+}
+
 export interface ProjectItem {
   id: string;
   trackNumber: string;
-  category: 'authorial' | 'collaborative';
+  albumId: ProjectAlbumId;
   contextLabel: string;
   title: string;
   description: string;
@@ -89,7 +101,7 @@ export interface ContactLinkItem {
 }
 
 export interface MainMenuItem {
-  id: Exclude<ScreenId, 'home' | 'project-detail'>;
+  id: Exclude<ScreenId, 'home' | 'album' | 'project-detail'>;
   label: string;
   previewTitle: string;
   previewSubtitle: string;

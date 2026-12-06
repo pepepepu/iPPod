@@ -1,5 +1,8 @@
 import { BsBoxArrowUpRight, BsHeadphones } from 'react-icons/bs';
-import type { HeadphonesState } from '../../content/homeContent';
+import {
+  spotifyPlaylistContent,
+  type HeadphonesState,
+} from '../../content/homeContent';
 import * as S from './styles';
 
 export interface PlaylistScreenProps {
@@ -7,6 +10,9 @@ export interface PlaylistScreenProps {
   headphonesState: HeadphonesState;
   onOpenPlaylist: () => void;
 }
+
+const formatDuration = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 const statusLabel: Record<HeadphonesState, string> = {
   idle: 'FONE DESCONECTADO',
@@ -20,6 +26,8 @@ export function PlaylistScreen({
   onOpenPlaylist,
 }: PlaylistScreenProps) {
   const isConnected = isMobile || headphonesState === 'plugged';
+  const { name, owner, tracks, totalDuration } = spotifyPlaylistContent;
+  const totalMinutes = Math.round(totalDuration / 60);
 
   return (
     <S.FullScreenBody>
@@ -48,8 +56,10 @@ export function PlaylistScreen({
               {statusLabel[headphonesState]}
             </S.LiveStatusPill>
           )}
-          <h2>Minha Playlist</h2>
-          <p className="artist">Pedro Paulo • Spotify</p>
+          <h2>{name}</h2>
+          <p className="artist">
+            {owner} • {tracks.length} músicas, {totalMinutes} min
+          </p>
           <p className="album">
             {isConnected
               ? 'Fone plugado. Bora ouvir?'
@@ -69,6 +79,27 @@ export function PlaylistScreen({
           </div>
         </S.TrackMeta>
       </S.NowPlayingGrid>
+
+      <S.PlaylistTrackList>
+        {tracks.map((track) => (
+          <li key={track.id}>
+            <S.PlaylistTrackRow
+              href={track.trackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${track.title} — ${track.artist}`}
+            >
+              <span>{track.number}</span>
+              <img src={track.coverUrl} alt={track.album} loading="lazy" />
+              <div>
+                <strong>{track.title}</strong>
+                <small>{track.artist}</small>
+              </div>
+              <span>{formatDuration(track.duration)}</span>
+            </S.PlaylistTrackRow>
+          </li>
+        ))}
+      </S.PlaylistTrackList>
     </S.FullScreenBody>
   );
 }

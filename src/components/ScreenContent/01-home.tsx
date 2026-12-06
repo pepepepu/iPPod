@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { homeContent } from '../../content/homeContent';
+import { CoverArt } from '../AlbumCover';
 import * as S from './styles';
 
 export interface HomeScreenProps {
@@ -38,10 +39,9 @@ export function HomeScreen({
 
       <S.RightPane>
         <S.RightPaneInner>
-          <S.Y2KGradientCover $gradient={activeMenu.y2kGradient}>
-            <S.AlbumOpticalRing />
-            <S.ArtworkBadge>{activeMenu.badge}</S.ArtworkBadge>
-          </S.Y2KGradientCover>
+          <S.AlbumArtFrame $size={128} $mobileSize={70}>
+            <CoverArt coverId={activeMenu.id} title={activeMenu.label} />
+          </S.AlbumArtFrame>
           <S.PreviewTitle>{activeMenu.previewTitle}</S.PreviewTitle>
           <S.PreviewSubtitle>{activeMenu.previewSubtitle}</S.PreviewSubtitle>
         </S.RightPaneInner>

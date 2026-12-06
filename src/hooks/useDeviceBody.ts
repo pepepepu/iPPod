@@ -46,8 +46,6 @@ export function useDeviceBody({
   const [isFrontFacing, setIsFrontFacing] = useState(true);
   const { camera, gl } = useThree();
   const isActive = powerStatus !== 'off';
-  // Enquanto o fone é plugado, o iPPod dá zoom out (mesma pose de desligado)
-  // para mostrar a entrada P2; ao terminar, volta ao zoom normal.
   const isShowcase = isActive && headphonesState === 'plugging';
 
   useFrame(() => {
