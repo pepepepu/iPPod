@@ -128,6 +128,10 @@ export function MobileView({
         </S.MobileScreenInnerWrap>
       </S.MobileScreenBezel>
 
+      <S.MobileQuickViewLink href="/rapido">
+        Versão rápida <span aria-hidden="true">↗</span>
+      </S.MobileQuickViewLink>
+
       <MobileClickWheel
         wheelRef={mobileWheelRef}
         wheelColor={colorPreset.wheelColor}
