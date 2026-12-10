@@ -1,4 +1,4 @@
-import { AlbumCover, CoverArt } from '../components/AlbumCover';
+import { AlbumCover } from '../components/AlbumCover';
 import { aboutContent } from '../content/sections/aboutContent';
 import { contactContent } from '../content/sections/contactContent';
 import {
@@ -9,34 +9,28 @@ import { quickContent } from '../content/sections/quickContent';
 import { whatIDoContent } from '../content/sections/whatIDoContent';
 import * as S from './styles';
 
-const NAV = [
-  { id: 'servicos', label: quickContent.sections.services },
-  { id: 'projetos', label: quickContent.sections.projects },
-  { id: 'trajetoria', label: quickContent.sections.path },
-  { id: 'contato', label: quickContent.sections.contact },
-];
+const email = contactContent.links.find((link) => link.id === 'cnt-email');
+const socials = contactContent.links.filter((link) => link.id !== 'cnt-email');
 
-const emailLink = contactContent.links.find((link) => link.id === 'cnt-email');
+// Barras do código de barras decorativo do rodapé (fixas, para o SSR bater com o cliente).
+const BARCODE = [3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 1, 1, 3, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 2, 1, 1, 3];
 
-function NewTabHint() {
+function NewTab() {
   return <S.VisuallyHidden> (abre em nova aba)</S.VisuallyHidden>;
 }
 
-function ExternalLink({
-  href,
-  children,
-  ...rest
-}: React.ComponentProps<typeof S.TrackLink> & { href: string }) {
-  const isMail = href.startsWith('mailto:');
+function Barcode() {
+  let x = 0;
   return (
-    <S.TrackLink
-      href={href}
-      {...(isMail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-      {...rest}
-    >
-      {children}
-      {!isMail && <NewTabHint />}
-    </S.TrackLink>
+    <svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true">
+      {BARCODE.map((width, index) => {
+        const bar = index % 2 === 0 && (
+          <rect key={index} x={x} y={0} width={width} height={40} fill="currentColor" />
+        );
+        x += width + 1;
+        return bar;
+      })}
+    </svg>
   );
 }
 
@@ -45,245 +39,172 @@ export function QuickView() {
     <S.Page>
       <S.SkipLink href="#conteudo">Pular para o conteúdo</S.SkipLink>
 
-      <S.TopBar>
-        <S.TopBarInner>
-          <S.Brand href="/" aria-label="iPPod: voltar para a experiência completa">
-            iPPod
-            <S.BrandStatus>{quickContent.statusLabel}</S.BrandStatus>
-          </S.Brand>
+      <S.TopStrip>
+        <S.BackLink href="/">
+          <span aria-hidden="true">←</span> {quickContent.ippodCta}
+        </S.BackLink>
+        <S.Catalog aria-hidden="true">{quickContent.catalog} · encarte</S.Catalog>
+      </S.TopStrip>
 
-          <S.Nav aria-label="Seções">
-            {NAV.map((item) => (
-              <S.NavLink key={item.id} href={`#${item.id}`}>
-                {item.label}
-              </S.NavLink>
+      <S.Sheet id="conteudo" tabIndex={-1}>
+        {/* Capa */}
+        <S.Cover>
+          <S.Stamp aria-hidden="true">{quickContent.stamp}</S.Stamp>
+
+          <S.Name>
+            {quickContent.name.split(' ').map((part) => (
+              <span key={part}>{part}</span>
             ))}
-          </S.Nav>
+            <S.VisuallyHidden>, {aboutContent.subtitle}</S.VisuallyHidden>
+          </S.Name>
+          <S.Role aria-hidden="true">
+            {quickContent.role} <em>/</em> {quickContent.location}
+          </S.Role>
 
-          <S.TopBarRight>
-            <S.Battery aria-hidden="true">
-              <span />
-            </S.Battery>
-            <S.PowerLink href="/">
-              {quickContent.ippodCta}
-              <span aria-hidden="true">▸</span>
-            </S.PowerLink>
-          </S.TopBarRight>
-        </S.TopBarInner>
-      </S.TopBar>
-
-      <S.Main id="conteudo" tabIndex={-1}>
-        <S.Hero aria-labelledby="hero-title">
-          <S.LcdScreen>
-            <S.HeroText>
-              <S.Tag>{quickContent.heroTag}</S.Tag>
-              <S.HeroTitle id="hero-title">
-                {quickContent.name}
-                <S.HeroRole>{aboutContent.subtitle}</S.HeroRole>
-              </S.HeroTitle>
-              <S.HeroLocation>
-                <S.LiveDot aria-hidden="true" />
-                <span>
-                  {quickContent.location} • {quickContent.availability}
-                </span>
-              </S.HeroLocation>
-              <S.Lead>{aboutContent.tracks[0].content}</S.Lead>
-              <S.Lead>{quickContent.pitch}</S.Lead>
-
-              <S.CtaRow>
-                {emailLink && (
-                  <S.PrimaryButton href={emailLink.url}>
-                    Falar comigo
-                  </S.PrimaryButton>
-                )}
-                {contactContent.links
-                  .filter((link) => link.id !== 'cnt-email')
-                  .map((link) => (
-                    <S.SecondaryButton
-                      key={link.id}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.label}
-                      <NewTabHint />
-                    </S.SecondaryButton>
-                  ))}
-              </S.CtaRow>
-            </S.HeroText>
-
-            <S.HeroCover aria-hidden="true">
-              <S.CoverFrame>
-                <CoverArt coverId="about" />
-              </S.CoverFrame>
-              <S.NowPlaying>
-                <S.NowPlayingLabel>TOCANDO AGORA</S.NowPlayingLabel>
-                <span>Portfólio // Lado A</span>
-              </S.NowPlaying>
-            </S.HeroCover>
-          </S.LcdScreen>
-
-          <S.FactList aria-label="Resumo">
-            {quickContent.quickFacts.map((fact) => (
-              <li key={fact}>{fact}</li>
+          <S.Notes>
+            <S.Hello>{quickContent.linerNotes[0]}</S.Hello>
+            {quickContent.linerNotes.slice(1).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
-          </S.FactList>
-        </S.Hero>
+            <S.QuickContact>
+              {email && (
+                <S.Marker href={email.url}>{email.value}</S.Marker>
+              )}
+              {socials.map((link) => (
+                <S.PlainLink
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label.toLowerCase()}
+                  <NewTab />
+                </S.PlainLink>
+              ))}
+            </S.QuickContact>
+          </S.Notes>
 
-        <S.Section id="servicos" aria-labelledby="servicos-title">
-          <S.SectionHeader>
-            <S.SectionNumber aria-hidden="true">01</S.SectionNumber>
-            <S.SectionTitle id="servicos-title">
-              {quickContent.sections.services}
-            </S.SectionTitle>
-          </S.SectionHeader>
+          <S.Sticker>
+            <span aria-hidden="true">{quickContent.sticker}</span>
+            <S.VisuallyHidden>{quickContent.availability}</S.VisuallyHidden>
+          </S.Sticker>
+        </S.Cover>
 
-          <S.ServiceGrid>
-            {whatIDoContent.topics.map((topic) => (
-              <S.ServiceCard key={topic.id} $gradient={topic.y2kGradient}>
-                <S.ServiceTop>
-                  <S.ServiceTitle>{topic.label}</S.ServiceTitle>
-                  <S.Equalizer aria-hidden="true">
-                    {topic.bars.map((bar, index) => (
-                      <span key={index} style={{ height: `${bar}%` }} />
-                    ))}
-                  </S.Equalizer>
-                </S.ServiceTop>
-                <S.ServiceSubtitle>{topic.subtitle}</S.ServiceSubtitle>
-                <S.ServiceText>{topic.description}</S.ServiceText>
-                <S.ServiceTools>{topic.tools}</S.ServiceTools>
-              </S.ServiceCard>
-            ))}
-          </S.ServiceGrid>
-        </S.Section>
+        {/* Faixas */}
+        <S.Block aria-labelledby="faixas">
+          <S.BlockTitle id="faixas">{quickContent.sections.tracks}</S.BlockTitle>
+          <S.Aside>{quickContent.tracksNote}</S.Aside>
 
-        <S.Section id="projetos" aria-labelledby="projetos-title">
-          <S.SectionHeader>
-            <S.SectionNumber aria-hidden="true">02</S.SectionNumber>
-            <S.SectionTitle id="projetos-title">
-              {quickContent.sections.projects}
-            </S.SectionTitle>
-          </S.SectionHeader>
-          <S.SectionIntro>{quickContent.projectsIntro}</S.SectionIntro>
-
-          {projectAlbumsContent.map((album) => (
-            <S.Album key={album.id} aria-labelledby={`album-${album.id}`}>
-              <S.AlbumHeader>
-                <S.AlbumCoverBox aria-hidden="true">
+          {projectAlbumsContent.map((album, albumIndex) => (
+            <S.Disc key={album.id} aria-labelledby={`disco-${album.id}`}>
+              <S.DiscHeader>
+                <S.DiscCover $tilt={albumIndex % 2 === 0 ? -4 : 3} aria-hidden="true">
                   <AlbumCover albumId={album.id} />
-                </S.AlbumCoverBox>
+                </S.DiscCover>
                 <div>
-                  <S.AlbumYear>{album.year}</S.AlbumYear>
-                  <S.AlbumTitle id={`album-${album.id}`}>
-                    {album.title}
-                  </S.AlbumTitle>
-                  <S.AlbumMeta>{album.artist}</S.AlbumMeta>
-                  <S.AlbumMeta>{album.credits}</S.AlbumMeta>
+                  <S.DiscKicker>
+                    disco {albumIndex + 1} · {album.year.toLowerCase()}
+                  </S.DiscKicker>
+                  <S.DiscTitle id={`disco-${album.id}`}>{album.title}</S.DiscTitle>
+                  <S.DiscCredits>{album.credits}</S.DiscCredits>
                 </div>
-              </S.AlbumHeader>
+              </S.DiscHeader>
 
-              <S.TrackGrid>
-                {getAlbumProjects(album).map((project) => (
-                  <S.Track key={project.id} $gradient={project.y2kGradient}>
-                    <S.TrackContext>
-                      <span aria-hidden="true">{project.trackNumber}</span>
-                      {project.contextLabel}
-                    </S.TrackContext>
-                    <S.TrackTitle>{project.title}</S.TrackTitle>
-                    <S.TrackText>{project.description}</S.TrackText>
-                    <S.TagList aria-label="Tecnologias">
-                      {project.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </S.TagList>
-                    <S.TrackLinks>
-                      {project.liveUrl && project.liveUrl !== '#' && (
-                        <ExternalLink
-                          href={project.liveUrl}
-                          aria-label={`${project.liveLabel ?? 'Visitar site'}: ${project.title}`}
-                        >
-                          {project.liveLabel ?? 'Visitar site'} ↗
-                        </ExternalLink>
-                      )}
-                      {project.repoUrl && (
-                        <ExternalLink
-                          href={project.repoUrl}
-                          aria-label={`Código no GitHub: ${project.title}`}
-                        >
-                          Código ↗
-                        </ExternalLink>
-                      )}
-                    </S.TrackLinks>
-                  </S.Track>
-                ))}
-              </S.TrackGrid>
-            </S.Album>
+              <S.Tracklist>
+                {getAlbumProjects(album).map((project) => {
+                  const live = project.liveUrl && project.liveUrl !== '#' ? project.liveUrl : null;
+                  return (
+                    <S.TrackRow key={project.id}>
+                      <S.TrackNo aria-hidden="true">{project.trackNumber}</S.TrackNo>
+                      <div>
+                        <S.TrackName>{project.title}</S.TrackName>
+                        <S.TrackWhere>{(project.contextLabel.split('//')[1] ?? project.contextLabel).trim()}</S.TrackWhere>
+                        <S.TrackDesc>{project.description}</S.TrackDesc>
+                        <S.TrackTags>{project.tags.join(' · ')}</S.TrackTags>
+                      </div>
+                      <S.TrackLinks>
+                        {live && (
+                          <S.PlainLink href={live} target="_blank" rel="noopener noreferrer">
+                            {(project.liveLabel ?? 'visitar').toLowerCase()}
+                            <S.VisuallyHidden>: {project.title}</S.VisuallyHidden>
+                            <NewTab />
+                          </S.PlainLink>
+                        )}
+                        {project.repoUrl && (
+                          <S.PlainLink href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                            código
+                            <S.VisuallyHidden>: {project.title}</S.VisuallyHidden>
+                            <NewTab />
+                          </S.PlainLink>
+                        )}
+                      </S.TrackLinks>
+                    </S.TrackRow>
+                  );
+                })}
+              </S.Tracklist>
+            </S.Disc>
           ))}
-        </S.Section>
+        </S.Block>
 
-        <S.Section id="trajetoria" aria-labelledby="trajetoria-title">
-          <S.SectionHeader>
-            <S.SectionNumber aria-hidden="true">03</S.SectionNumber>
-            <S.SectionTitle id="trajetoria-title">
-              {quickContent.sections.path}
-            </S.SectionTitle>
-          </S.SectionHeader>
+        {/* Créditos */}
+        <S.CreditsGrid>
+          <S.Block aria-labelledby="instrumentos">
+            <S.BlockTitle id="instrumentos">{quickContent.sections.credits}</S.BlockTitle>
+            <S.CreditsLead>{quickContent.creditsLead}</S.CreditsLead>
+            <S.CreditList>
+              {whatIDoContent.topics.map((topic) => (
+                <li key={topic.id}>
+                  <strong>{topic.label.toLowerCase()}</strong>
+                  <span>{topic.tools.replace(/ • /g, ', ')}</span>
+                </li>
+              ))}
+            </S.CreditList>
+          </S.Block>
 
-          <S.PathList>
-            {aboutContent.tracks.slice(1).map((track) => (
-              <li key={track.id}>
-                <S.Tag as="p">{track.tag}</S.Tag>
-                <S.PathTitle>{track.label.replace(/^\d+\.\s*/, '')}</S.PathTitle>
-                <S.ServiceText>{track.content}</S.ServiceText>
-              </li>
+          <S.Block aria-labelledby="gravado">
+            <S.BlockTitle id="gravado">{quickContent.sections.recorded}</S.BlockTitle>
+            <S.CreditList>
+              {aboutContent.tracks.slice(1).map((track) => (
+                <li key={track.id}>
+                  <strong>{track.label.replace(/^\d+\.\s*/, '').replace('//', '/')}</strong>
+                  <span>{track.content}</span>
+                </li>
+              ))}
+            </S.CreditList>
+          </S.Block>
+        </S.CreditsGrid>
+
+        {/* Contato */}
+        <S.Block aria-labelledby="contato">
+          <S.BlockTitle id="contato">{quickContent.sections.contact}</S.BlockTitle>
+          <S.ContactLine>
+            {email && <S.BigMail href={email.url}>{email.value}</S.BigMail>}
+            <S.Aside as="span">{quickContent.contactNote}</S.Aside>
+          </S.ContactLine>
+          <S.QuickContact>
+            {socials.map((link) => (
+              <S.PlainLink key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.value}
+                <NewTab />
+              </S.PlainLink>
             ))}
-          </S.PathList>
-        </S.Section>
+          </S.QuickContact>
+        </S.Block>
 
-        <S.Section id="contato" aria-labelledby="contato-title">
-          <S.ContactPanel>
-            <S.SectionHeader>
-              <S.SectionNumber aria-hidden="true">04</S.SectionNumber>
-              <S.SectionTitle id="contato-title">
-                {quickContent.sections.contact}
-              </S.SectionTitle>
-            </S.SectionHeader>
-            <S.Lead>{contactContent.message}</S.Lead>
-
-            <S.ContactList>
-              {contactContent.links.map((link) => {
-                const isMail = link.url.startsWith('mailto:');
-                return (
-                  <li key={link.id}>
-                    <S.ContactLink
-                      href={link.url}
-                      $gradient={link.y2kGradient}
-                      {...(isMail
-                        ? {}
-                        : { target: '_blank', rel: 'noopener noreferrer' })}
-                    >
-                      <S.ContactProtocol>{link.protocol}</S.ContactProtocol>
-                      <S.ContactLabel>{link.label}</S.ContactLabel>
-                      <S.ContactValue>{link.value}</S.ContactValue>
-                      {!isMail && <NewTabHint />}
-                    </S.ContactLink>
-                  </li>
-                );
-              })}
-            </S.ContactList>
-          </S.ContactPanel>
-        </S.Section>
-      </S.Main>
-
-      <S.Footer>
-        <S.FooterInner>
-          <S.LegendLink href="/">
-            <S.Key aria-hidden="true">MENU</S.Key>
-            {quickContent.ippodCta}
-          </S.LegendLink>
-          <S.FooterText>{quickContent.ippodHint}</S.FooterText>
-        </S.FooterInner>
-      </S.Footer>
+        <S.Colophon>
+          <S.Barcode>
+            <Barcode />
+            <span aria-hidden="true">{quickContent.catalog}</span>
+          </S.Barcode>
+          <div>
+            <p>{quickContent.ippodHint}</p>
+            <p>
+              <S.PlainLink href="/">{quickContent.ippodCta} →</S.PlainLink>
+            </p>
+            <S.Fine>{quickContent.footer}</S.Fine>
+          </div>
+        </S.Colophon>
+      </S.Sheet>
     </S.Page>
   );
 }
