@@ -1,27 +1,30 @@
-// Textos exclusivos da Visualização rápida (/rapido).
-// O restante da página reaproveita o conteúdo das outras seções.
+// Textos exclusivos da versão rápida (/rapido), escrita como o encarte de um CD.
+// O resto da página reaproveita o conteúdo das outras seções.
+// Ajuste à vontade: são os textos com a sua voz.
 export const quickContent = {
-  statusLabel: 'Visualização rápida',
-  heroTag: 'SYSTEM ID // PEPE',
+  catalog: 'IPPOD-001',
   name: 'Pedro Paulo',
-  location: 'Sergipe, Brasil',
-  pitch:
-    'Direção criativa é o meu diferencial: a ideia, o conceito e a estética são meus. O código entrega tudo isso rápido, acessível e funcionando no celular.',
-  availability: 'Aberto a projetos freelance e vagas de front-end',
-  quickFacts: [
-    'Front-End • UI/UX • Motion • Web 3D',
-    'Analista de Sistemas na SEAD / ZDoc',
-    'Engenharia de Computação na UFS',
+  nickname: 'Pepe',
+  role: 'front-end & ui/ux',
+  location: 'Sergipe',
+  linerNotes: [
+    'Oi, eu sou o Pepe.',
+    'Faço sites que as pessoas lembram depois de fechar a aba. Desenho a interface, escrevo o código e cuido do movimento, então a ideia não se perde no caminho entre o Figma e o navegador.',
+    'Uso IA como ferramenta, igual uso o Figma. A ideia, o conceito e a estética saem daqui.',
   ],
+  sticker: 'agenda aberta!',
+  availability: 'Agenda aberta para freelas e vagas.',
+  stamp: 'versão rápida',
   sections: {
-    services: 'O que eu faço',
-    projects: 'Projetos',
-    path: 'Trajetória',
-    contact: 'Contato',
+    tracks: 'Faixas',
+    credits: 'Instrumentos',
+    recorded: 'Gravado em',
+    contact: 'Fala comigo',
   },
-  projectsIntro:
-    'Organizados como no iPPod: cada álbum reúne um tipo de trabalho, do autoral ao serviço público.',
-  ippodCta: 'Ligar o iPPod',
-  ippodHint:
-    'Esta é a versão rápida. A experiência completa é um iPod 3D que você liga com a tecla P.',
+  tracksNote: 'lado a, ao vivo e horário comercial: três discos, uma discografia só.',
+  creditsLead: 'Pedro Paulo toca:',
+  contactNote: 'Respondo rápido. Juro.',
+  ippodCta: 'ligar o iPPod',
+  ippodHint: 'Você está lendo o encarte. O disco de verdade é um iPod 3D que liga com a tecla P.',
+  footer: '℗ 2026 Pedro Paulo. Feito em Sergipe.',
 };
