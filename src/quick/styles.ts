@@ -1,16 +1,13 @@
-import styled, { createGlobalStyle, css } from 'styled-components';
+import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 
-// Paleta do encarte: papel, tinta e o azul de seleção do LCD do iPPod.
-const ink = '#151515';
-const inkSoft = '#4b4a47';
-const paper = '#f3f0e8';
+const ink = '#141414';
+const inkSoft = '#4a4844';
 const blue = '#1362d6';
-const pink = '#e4007c';
 
-const display = "'Encarte Bebas', Impact, 'Arial Narrow', sans-serif";
-const typewriter = "'Encarte Typewriter', 'Courier New', monospace";
-const lcd = "'Encarte VT323', monospace";
-const body = "'Plus Jakarta Sans', 'Tahoma', sans-serif";
+const bebas = "'Cover Bebas Neue', Impact, sans-serif";
+const michroma = "'Cover Michroma', sans-serif";
+const orbitron = "'Cover Orbitron', sans-serif";
+const body = "'Plus Jakarta Sans', Tahoma, sans-serif";
 
 const focus = css`
   &:focus-visible {
@@ -19,24 +16,15 @@ const focus = css`
   }
 `;
 
+const spin = keyframes`
+  to { transform: rotate(360deg); }
+`;
+
 export const QuickGlobalStyle = createGlobalStyle`
-  @font-face {
-    font-family: 'Encarte Bebas';
-    src: url('/fonts/covers/BebasNeue.woff2') format('woff2');
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'Encarte Typewriter';
-    src: url('/fonts/covers/SpecialElite.woff2') format('woff2');
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'Encarte VT323';
-    src: url('/fonts/covers/VT323.woff2') format('woff2');
-    font-display: swap;
-  }
+  @font-face { font-family: 'Cover Bebas Neue'; src: url('/fonts/covers/BebasNeue.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Cover Michroma'; src: url('/fonts/covers/Michroma.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Cover Orbitron'; src: url('/fonts/covers/Orbitron.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: 'Cover Monoton'; src: url('/fonts/covers/Monoton.woff2') format('woff2'); font-display: swap; }
 
   html,
   body,
@@ -47,7 +35,8 @@ export const QuickGlobalStyle = createGlobalStyle`
   }
 
   body {
-    background: #c9ccd1;
+    background:
+      radial-gradient(ellipse at 50% 0%, #f4f6f9 0%, #d9dfe8 45%, #b4becc 100%) fixed;
   }
 
   *,
@@ -56,15 +45,11 @@ export const QuickGlobalStyle = createGlobalStyle`
     user-select: text;
   }
 
-  ::selection {
-    background: ${blue};
-    color: #fff;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
+      animation: none !important;
       transition: none !important;
     }
   }
@@ -80,11 +65,15 @@ export const VisuallyHidden = styled.span`
   white-space: nowrap;
 `;
 
-export const Page = styled.div`
+export const Table = styled.div`
   min-height: 100dvh;
-  padding: 0 16px 56px;
+  padding: 0 20px 80px;
   font-family: ${body};
   color: ${ink};
+
+  @media (max-width: 600px) {
+    padding: 0 12px 48px;
+  }
 `;
 
 export const SkipLink = styled.a`
@@ -102,439 +91,581 @@ export const SkipLink = styled.a`
 `;
 
 export const TopStrip = styled.div`
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 18px 4px 14px;
+  padding: 18px 0;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   gap: 12px;
+  font-size: 0.85rem;
 `;
 
 export const BackLink = styled.a`
-  font-family: ${typewriter};
-  font-size: 0.95rem;
+  font-weight: 700;
   color: ${ink};
 
   &:hover {
-    text-decoration: underline;
+    color: ${blue};
   }
 
   ${focus}
 `;
 
-export const Catalog = styled.span`
-  font-family: ${lcd};
-  font-size: 1.05rem;
-  letter-spacing: 1px;
-  color: #55585e;
+export const TopNote = styled.span`
+  font-family: ${orbitron};
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4a5160;
 `;
 
-/* A folha do encarte */
-export const Sheet = styled.main`
-  position: relative;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 56px 64px 40px;
-  background: ${paper};
-  box-shadow:
-    0 1px 0 #fff inset,
-    0 2px 2px rgba(0, 0, 0, 0.06),
-    0 18px 40px -12px rgba(0, 0, 0, 0.35);
+/* ---------- Caixa de acrílico ---------- */
 
-
-  &:focus {
-    outline: none;
-  }
-
-  @media (max-width: 700px) {
-    padding: 36px 22px 28px;
-  }
-`;
-
-/* ---------- Capa ---------- */
-
-export const Cover = styled.header`
-  position: relative;
+export const Hero = styled.header`
+  max-width: 980px;
+  margin: 12px auto 0;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  column-gap: 48px;
-  padding-bottom: 48px;
-  border-bottom: 2px solid ${ink};
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 40px;
 
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 `;
 
-export const Name = styled.h1`
-  grid-row: span 2;
-  font-family: ${display};
+export const CaseArea = styled.div`
+  position: relative;
+  width: min(100%, 560px);
+  padding-right: 18%;
+
+  @media (max-width: 860px) {
+    margin: 0 auto;
+  }
+`;
+
+export const Disc = styled.div`
+  position: absolute;
+  top: 6%;
+  right: 0;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 7%, #e8ecf2 7% 8.5%, transparent 8.5% 15%, rgba(255, 255, 255, 0.5) 15% 15.6%, transparent 15.6%),
+    conic-gradient(from 30deg, #d7dde6, #f9fbff, #b9f3ff, #f4d0ff, #fff7c2, #d7dde6, #f9fbff, #c8d0dc, #d7dde6);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.15),
+    0 10px 24px rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s ease;
+
+  ${CaseArea}:hover & {
+    animation: ${spin} 6s linear infinite;
+  }
+`;
+
+export const DiscLabel = styled.div`
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 21%, rgba(255, 255, 255, 0.85) 21% 23%, transparent 23%),
+    radial-gradient(circle at 35% 30%, #00f0ff 0%, #1d4ed8 45%, #090d16 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 14%;
+  color: #fff;
+
+  span {
+    font-family: 'Cover Monoton', sans-serif;
+    font-size: clamp(0.9rem, 3vw, 1.5rem);
+    color: #bdf7ff;
+  }
+
+  small {
+    font-family: ${orbitron};
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+  }
+
+  &::before {
+    content: 'PEDRO PAULO';
+    position: absolute;
+    top: 16%;
+    font-family: ${bebas};
+    font-size: clamp(0.9rem, 2.6vw, 1.35rem);
+    letter-spacing: 2px;
+  }
+`;
+
+export const JewelCase = styled.div`
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 142 / 125;
+  display: grid;
+  grid-template-columns: 7% 1fr;
+  padding: 2.2% 2.2% 2.2% 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(210, 220, 235, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.12),
+    inset 0 0 18px rgba(255, 255, 255, 0.5),
+    0 30px 40px -18px rgba(10, 14, 22, 0.55),
+    0 4px 10px rgba(10, 14, 22, 0.2);
+`;
+
+export const Hinge = styled.div`
+  border-radius: 5px 0 0 5px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0 2px, transparent 2px 6px),
+    linear-gradient(90deg, #6b7380 0%, #c8ced8 40%, #8a929e 75%, #4b525d 100%);
+  opacity: 0.85;
+`;
+
+export const CoverSlot = styled.div`
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+`;
+
+export const Plastic = styled.div`
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 22%, transparent 23%, transparent 62%, rgba(255, 255, 255, 0.18) 63%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 6%);
+`;
+
+export const ShopSticker = styled.div`
+  position: absolute;
+  z-index: 2;
+  right: 5%;
+  top: 6%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe14d;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transform: rotate(14deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #c4001d;
+  line-height: 1;
+  text-align: center;
+
+  strong {
+    font-family: ${bebas};
+    font-size: clamp(1rem, 3.4vw, 1.7rem);
+    font-weight: 400;
+  }
+
+  span {
+    font-family: ${body};
+    font-size: clamp(0.55rem, 1.6vw, 0.78rem);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+`;
+
+/* Etiqueta de prateleira com o título real (h1) */
+export const ShelfTag = styled.div`
+  position: relative;
+  padding: 22px 22px 20px;
+  background: #fff;
+  border-top: 6px solid ${blue};
+  box-shadow: 0 10px 24px rgba(10, 14, 22, 0.15);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d9dfe8;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+`;
+
+export const ShelfKicker = styled.p`
+  font-family: ${orbitron};
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  color: #5a6578;
+`;
+
+export const ShelfTitle = styled.h1`
+  margin-top: 6px;
+  font-family: ${bebas};
   font-weight: 400;
-  font-size: clamp(5.2rem, 17vw, 10.5rem);
-  line-height: 0.82;
-  letter-spacing: -1px;
+  font-size: 2.8rem;
+  line-height: 0.95;
 
   span {
     display: block;
-  }
-
-  span:last-of-type {
-    padding-left: 0.5em;
-  }
-
-  @media (max-width: 760px) {
-    grid-row: auto;
-  }
-`;
-
-export const Role = styled.p`
-  grid-column: 1;
-  margin-top: 18px;
-  font-family: ${typewriter};
-  font-size: 1.05rem;
-
-  em {
-    font-style: normal;
+    margin-top: 6px;
+    font-family: ${body};
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
     color: ${blue};
   }
 `;
 
-export const Notes = styled.div`
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  align-self: end;
-  font-size: 1rem;
-  line-height: 1.65;
+export const ShelfMeta = styled.p`
+  margin-top: 10px;
+  font-size: 0.85rem;
   color: ${inkSoft};
-
-  p + p {
-    margin-top: 12px;
-  }
-
-  @media (max-width: 760px) {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 28px;
-  }
 `;
 
-export const Hello = styled.p`
-  font-family: ${typewriter};
-  font-size: 1.35rem;
-  color: ${ink};
-`;
-
-export const QuickContact = styled.p`
+export const ShelfLinks = styled.p`
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 18px;
-  margin-top: 18px !important;
-`;
-
-export const Marker = styled.a`
+  gap: 6px 14px;
+  margin-top: 14px;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: ${ink};
-  background: linear-gradient(transparent 55%, rgba(19, 98, 214, 0.28) 55%, rgba(19, 98, 214, 0.28) 92%, transparent 92%);
-  word-break: break-all;
-
-  &:hover {
-    background: linear-gradient(transparent 0%, rgba(19, 98, 214, 0.28) 0%);
-  }
-
-  ${focus}
 `;
 
-export const PlainLink = styled.a`
-  color: ${ink};
+export const PrintLink = styled.a`
+  color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 
   &:hover {
     color: ${blue};
-    text-decoration-thickness: 2px;
   }
 
   ${focus}
 `;
 
-export const Stamp = styled.p`
-  position: absolute;
-  top: -30px;
-  right: -18px;
-  padding: 4px 10px 2px;
-  border: 2px solid ${blue};
-  border-radius: 3px;
-  font-family: ${display};
-  font-size: 1.4rem;
-  letter-spacing: 2px;
-  color: ${blue};
-  transform: rotate(6deg);
-  opacity: 0.8;
+/* ---------- Encarte ---------- */
 
-  @media (max-width: 700px) {
-    top: -22px;
-    right: -6px;
-    font-size: 1.1rem;
-  }
-`;
-
-export const Sticker = styled.p`
-  position: absolute;
-  left: 38%;
-  bottom: -46px;
-  width: 96px;
-  height: 96px;
-  display: grid;
-  place-items: center;
-  padding: 14px;
-  border-radius: 50%;
-  background: ${pink};
-  color: #fff;
-  font-family: ${display};
-  font-size: 1.3rem;
-  line-height: 0.95;
-  text-align: center;
-  letter-spacing: 0.5px;
-  transform: rotate(-12deg);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-
-  @media (max-width: 760px) {
-    left: auto;
-    right: 0;
-    bottom: -44px;
-    width: 84px;
-    height: 84px;
-    font-size: 1.15rem;
-  }
-`;
-
-/* ---------- Blocos ---------- */
-
-export const Block = styled.section`
-  margin-top: 56px;
-`;
-
-export const BlockTitle = styled.h2`
-  font-family: ${display};
-  font-weight: 400;
-  font-size: 2.6rem;
-  line-height: 1;
-  letter-spacing: 0.5px;
-`;
-
-export const Aside = styled.p`
-  margin-top: 4px;
-  font-family: ${typewriter};
-  font-size: 0.95rem;
-  color: ${inkSoft};
-`;
-
-export const Disc = styled.section`
-  margin-top: 36px;
-`;
-
-export const DiscHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid ${ink};
-`;
-
-export const DiscCover = styled.div<{ $tilt: number }>`
-  flex-shrink: 0;
-  width: 72px;
-  aspect-ratio: 1;
-  transform: rotate(${({ $tilt }) => $tilt}deg);
-  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.18);
-`;
-
-export const DiscKicker = styled.p`
-  font-family: ${lcd};
-  font-size: 1.05rem;
-  color: ${inkSoft};
-`;
-
-export const DiscTitle = styled.h3`
-  font-family: ${display};
-  font-weight: 400;
-  font-size: 1.9rem;
-  line-height: 1;
-`;
-
-export const DiscCredits = styled.p`
-  font-size: 0.88rem;
-  font-style: italic;
-  color: ${inkSoft};
-`;
-
-export const Tracklist = styled.ol``;
-
-export const TrackRow = styled.li`
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 4px 16px;
-  padding: 16px 0;
-  border-bottom: 1px dashed rgba(21, 21, 21, 0.3);
-
-  @media (max-width: 600px) {
-    grid-template-columns: 28px minmax(0, 1fr);
-  }
-`;
-
-export const TrackNo = styled.span`
-  font-family: ${lcd};
-  font-size: 1.3rem;
-  line-height: 1.1;
-  color: ${blue};
-`;
-
-export const TrackName = styled.h4`
-  display: inline;
-  font-size: 1.08rem;
-  font-weight: 700;
-`;
-
-export const TrackWhere = styled.span`
-  margin-left: 10px;
-  font-size: 0.82rem;
-  color: ${inkSoft};
-
-  &::before {
-    content: '— ';
-  }
-`;
-
-export const TrackDesc = styled.p`
-  margin-top: 4px;
-  max-width: 58ch;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: ${inkSoft};
-`;
-
-export const TrackTags = styled.p`
-  margin-top: 6px;
-  font-family: ${lcd};
-  font-size: 1rem;
-  color: #6b6a66;
-`;
-
-export const TrackLinks = styled.div`
+export const Booklet = styled.main`
+  max-width: 980px;
+  margin: 72px auto 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  font-size: 0.9rem;
-  white-space: nowrap;
+  gap: 56px;
 
-  @media (max-width: 600px) {
-    grid-column: 2;
-    flex-direction: row;
-    gap: 16px;
-    margin-top: 6px;
+  &:focus {
+    outline: none;
   }
 `;
 
-/* ---------- Créditos ---------- */
-
-export const CreditsGrid = styled.div`
+export const Spread = styled.section`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 48px;
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.12),
+    0 26px 40px -20px rgba(10, 14, 22, 0.5);
 
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
   }
 `;
 
-export const CreditsLead = styled.p`
-  margin-top: 10px;
-  font-family: ${typewriter};
+export const Page = styled.div<{ $paper?: string; $bleed?: boolean }>`
+  position: relative;
+  /* páginas quadradas: a altura mínima é a largura da página */
+  min-height: calc(min(980px, 100vw - 40px) / 2);
+  min-width: 0;
+  padding: ${({ $bleed }) => ($bleed ? '8%' : '9% 9% 12%')};
+  background: ${({ $paper }) => $paper ?? '#111'};
+  display: ${({ $bleed }) => ($bleed ? 'grid' : 'block')};
+  place-items: ${({ $bleed }) => ($bleed ? 'center' : 'normal')};
+
+  /* sombra da dobra do encarte */
+  &:first-child::after,
+  &:last-child::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+  }
+
+  &:first-child::after {
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.14));
+  }
+
+  &:last-child::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent);
+  }
+
+  @media (max-width: 760px) {
+    min-height: 0;
+    padding: ${({ $bleed }) => ($bleed ? '10% 10% 14%' : '32px 22px 44px')};
+
+    &:first-child::after,
+    &:last-child::before {
+      display: none;
+    }
+  }
+`;
+
+export const PageKicker = styled.p`
+  font-family: ${michroma};
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b6760;
+`;
+
+export const PageTitle = styled.h2`
+  margin: 4px 0 14px;
+  font-family: ${bebas};
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1;
+`;
+
+export const Note = styled.p`
+  margin-top: 12px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: ${inkSoft};
+`;
+
+export const NoteLabel = styled.strong`
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: ${ink};
 `;
 
 export const CreditList = styled.ul`
-  margin-top: 10px;
+  li + li {
+    margin-top: 12px;
+  }
 
-  li {
-    padding: 10px 0;
-    border-bottom: 1px dashed rgba(21, 21, 21, 0.3);
+  h3 {
     font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  p {
+    font-size: 0.86rem;
     line-height: 1.5;
     color: ${inkSoft};
   }
+`;
 
-  strong {
-    display: block;
-    color: ${ink};
+export const Small = styled.span`
+  display: block;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #6b6760;
+`;
+
+export const PageNumber = styled.span<{ $light?: boolean }>`
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: ${({ $light }) => ($light ? 'rgba(255,255,255,0.75)' : '#8a857c')};
+`;
+
+export const TrackList = styled.ol`
+  margin-top: 14px;
+  border-top: 1px solid ${ink};
+
+  li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.15);
   }
 `;
 
-/* ---------- Contato ---------- */
+export const TrackHead = styled.div`
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
 
-export const ContactLine = styled.div`
+  h3 {
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+`;
+
+export const TrackNo = styled.span`
+  font-weight: 800;
+  color: ${blue};
+`;
+
+export const TrackWhere = styled.span`
+  font-size: 0.74rem;
+  color: #6b6760;
+`;
+
+export const TrackText = styled.p`
+  margin-top: 2px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: ${inkSoft};
+`;
+
+export const TrackFoot = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 18px;
-  margin-top: 12px;
+  gap: 2px 12px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  ${Small} {
+    flex: 1 1 100%;
+  }
 `;
 
-export const BigMail = styled.a`
-  font-size: clamp(1.15rem, 4.2vw, 2.1rem);
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
+export const PrintedArt = styled.div`
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+`;
+
+/* ---------- Contracapa / bandeja ---------- */
+
+export const TrayCard = styled.section`
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  background: #f6f3ec;
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.12),
+    0 26px 40px -20px rgba(10, 14, 22, 0.5);
+
+  @media (max-width: 600px) {
+    grid-template-columns: 22px 1fr 22px;
+  }
+`;
+
+export const Spine = styled.div<{ $right?: boolean }>`
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  writing-mode: vertical-rl;
+  transform: ${({ $right }) => ($right ? 'none' : 'rotate(180deg)')};
+  background: linear-gradient(90deg, #090d16, #1d4ed8);
+  color: #fff;
+  font-family: ${bebas};
+  font-size: 1.05rem;
+  letter-spacing: 3px;
+
+  @media (max-width: 600px) {
+    font-size: 0.8rem;
+  }
+`;
+
+export const TrayBody = styled.div`
+  padding: 32px 36px 24px;
+  border-left: 1px dashed rgba(0, 0, 0, 0.18);
+  border-right: 1px dashed rgba(0, 0, 0, 0.18);
+
+  @media (max-width: 600px) {
+    padding: 24px 16px 18px;
+  }
+`;
+
+export const TrayColumns = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const TrayTracks = styled.ol`
+  columns: 1;
+  font-size: 0.9rem;
+
+  li {
+    display: flex;
+    gap: 10px;
+    padding: 3px 0;
+  }
+
+  li span {
+    min-width: 22px;
+    font-weight: 800;
+    color: ${blue};
+  }
+`;
+
+export const TrayContact = styled.div`
+  p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: ${inkSoft};
+  }
+`;
+
+export const MailLink = styled.a`
+  display: inline-block;
+  margin-top: 14px;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  font-weight: 800;
   color: ${ink};
   word-break: break-all;
-  background: linear-gradient(transparent 62%, rgba(228, 0, 124, 0.25) 62%, rgba(228, 0, 124, 0.25) 90%, transparent 90%);
+  background: linear-gradient(transparent 60%, #ffe14d 60%);
 
   &:hover {
-    color: ${pink};
+    color: ${blue};
   }
 
   ${focus}
 `;
 
-/* ---------- Rodapé ---------- */
-
-export const Colophon = styled.footer`
+export const TrayFooter = styled.div`
   display: flex;
-  gap: 28px;
-  align-items: flex-start;
-  margin-top: 64px;
-  padding-top: 20px;
-  border-top: 2px solid ${ink};
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: ${inkSoft};
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: 28px;
 
   @media (max-width: 600px) {
-    flex-direction: column-reverse;
-    gap: 18px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 `;
 
-export const Barcode = styled.div`
+export const BarcodeBox = styled.div`
   flex-shrink: 0;
-  align-self: flex-start;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 10px 4px;
+  padding: 6px 8px 2px;
   background: #fff;
-  color: ${ink};
-  font-family: ${lcd};
-  font-size: 0.95rem;
-  letter-spacing: 2px;
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
 `;
 
-export const Fine = styled.p`
-  margin-top: 8px;
-  font-size: 0.78rem;
-  color: #6b6a66;
+export const Legal = styled.div`
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #6b6760;
+
+  p + p {
+    margin-top: 4px;
+  }
 `;
