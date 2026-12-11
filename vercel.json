@@ -4,6 +4,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/rapido",
+      "destination": "/rapido.html"
+    },
+    {
+      "source": "/rapido/",
+      "destination": "/rapido.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

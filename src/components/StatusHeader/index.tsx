@@ -17,7 +17,12 @@ export function StatusHeader({ isDeviceActive }: StatusHeaderProps) {
         </span>
       </S.TopHeaderBadge>
 
-      <S.TopRightCredit>Powered by Pedro Paulo</S.TopRightCredit>
+      <S.TopRightGroup>
+        <S.QuickViewLink href="/rapido">
+          Versão rápida <span aria-hidden="true">↗</span>
+        </S.QuickViewLink>
+        <S.TopRightCredit>Powered by Pedro Paulo</S.TopRightCredit>
+      </S.TopRightGroup>
     </>
   );
 }

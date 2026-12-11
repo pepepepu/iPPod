@@ -78,3 +78,26 @@ export const MobileScreenInnerWrap = styled.div`
   position: relative;
   z-index: 3;
 `;
+export const MobileQuickViewLink = styled.a`
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(10, 14, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: ${theme.fonts.display};
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 3px solid #5ca9ff;
+    outline-offset: 2px;
+  }
+`;
