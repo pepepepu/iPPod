@@ -8,7 +8,15 @@ import {
   type RefObject,
   type WheelEvent,
 } from 'react';
-import { Raycaster, Vector2, type Group, type Mesh } from 'three';
+import {
+  MathUtils,
+  PerspectiveCamera,
+  Raycaster,
+  Vector2,
+  type Camera,
+  type Group,
+  type Mesh,
+} from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PowerStatus } from '../components/ScreenArea';
 import {
@@ -30,6 +38,44 @@ export interface UseDeviceBodyParams {
   onPrev: () => void;
 }
 
+const CAMERA_DISTANCE = 7.6;
+const DEVICE_HALF_WIDTH = 1.35;
+const DEVICE_HALF_HEIGHT = 2.25;
+const DEVICE_FRONT_DEPTH = 0.14;
+const READING_DEPTH = 1.0;
+const READING_MAX_SCALE = 1.78;
+const READING_MIN_SCALE = 1.1;
+const READING_MAX_WIDTH_RATIO = 0.6;
+
+function getReadingFraming(
+  camera: Camera,
+  viewportWidth: number,
+  viewportHeight: number
+) {
+  const fov = camera instanceof PerspectiveCamera ? camera.fov : 40;
+  const width = Math.max(viewportWidth, 1);
+  const height = Math.max(viewportHeight, 1);
+  const focal = height / 2 / Math.tan(MathUtils.degToRad(fov) / 2);
+
+  const estimatedDistance = CAMERA_DISTANCE - READING_DEPTH - 0.25;
+  const widthLimitedScale =
+    (READING_MAX_WIDTH_RATIO * width * estimatedDistance) /
+    (2 * DEVICE_HALF_WIDTH * focal);
+  const scale = MathUtils.clamp(
+    widthLimitedScale,
+    READING_MIN_SCALE,
+    READING_MAX_SCALE
+  );
+
+  const topMargin = MathUtils.clamp(height * 0.06, 34, 64);
+  const frontDistance =
+    CAMERA_DISTANCE - READING_DEPTH - DEVICE_FRONT_DEPTH * scale;
+  const topWorldY = ((height / 2 - topMargin) / focal) * frontDistance;
+  const y = topWorldY - DEVICE_HALF_HEIGHT * scale;
+
+  return { scale, y, z: READING_DEPTH };
+}
+
 export function useDeviceBody({
   powerStatus,
   headphonesState,
@@ -46,7 +92,7 @@ export function useDeviceBody({
   const wheelElementRef = useRef<HTMLDivElement>(null);
   const lastWheelAngleRef = useRef<number | null>(null);
   const [isFrontFacing, setIsFrontFacing] = useState(true);
-  const { camera, gl } = useThree();
+  const { camera, gl, size } = useThree();
   const isActive = powerStatus !== 'off';
   const isShowcase = isActive && headphonesState === 'plugging';
 
@@ -199,17 +245,18 @@ export function useDeviceBody({
         ease: 'power3.inOut',
       });
     } else if (isActive) {
+      const framing = getReadingFraming(camera, size.width, size.height);
       gsap.to(ipodGroupRef.current.scale, {
-        x: 1.45,
-        y: 1.45,
-        z: 1.45,
+        x: framing.scale,
+        y: framing.scale,
+        z: framing.scale,
         duration: 0.85,
         ease: 'power3.inOut',
       });
       gsap.to(ipodGroupRef.current.position, {
         x: 0,
-        y: -0.95,
-        z: 1.05,
+        y: framing.y,
+        z: framing.z,
         duration: 0.85,
         ease: 'power3.inOut',
       });
@@ -243,7 +290,7 @@ export function useDeviceBody({
         ease: 'power3.inOut',
       });
     }
-  }, [isActive, isShowcase, camera, controlsRef]);
+  }, [isActive, isShowcase, camera, controlsRef, size.width, size.height]);
 
   const handleWheelScroll = (event: WheelEvent<HTMLDivElement>) => {
     if (powerStatus !== 'on') return;

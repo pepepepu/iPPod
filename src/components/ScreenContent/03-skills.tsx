@@ -42,6 +42,7 @@ export function SkillsScreen({
           <S.InfoHead>
             <JewelCase
               coverId={activeTopic.id}
+              imageSrc={activeTopic.imageSrc}
               title={activeTopic.label}
               size={78}
               mobileSize={56}

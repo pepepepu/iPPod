@@ -9,6 +9,12 @@ export const CoverImage = styled.img`
   object-fit: cover;
 `;
 
+export const CoverBlank = styled.div`
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #eceef1 0%, #d4d8de 100%);
+`;
+
 export const CaseRoot = styled.div<{ $size: number; $mobileSize: number }>`
   --case-size: ${({ $size }) => `${$size}px`};
   width: var(--case-size);

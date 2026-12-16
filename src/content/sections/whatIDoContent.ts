@@ -2,15 +2,15 @@ import type { SkillHighlightItem } from '../types';
 
 export const whatIDoContent = {
   title: 'O Que Eu Faço',
-  subtitle: '4 Canais de Produção Digital',
+  subtitle: 'Design, código e movimento',
   topics: [
     {
       id: 'topic-uiux',
       label: 'UI/UX',
-      subtitle: 'Design de Experiência & Sistemas Visuais',
-      tools: 'Figma • Design Systems • Prototipação • Direção de Arte',
+      subtitle: 'Design de interfaces e sistemas visuais',
+      tools: 'Figma · Design systems · Protótipos · Direção de arte',
       description:
-        'Projeto interfaces que despertam sensação imediata: da arquitetura de informação e wireframes até protótipos interativos de alta fidelidade.',
+        'Desenho a interface do começo ao fim: organizo a informação, faço os wireframes e chego em protótipos navegáveis bem próximos do produto final.',
       y2kGradient:
         'linear-gradient(135deg, #ff007f 0%, #7928ca 55%, #111827 100%)',
       level: 96,
@@ -19,10 +19,10 @@ export const whatIDoContent = {
     {
       id: 'topic-frontend',
       label: 'Front-End',
-      subtitle: 'Engenharia de Interfaces Web & Mobile',
-      tools: 'React • React Native • TypeScript • Vue.js • Angular • Swift',
+      subtitle: 'Interfaces para web e mobile',
+      tools: 'React · React Native · TypeScript · Vue.js · Angular · Swift',
       description:
-        'Construo aplicações escaláveis, rápidas e tipadas para web, iOS e Android, transformando layouts complexos em componentes limpos e reutilizáveis.',
+        'Transformo layouts em componentes limpos e reaproveitáveis, com tipagem, boa performance e o mesmo cuidado na web, no iOS e no Android.',
       y2kGradient:
         'linear-gradient(135deg, #00f0ff 0%, #0066ff 55%, #0f172a 100%)',
       level: 98,
@@ -31,10 +31,10 @@ export const whatIDoContent = {
     {
       id: 'topic-backend',
       label: 'Back-End',
-      subtitle: 'APIs, Arquitetura de Dados & IA (PLN)',
-      tools: 'Nest.js • Python (PLN) • PHP & Laravel • PostgreSQL • Docker',
+      subtitle: 'APIs, bancos de dados e linguagem natural',
+      tools: 'Nest.js · Python · PHP e Laravel · PostgreSQL · Docker',
       description:
-        'Estruturação de servidores robustos, integrações REST, bancos de dados relacionais e processamento de linguagem natural.',
+        'Monto APIs REST, modelo bancos relacionais e uso Python para processar texto quando o projeto pede.',
       y2kGradient:
         'linear-gradient(135deg, #39ff14 0%, #059669 55%, #06281e 100%)',
       level: 88,
@@ -43,10 +43,10 @@ export const whatIDoContent = {
     {
       id: 'topic-motion',
       label: 'Motion Design',
-      subtitle: 'Animações Coreografadas & Web 3D',
-      tools: 'GSAP • Three.js • React Three Fiber • Framer Motion',
+      subtitle: 'Animação e 3D na web',
+      tools: 'GSAP · Three.js · React Three Fiber · Framer Motion',
       description:
-        'Dou vida e física às telas com transições sincronizadas, microinterações táteis e experiências tridimensionais imersivas no navegador.',
+        'Coloco movimento nas telas: transições bem sincronizadas, microinterações com peso e cenas em 3D direto no navegador.',
       y2kGradient:
         'linear-gradient(135deg, #ffbe0b 0%, #fb5607 52%, #3a0ca3 100%)',
       level: 94,

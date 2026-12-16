@@ -15,7 +15,7 @@ export const ViewportContainer = styled.main`
 `;
 
 const grainSvg = encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>"
+  "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.12  0 0 0 0 0.13  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>"
 );
 
 export const StudioGrain = styled.div`
@@ -25,14 +25,9 @@ export const StudioGrain = styled.div`
   z-index: 0;
   background:
     radial-gradient(
-      ellipse 46% 9% at 50% 86%,
-      rgba(60, 54, 44, 0.14) 0%,
-      rgba(60, 54, 44, 0) 100%
-    ),
-    radial-gradient(
-      ellipse 120% 90% at 50% 40%,
-      rgba(0, 0, 0, 0) 55%,
-      rgba(40, 36, 28, 0.14) 100%
+      ellipse 120% 90% at 50% 42%,
+      rgba(0, 0, 0, 0) 60%,
+      rgba(34, 36, 40, 0.06) 100%
     );
 
   &::after {
@@ -41,7 +36,7 @@ export const StudioGrain = styled.div`
     inset: 0;
     background-image: url("data:image/svg+xml,${grainSvg}");
     background-size: 220px 220px;
-    opacity: 0.05;
+    opacity: 0.035;
     mix-blend-mode: multiply;
   }
 `;

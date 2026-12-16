@@ -122,11 +122,11 @@ export function StudioStage3D({
         camera={{ position: [0, 0, 7.6], fov: 40 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.72} color="#fff8ee" />
+        <ambientLight intensity={0.72} color="#fbfbfa" />
         <directionalLight
           position={[4.5, 7, 6]}
           intensity={1.55}
-          color="#fff6ea"
+          color="#fffaf4"
           castShadow
         />
         <directionalLight position={[-6, -2, 4]} intensity={0.55} color="#e8eefc" />
@@ -181,7 +181,7 @@ export function StudioStage3D({
             blur={2.6}
             far={3.2}
             resolution={512}
-            color="#2a251d"
+            color="#1d1f23"
           />
         </Suspense>
 

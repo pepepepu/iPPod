@@ -382,7 +382,9 @@ export function useHome() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'p') {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const pressedKey = event.key.toLowerCase();
+      if (pressedKey === 'p') {
         event.preventDefault();
         handleTogglePower();
         return;
@@ -474,4 +476,4 @@ export function useHome() {
     handleMobileWheelPointerMove,
     handleMobileWheelPointerUp,
   };
-}
+}

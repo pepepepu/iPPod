@@ -45,7 +45,7 @@ export function ContactScreen({
       ? 'Copiado.'
       : statusFeedback
         ? 'Abrindo em nova aba…'
-        : 'Pronto para sincronizar.';
+        : '';
 
   return (
     <S.SplitBody>
@@ -73,6 +73,7 @@ export function ContactScreen({
           <S.InfoHead>
             <JewelCase
               coverId={activeContact.id}
+              imageSrc={activeContact.imageSrc}
               title={activeContact.label}
               size={78}
               mobileSize={56}
@@ -87,10 +88,6 @@ export function ContactScreen({
             <S.InfoRow>
               <dt>{activeContact.label}</dt>
               <dd>{activeContact.value}</dd>
-            </S.InfoRow>
-            <S.InfoRow>
-              <dt>Protocolo</dt>
-              <dd>{activeContact.protocol}</dd>
             </S.InfoRow>
           </S.InfoList>
 

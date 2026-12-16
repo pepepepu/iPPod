@@ -1,5 +1,10 @@
-import { useId } from 'react';
-import { CoverArt } from '../components/AlbumCover';
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { aboutContent } from '../content/sections/aboutContent';
 import { contactContent } from '../content/sections/contactContent';
 import {
@@ -8,266 +13,574 @@ import {
 } from '../content/sections/projectsContent';
 import { quickContent } from '../content/sections/quickContent';
 import { whatIDoContent } from '../content/sections/whatIDoContent';
-import { FrontCover } from './FrontCover';
+import type { ProjectItem } from '../content/types';
+import { useCopyText } from './useCopyText';
 import * as S from './styles';
 
-const albums = projectAlbumsContent.map((album) => ({
-  album,
-  projects: getAlbumProjects(album),
-}));
-const allTracks = albums.flatMap(({ projects }) => projects);
-// Cor de fundo da página da capa de cada disco (tirada da própria capa).
-const ALBUM_PAPER: Record<string, string> = {
-  autorais: '#2a0647',
-  'campus-sessions': '#100c2a',
-  expediente: '#7a4119',
-};
-
-const email = contactContent.links.find((link) => link.id === 'cnt-email');
-const year = new Date().getFullYear();
-
-// Código de barras decorativo (fixo, para o HTML pré-renderizado bater com o cliente).
-const BARS = [2, 1, 1, 3, 1, 2, 2, 1, 1, 1, 3, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 2, 1, 1, 3, 1, 2, 1, 1];
-
-function Barcode() {
-  let x = 0;
-  return (
-    <svg viewBox="0 0 70 34" width="100" height="48" aria-hidden="true">
-      {BARS.map((width, index) => {
-        const bar =
-          index % 2 === 0 ? (
-            <rect key={index} x={x} y={0} width={width} height={index % 8 === 0 ? 34 : 30} fill="#111" />
-          ) : null;
-        x += width;
-        return bar;
-      })}
-    </svg>
-  );
+interface NumberedTrack {
+  project: ProjectItem;
+  number: string;
+  anchor: string;
+  sectionLabel: string;
 }
 
-function NewTab() {
+const formatNumber = (value: number) => String(value).padStart(2, '0');
+
+const orderedAlbums = quickContent.albumOrder
+  .map((albumId) => projectAlbumsContent.find((album) => album.id === albumId))
+  .filter((album): album is (typeof projectAlbumsContent)[number] =>
+    Boolean(album),
+  );
+
+const trackOffsets = orderedAlbums.map((_, index) =>
+  orderedAlbums
+    .slice(0, index)
+    .reduce((total, album) => total + getAlbumProjects(album).length, 0),
+);
+
+const sections = orderedAlbums.map((album, index) => {
+  const note = quickContent.sectionNotes[album.id];
+  const tracks: NumberedTrack[] = getAlbumProjects(album).map(
+    (project, position) => {
+      const number = formatNumber(trackOffsets[index] + position + 1);
+      return {
+        project,
+        number,
+        anchor: `track-${number}`,
+        sectionLabel: note?.heading ?? album.title,
+      };
+    },
+  );
+  return {
+    album,
+    note,
+    index: formatNumber(index + 1),
+    tracks,
+    firstPage: formatNumber(3 + index * 2),
+    secondPage: formatNumber(4 + index * 2),
+  };
+});
+
+const allTracks = sections.flatMap((section) => section.tracks);
+
+const emailLink = contactContent.links.find((link) => link.id === 'cnt-email');
+const githubLink = contactContent.links.find(
+  (link) => link.id === 'cnt-github',
+);
+const linkedinLink = contactContent.links.find(
+  (link) => link.id === 'cnt-linkedin',
+);
+const emailAddress = emailLink?.value ?? '';
+const year = new Date().getFullYear();
+
+const navItems = [
+  { href: '#sobre', label: 'Sobre' },
+  ...sections.map((section) => ({
+    href: `#${section.note?.anchor ?? section.album.id}`,
+    label: section.note?.navLabel ?? section.album.title,
+  })),
+  { href: '#faixas', label: quickContent.traySideLabel },
+];
+
+const BARS = [
+  2, 1, 1, 3, 1, 2, 2, 1, 1, 1, 3, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 2, 1,
+  1, 3, 1, 2, 1, 1, 2, 1, 3, 1, 1, 2, 1, 2,
+];
+
+const barcodeRects = BARS.reduce<{ x: number; rects: ReactNode[] }>(
+  (acc, width, index) => {
+    if (index % 2 === 0) {
+      acc.rects.push(
+        <rect
+          key={index}
+          x={acc.x}
+          y={0}
+          width={width}
+          height={index % 10 === 0 ? 40 : 36}
+        />,
+      );
+    }
+    acc.x += width;
+    return acc;
+  },
+  { x: 0, rects: [] },
+);
+
+function getLiveLabel(project: ProjectItem) {
+  const label = project.liveLabel?.toLowerCase() ?? '';
+  if (label.includes('behance')) return 'Ver no Behance';
+  if (label.includes('app')) return 'Ver na App Store';
+  return 'Abrir projeto';
+}
+
+function NewTabHint() {
   return <S.VisuallyHidden> (abre em nova aba)</S.VisuallyHidden>;
 }
 
-function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+function ExternalAnchor({
+  href,
+  children,
+  variant = 'inline',
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: 'inline' | 'bar';
+}) {
   const isMail = href.startsWith('mailto:');
+  const Component = variant === 'bar' ? S.BarLink : S.InlineLink;
   return (
-    <S.PrintLink href={href} {...(isMail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+    <Component
+      href={href}
+      {...(isMail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+    >
       {children}
-      {!isMail && <NewTab />}
-    </S.PrintLink>
+      {!isMail && <NewTabHint />}
+    </Component>
+  );
+}
+
+function CopyEmailButton({ compact = false }: { compact?: boolean }) {
+  const { status, copy } = useCopyText(emailAddress);
+  const label =
+    status === 'copied'
+      ? 'E-mail copiado'
+      : status === 'error'
+        ? 'Não deu para copiar'
+        : 'Copiar e-mail';
+
+  return (
+    <S.ActionButton
+      type="button"
+      onClick={copy}
+      $compact={compact}
+      $done={status === 'copied'}
+      aria-live="polite"
+    >
+      {label}
+    </S.ActionButton>
+  );
+}
+
+function PageFoot({ page, children }: { page: string; children?: ReactNode }) {
+  return (
+    <S.PageFoot>
+      <span>{children}</span>
+      <S.Folio>PÁG. {page}</S.Folio>
+    </S.PageFoot>
   );
 }
 
 export function QuickView() {
-  const uid = useId().replace(/:/g, '');
-  let page = 1;
-  const nextPage = () => ++page;
+  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const highlightTimerRef = useRef<number | null>(null);
+
+  const highlightTrack = (anchor: string) => {
+    setHighlighted(anchor);
+    if (highlightTimerRef.current !== null) {
+      window.clearTimeout(highlightTimerRef.current);
+    }
+    highlightTimerRef.current = window.setTimeout(
+      () => setHighlighted(null),
+      1800,
+    );
+  };
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const anchor = window.location.hash.replace('#', '');
+      if (anchor.startsWith('track-')) highlightTrack(anchor);
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      if (highlightTimerRef.current !== null) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleTrayClick = (anchor: string) => {
+    const target = document.getElementById(anchor);
+    if (!target) return false;
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    target.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    window.history.replaceState(null, '', `#${anchor}`);
+    highlightTrack(anchor);
+    return true;
+  };
 
   return (
-    <S.Table>
+    <S.Desk>
       <S.SkipLink href="#encarte">Pular para o encarte</S.SkipLink>
 
-      <S.TopStrip>
-        <S.BackLink href="/">
-          <span aria-hidden="true">←</span> {quickContent.ippodCta}
-        </S.BackLink>
-        <S.TopNote aria-hidden="true">
-          {quickContent.catalog} · {quickContent.versionLabel}
-        </S.TopNote>
-      </S.TopStrip>
+      <S.TopBar>
+        <S.TopBarInner>
+          <S.BackButton href="/">
+            <span aria-hidden="true">←</span>
+            <span>
+              <S.BackPrefix>{quickContent.backPrefix} </S.BackPrefix>
+              {quickContent.backTarget}
+            </span>
+          </S.BackButton>
 
-      {/* Caixa de acrílico + disco */}
-      <S.Hero>
-        <S.CaseArea>
-          <S.Disc aria-hidden="true">
-            <S.DiscLabel>
-              <span>{quickContent.albumTitle}</span>
-              <small>{quickContent.catalog}</small>
-            </S.DiscLabel>
-          </S.Disc>
-
-          <S.JewelCase>
-            <S.Hinge aria-hidden="true" />
-            <S.CoverSlot>
-              <FrontCover uid={uid} />
-            </S.CoverSlot>
-            <S.Plastic aria-hidden="true" />
-            <S.ShopSticker aria-hidden="true">
-              <strong>{quickContent.stickerTop}</strong>
-              <span>
-                {allTracks.length} {quickContent.stickerBottom}
-              </span>
-            </S.ShopSticker>
-          </S.JewelCase>
-        </S.CaseArea>
-
-        <S.ShelfTag>
-          <S.ShelfKicker>{quickContent.catalog}</S.ShelfKicker>
-          <S.ShelfTitle>
-            Pedro Paulo
-            <span>{aboutContent.subtitle}</span>
-          </S.ShelfTitle>
-          <S.ShelfMeta>
-            {quickContent.location} · {quickContent.availability}
-          </S.ShelfMeta>
-          <S.ShelfLinks>
-            {contactContent.links.map((link) => (
-              <ExternalLink key={link.id} href={link.url}>
-                {link.label}
-              </ExternalLink>
+          <S.SectionNav aria-label="Seções do encarte">
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
             ))}
-          </S.ShelfLinks>
-        </S.ShelfTag>
-      </S.Hero>
+          </S.SectionNav>
 
-      <S.Booklet id="encarte" tabIndex={-1} aria-label="Encarte">
-        {/* Págs. 2-3: sobre + instrumentos */}
-        <S.Spread>
-          <S.Page $paper="#f6f3ec">
-            <S.PageKicker>notas</S.PageKicker>
-            <S.PageTitle>{aboutContent.title}</S.PageTitle>
-            {aboutContent.tracks.map((track) => (
-              <S.Note key={track.id}>
-                <S.NoteLabel>{track.label.replace(/^\d+\.\s*/, '')}</S.NoteLabel>
-                {track.content}
-              </S.Note>
-            ))}
-            <S.PageNumber>{nextPage()}</S.PageNumber>
+          <S.QuickLinks aria-label="Contato rápido">
+            {githubLink && (
+              <ExternalAnchor href={githubLink.url} variant="bar">
+                GitHub <span aria-hidden="true">↗</span>
+              </ExternalAnchor>
+            )}
+            {linkedinLink && (
+              <ExternalAnchor href={linkedinLink.url} variant="bar">
+                LinkedIn <span aria-hidden="true">↗</span>
+              </ExternalAnchor>
+            )}
+            {emailLink && (
+              <ExternalAnchor href={emailLink.url} variant="bar">
+                E-mail
+              </ExternalAnchor>
+            )}
+          </S.QuickLinks>
+        </S.TopBarInner>
+      </S.TopBar>
+
+      <S.Booklet id="encarte" tabIndex={-1}>
+        <S.Spread id="sobre" aria-labelledby="capa-nome">
+          <S.Page $side="left">
+            <S.CoverTop>
+              <S.Mono>CAT. {quickContent.catalog}</S.Mono>
+              <S.CoverMark aria-hidden="true">:P</S.CoverMark>
+            </S.CoverTop>
+
+            <S.CoverMain>
+              <S.CoverName id="capa-nome">{aboutContent.title}</S.CoverName>
+              <S.CoverRole>{aboutContent.subtitle}</S.CoverRole>
+              <S.CoverRule aria-hidden="true" />
+              <S.CoverStatement>
+                {aboutContent.tracks[0]?.content}
+              </S.CoverStatement>
+            </S.CoverMain>
+
+            <S.CoverFoot>
+              <S.CoverFootGrid>
+                <div>
+                  <S.Label>Local</S.Label>
+                  <span>{quickContent.location}</span>
+                </div>
+                <div>
+                  <S.Label>Ano</S.Label>
+                  <S.Mono>{year}</S.Mono>
+                </div>
+                <div>
+                  <S.Label>Edição</S.Label>
+                  <S.Mono>{quickContent.edition}</S.Mono>
+                </div>
+              </S.CoverFootGrid>
+              <PageFoot page="01" />
+            </S.CoverFoot>
           </S.Page>
 
-          <S.Page $paper="#f6f3ec">
-            <S.PageKicker>instrumentos</S.PageKicker>
-            <S.PageTitle as="h2">{whatIDoContent.title}</S.PageTitle>
-            <S.CreditList>
-              {whatIDoContent.topics.map((topic) => (
-                <li key={topic.id}>
-                  <h3>{topic.label}</h3>
-                  <p>{topic.description}</p>
-                  <S.Small>{topic.tools}</S.Small>
-                </li>
+          <S.Page $side="right">
+            <S.PageKicker>{quickContent.authorNoteTitle}</S.PageKicker>
+            <S.NoteList>
+              {aboutContent.tracks.slice(1).map((track) => (
+                <S.NoteRow key={track.id}>
+                  <S.Label as="dt">{track.label}</S.Label>
+                  <dd>
+                    <p>{track.content}</p>
+                    <S.Meta>{track.meta}</S.Meta>
+                  </dd>
+                </S.NoteRow>
               ))}
-            </S.CreditList>
-            <S.PageNumber>{nextPage()}</S.PageNumber>
+            </S.NoteList>
+
+            <S.BlockTitle>{quickContent.stackTitle}</S.BlockTitle>
+            <S.CreditsList>
+              {whatIDoContent.topics.map((topic) => (
+                <S.CreditRow key={topic.id}>
+                  <dt>{topic.label}</dt>
+                  <dd>
+                    {topic.tools.split(' · ').map((tool, index, list) => (
+                      <Fragment key={tool}>
+                        <span>{tool}</span>
+                        {index < list.length - 1 ? '\u00a0· ' : ''}
+                      </Fragment>
+                    ))}
+                  </dd>
+                </S.CreditRow>
+              ))}
+            </S.CreditsList>
+
+            <S.BlockTitle>{quickContent.contactTitle}</S.BlockTitle>
+            <S.ContactBlock>
+              <S.EmailLine>
+                {emailLink && (
+                  <S.EmailText href={emailLink.url}>{emailAddress}</S.EmailText>
+                )}
+                <CopyEmailButton compact />
+              </S.EmailLine>
+              <S.InlineLinks>
+                {githubLink && (
+                  <ExternalAnchor href={githubLink.url}>
+                    {githubLink.value} <span aria-hidden="true">↗</span>
+                  </ExternalAnchor>
+                )}
+                {linkedinLink && (
+                  <ExternalAnchor href={linkedinLink.url}>
+                    {linkedinLink.value} <span aria-hidden="true">↗</span>
+                  </ExternalAnchor>
+                )}
+              </S.InlineLinks>
+              <S.Meta>{quickContent.availability}</S.Meta>
+            </S.ContactBlock>
+
+            <PageFoot page="02" />
           </S.Page>
         </S.Spread>
 
-        {/* Uma página dupla por álbum */}
-        {albums.map(({ album, projects }, albumIndex) => (
-          <S.Spread key={album.id} aria-labelledby={`album-${album.id}`}>
-            <S.Page $bleed $paper={ALBUM_PAPER[album.id]}>
-              <S.PrintedArt>
-                <CoverArt coverId={album.id} title={album.title} />
-              </S.PrintedArt>
-              <S.PageNumber $light>{nextPage()}</S.PageNumber>
-            </S.Page>
+        {sections.map((section) => {
+          const anchor = section.note?.anchor ?? section.album.id;
+          const heading = section.note?.heading ?? section.album.title;
+          const firstTrack = section.tracks[0]?.number ?? '00';
+          const lastTrack =
+            section.tracks[section.tracks.length - 1]?.number ?? '00';
 
-            <S.Page $paper="#fbfaf7">
-              <S.PageKicker>
-                disco {albumIndex + 1} · {album.year.toLowerCase()}
-              </S.PageKicker>
-              <S.PageTitle id={`album-${album.id}`}>{album.title}</S.PageTitle>
-              <S.Small as="p">
-                {album.artist}. {album.credits}.
-              </S.Small>
+          return (
+            <S.Spread
+              key={section.album.id}
+              id={anchor}
+              aria-labelledby={`${anchor}-titulo`}
+            >
+              <S.Page $side="left">
+                <S.SectionOpening>
+                  <S.SectionIndex aria-hidden="true">
+                    {section.index}
+                  </S.SectionIndex>
+                  <S.SectionTitle id={`${anchor}-titulo`}>
+                    {heading}
+                  </S.SectionTitle>
+                  <S.SectionLede>
+                    {section.note?.lede ?? section.album.credits}
+                  </S.SectionLede>
+                </S.SectionOpening>
 
-              <S.TrackList>
-                {projects.map((project) => {
-                  const live = project.liveUrl && project.liveUrl !== '#' ? project.liveUrl : null;
-                  return (
-                    <li key={project.id}>
-                      <S.TrackHead>
-                        <S.TrackNo aria-hidden="true">{Number(project.trackNumber)}.</S.TrackNo>
-                        <h3>{project.title}</h3>
-                        <S.TrackWhere>{project.contextLabel.split('//')[1]?.trim()}</S.TrackWhere>
-                      </S.TrackHead>
-                      <S.TrackText>{project.description}</S.TrackText>
-                      <S.TrackFoot>
-                        <S.Small>{project.tags.join(' / ')}</S.Small>
-                        {live && (
-                          <ExternalLink href={live}>
-                            {(project.liveLabel ?? 'Visitar site').toLowerCase()}
-                            <S.VisuallyHidden>: {project.title}</S.VisuallyHidden>
-                          </ExternalLink>
-                        )}
-                        {project.repoUrl && (
-                          <ExternalLink href={project.repoUrl}>
-                            código
-                            <S.VisuallyHidden>: {project.title}</S.VisuallyHidden>
-                          </ExternalLink>
-                        )}
-                      </S.TrackFoot>
-                    </li>
-                  );
-                })}
-              </S.TrackList>
-              <S.PageNumber>{nextPage()}</S.PageNumber>
-            </S.Page>
-          </S.Spread>
-        ))}
+                <S.SpecTable>
+                  <div>
+                    <dt>Faixas</dt>
+                    <dd>
+                      {firstTrack} — {lastTrack}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Projetos</dt>
+                    <dd>{formatNumber(section.tracks.length)}</dd>
+                  </div>
+                  <div>
+                    <dt>Sessão</dt>
+                    <dd>{section.album.year}</dd>
+                  </div>
+                  <div>
+                    <dt>Foco</dt>
+                    <dd>{section.note?.focus}</dd>
+                  </div>
+                </S.SpecTable>
 
-        {/* Contracapa (bandeja) */}
-        <S.TrayCard aria-labelledby="contato">
-          <S.Spine aria-hidden="true">
-            <span>PEDRO PAULO</span>
-            <span>{quickContent.albumTitle}</span>
+                <PageFoot page={section.firstPage}>
+                  {section.album.artist}
+                </PageFoot>
+              </S.Page>
+
+              <S.Page $side="right">
+                <S.PageKicker>Liner notes</S.PageKicker>
+                <S.TrackList>
+                  {section.tracks.map(
+                    ({ project, number, anchor: trackAnchor }) => {
+                      const [partner, kind] = project.contextLabel
+                        .split(' · ')
+                        .map((part) => part.trim());
+                      const liveUrl =
+                        project.liveUrl && project.liveUrl !== '#'
+                          ? project.liveUrl
+                          : null;
+
+                      return (
+                        <S.Track
+                          key={project.id}
+                          id={trackAnchor}
+                          $highlighted={highlighted === trackAnchor}
+                        >
+                          <S.TrackHead>
+                            <S.TrackNumber>{number}</S.TrackNumber>
+                            <S.TrackTitle>{project.title}</S.TrackTitle>
+                            <S.TrackPartner>{partner}</S.TrackPartner>
+                          </S.TrackHead>
+                          <S.TrackBody>
+                            {kind && <S.TrackKind>{kind}</S.TrackKind>}
+                            <S.TrackText>{project.description}</S.TrackText>
+                            <S.TrackStack>
+                              {project.tags.join(' · ')}
+                            </S.TrackStack>
+                            {(liveUrl || project.repoUrl) && (
+                              <S.TrackActions>
+                                {liveUrl && (
+                                  <S.ActionLink
+                                    href={liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    {getLiveLabel(project)}
+                                    <span aria-hidden="true">↗</span>
+                                    <S.VisuallyHidden>
+                                      : {project.title}
+                                    </S.VisuallyHidden>
+                                    <NewTabHint />
+                                  </S.ActionLink>
+                                )}
+                                {project.repoUrl && (
+                                  <S.ActionLink
+                                    href={project.repoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    Código no GitHub
+                                    <span aria-hidden="true">↗</span>
+                                    <S.VisuallyHidden>
+                                      : {project.title}
+                                    </S.VisuallyHidden>
+                                    <NewTabHint />
+                                  </S.ActionLink>
+                                )}
+                              </S.TrackActions>
+                            )}
+                          </S.TrackBody>
+                        </S.Track>
+                      );
+                    },
+                  )}
+                </S.TrackList>
+                <PageFoot page={section.secondPage}>
+                  {section.album.credits}
+                </PageFoot>
+              </S.Page>
+            </S.Spread>
+          );
+        })}
+
+        <S.TrayCard id="faixas" aria-labelledby="faixas-titulo">
+          <S.Spine $side="left" aria-hidden="true">
             <span>{quickContent.catalog}</span>
+            <span>iPPod</span>
           </S.Spine>
 
           <S.TrayBody>
+            <S.TrayHeader>
+              <S.TrayTitle id="faixas-titulo">Faixas</S.TrayTitle>
+              <S.Mono>
+                {formatNumber(allTracks.length)} faixas · {quickContent.catalog}
+              </S.Mono>
+            </S.TrayHeader>
+
             <S.TrayColumns>
-              <S.TrayTracks aria-label="Todas as faixas">
-                {allTracks.map((project, index) => (
-                  <li key={project.id}>
-                    <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    {project.title}
+              <S.TrayTracks aria-label="Lista de faixas">
+                {allTracks.map((track) => (
+                  <li key={track.anchor}>
+                    <S.TrayTrackLink
+                      href={`#${track.anchor}`}
+                      onClick={(event) => {
+                        if (handleTrayClick(track.anchor)) {
+                          event.preventDefault();
+                        }
+                      }}
+                    >
+                      <S.TrackNumber as="span">{track.number}</S.TrackNumber>
+                      <span className="title">{track.project.title}</span>
+                      <span className="section">{track.sectionLabel}</span>
+                    </S.TrayTrackLink>
                   </li>
                 ))}
               </S.TrayTracks>
 
-              <S.TrayContact>
-                <S.PageKicker>{contactContent.subtitle}</S.PageKicker>
-                <S.PageTitle id="contato">Contato</S.PageTitle>
-                <p>{contactContent.message}</p>
-                {email && (
-                  <S.MailLink href={email.url}>{email.value}</S.MailLink>
+              <S.TrayContact aria-labelledby="contato-titulo">
+                <S.PageKicker as="h3" id="contato-titulo">
+                  Contato
+                </S.PageKicker>
+                <S.TrayMessage>{contactContent.message}</S.TrayMessage>
+                {emailLink && (
+                  <S.TrayEmail href={emailLink.url}>{emailAddress}</S.TrayEmail>
                 )}
-                <S.ShelfLinks>
-                  {contactContent.links
-                    .filter((link) => link !== email)
-                    .map((link) => (
-                      <ExternalLink key={link.id} href={link.url}>
-                        {link.value}
-                      </ExternalLink>
-                    ))}
-                </S.ShelfLinks>
+                <S.TrayActions>
+                  <CopyEmailButton />
+                  {githubLink && (
+                    <S.ActionLink
+                      href={githubLink.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub <span aria-hidden="true">↗</span>
+                      <NewTabHint />
+                    </S.ActionLink>
+                  )}
+                  {linkedinLink && (
+                    <S.ActionLink
+                      href={linkedinLink.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LinkedIn <span aria-hidden="true">↗</span>
+                      <NewTabHint />
+                    </S.ActionLink>
+                  )}
+                </S.TrayActions>
               </S.TrayContact>
             </S.TrayColumns>
 
             <S.TrayFooter>
-              <S.BarcodeBox>
-                <Barcode />
-                <span aria-hidden="true">7 891234 {quickContent.catalog.slice(-3)}01</span>
-              </S.BarcodeBox>
+              <S.Barcode>
+                <svg
+                  viewBox={`0 0 ${barcodeRects.x} 40`}
+                  width={barcodeRects.x * 2.2}
+                  height="44"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  {barcodeRects.rects}
+                </svg>
+                <S.Mono aria-hidden="true">7 891234 00101 6</S.Mono>
+              </S.Barcode>
+
               <S.Legal>
+                <p>{quickContent.ippodHint}</p>
                 <p>
-                  {quickContent.ippodHint}{' '}
-                  <S.PrintLink href="/">{quickContent.ippodCta} →</S.PrintLink>
-                </p>
-                <p>
-                  ℗ © {year} Pedro Paulo. {quickContent.legal}
+                  © {year} {aboutContent.title}. {quickContent.legal}
                 </p>
               </S.Legal>
+
+              <S.BackButton href="/">
+                <span aria-hidden="true">←</span>
+                {quickContent.backPrefix} {quickContent.backTarget}
+              </S.BackButton>
             </S.TrayFooter>
           </S.TrayBody>
 
-          <S.Spine aria-hidden="true" $right>
-            <span>PEDRO PAULO</span>
-            <span>{quickContent.albumTitle}</span>
+          <S.Spine $side="right" aria-hidden="true">
+            <span>{aboutContent.title}</span>
             <span>{quickContent.catalog}</span>
           </S.Spine>
         </S.TrayCard>
       </S.Booklet>
-    </S.Table>
+    </S.Desk>
   );
 }

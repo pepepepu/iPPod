@@ -1,10 +1,41 @@
 import styled, { keyframes } from 'styled-components';
 import { theme } from '../../styles/theme';
 
-const bootPopIn = keyframes`
+const backlightOn = keyframes`
   0% {
     opacity: 0;
-    transform: rotate(90deg) scale(0.85);
+    filter: brightness(0.4) saturate(0.6);
+  }
+  30% {
+    opacity: 0.85;
+    filter: brightness(1.18) saturate(0.8);
+  }
+  55% {
+    opacity: 1;
+    filter: brightness(0.96) saturate(1);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+  }
+`;
+
+const backlightBloom = keyframes`
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+`;
+
+const logoReveal = keyframes`
+  0% {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.96);
   }
   100% {
     opacity: 1;
@@ -12,21 +43,80 @@ const bootPopIn = keyframes`
   }
 `;
 
-const bootProgressAnim = keyframes`
+const progressFill = keyframes`
   0% {
     width: 0%;
+  }
+  18% {
+    width: 14%;
+  }
+  42% {
+    width: 38%;
+  }
+  60% {
+    width: 61%;
+  }
+  82% {
+    width: 86%;
   }
   100% {
     width: 100%;
   }
 `;
 
+const progressStripes = keyframes`
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 0, 14.14px 0, 0 0;
+  }
+`;
+
+const fadeIn = keyframes`
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+`;
+
+const veilOut = keyframes`
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+`;
+
+const bootSilver = `radial-gradient(
+    ellipse 85% 75% at 50% 44%,
+    #fbfcfd 0%,
+    #eef0f3 34%,
+    #d9dde2 68%,
+    #b9bec6 100%
+  )`;
+
 export const ScreenWrapper = styled.div<{ $isMobile?: boolean }>`
-  width: ${({ $isMobile }) => ($isMobile ? '100%' : '540px')};
-  height: ${({ $isMobile }) => ($isMobile ? '100%' : '405px')};
+  width: ${({ $isMobile }) => ($isMobile ? '100%' : '556px')};
+  height: ${({ $isMobile }) => ($isMobile ? '100%' : '421px')};
+  padding: ${({ $isMobile }) => ($isMobile ? '4px' : '6px')};
+  border-radius: ${({ $isMobile }) => ($isMobile ? '12px' : '11px')};
+  background-color: #0a0a0a;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+`;
+
+export const ScreenSurface = styled.div<{ $isMobile?: boolean }>`
+  width: 100%;
+  height: 100%;
   background-color: ${theme.colors.lcdWhite};
-  border-radius: ${({ $isMobile }) => ($isMobile ? '12px' : '10px')};
-  border: 4px solid ${theme.colors.lcdBorder};
+  border-radius: ${({ $isMobile }) => ($isMobile ? '8px' : '5px')};
   position: relative;
   overflow: hidden;
   display: flex;
@@ -82,48 +172,148 @@ export const BlankOffScreen = styled.div`
 `;
 
 export const BootScreen = styled.div`
+  position: relative;
   width: 100%;
   height: 100%;
   background: #050506;
+  overflow: hidden;
+  z-index: 2;
+`;
+
+export const BootBacklight = styled.div`
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  z-index: 2;
-`;
+  gap: 34px;
+  background:
+    linear-gradient(180deg, rgba(220, 232, 246, 0.35) 0%, rgba(220, 232, 246, 0) 40%),
+    ${bootSilver};
+  box-shadow:
+    inset 0 0 60px rgba(70, 82, 100, 0.28),
+    inset 0 0 14px rgba(70, 82, 100, 0.22);
+  opacity: 0;
+  animation: ${backlightOn} 0.42s cubic-bezier(0.3, 0, 0.2, 1) forwards;
 
-export const BootTagEmoticon = styled.div`
-  font-family: ${theme.fonts.display};
-  font-size: 62px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #f4f4f2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  transform: rotate(90deg);
-  animation: ${bootPopIn} 0.35s ease-out forwards;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 45%,
+      rgba(196, 220, 255, 0.7) 0%,
+      rgba(196, 220, 255, 0) 70%
+    );
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: ${backlightBloom} 0.6s ease-out 0.05s forwards;
+  }
 
   @media (max-width: 768px) {
-    font-size: 48px;
+    gap: 24px;
   }
 `;
 
-export const BootLoadingTrack = styled.div`
-  width: 150px;
-  height: 5px;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  overflow: hidden;
+export const BootLogo = styled.div`
+  position: relative;
+  font-family: ${theme.fonts.display};
+  font-size: 96px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: transparent;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      rgba(0, 0, 0, 0.04) 2px,
+      rgba(255, 255, 255, 0) 3px
+    ),
+    linear-gradient(
+      90deg,
+      #d9dce1 0%,
+      #9ea3ab 26%,
+      #6b7079 48%,
+      #4e535b 52%,
+      #868b93 74%,
+      #c3c7cd 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(0 1px 0 rgba(40, 46, 56, 0.45))
+    drop-shadow(0 2px 3px rgba(40, 46, 56, 0.18));
+  transform: rotate(90deg);
+  opacity: 0;
+  animation: ${logoReveal} 0.45s ease-out 0.18s forwards;
+
+  @media (max-width: 768px) {
+    font-size: 64px;
+  }
 `;
 
-export const BootLoadingFill = styled.div`
+export const BootProgressTrack = styled.div`
+  position: relative;
+  width: 168px;
+  height: 12px;
+  padding: 1px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #a9b0ba 0%, #d3d8de 40%, #f2f4f6 100%);
+  border: 1px solid #7d8593;
+  box-shadow:
+    inset 0 1px 2px rgba(20, 28, 40, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  opacity: 0;
+  animation: ${fadeIn} 0.25s ease-out 0.28s forwards;
+
+  @media (max-width: 768px) {
+    width: 126px;
+    height: 10px;
+  }
+`;
+
+export const BootProgressFill = styled.div`
+  position: relative;
   height: 100%;
-  background: #f4f4f2;
-  border-radius: 999px;
-  animation: ${bootProgressAnim} 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  width: 0%;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.35) 45%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.18) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 5px,
+      rgba(255, 255, 255, 0.22) 5px,
+      rgba(255, 255, 255, 0.22) 10px
+    ),
+    linear-gradient(180deg, #8fc4ff 0%, #2f86f0 48%, #0f5ed8 52%, #4aa6ff 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 60, 150, 0.45),
+    0 0 4px rgba(60, 140, 255, 0.35);
+  animation:
+    ${progressFill} 0.86s cubic-bezier(0.45, 0, 0.3, 1) 0.36s forwards,
+    ${progressStripes} 0.5s linear infinite;
+`;
+
+export const BootVeil = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: ${bootSilver};
+  animation: ${veilOut} 0.32s ease-out forwards;
 `;
 
 export const StatusBar = styled.header`

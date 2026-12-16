@@ -24,12 +24,14 @@ export function ProjectDetailScreen({
   const proj =
     homeContent.projects[activeProjectIndex] || homeContent.projects[0];
   const actions = getProjectDetailActions(proj);
+  const album = homeContent.albums.find((item) => item.id === proj.albumId);
 
   return (
     <S.FullScreenBody>
       <S.DetailHeader>
         <JewelCase
           coverId={proj.albumId}
+          imageSrc={album?.imageSrc}
           title={proj.title}
           size={64}
           mobileSize={46}

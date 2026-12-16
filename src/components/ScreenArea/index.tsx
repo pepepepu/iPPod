@@ -52,8 +52,22 @@ function HeadphonesGlyph() {
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <rect x="0.8" y="8" width="3.8" height="5.2" rx="1.1" fill="currentColor" />
-      <rect x="11.4" y="8" width="3.8" height="5.2" rx="1.1" fill="currentColor" />
+      <rect
+        x="0.8"
+        y="8"
+        width="3.8"
+        height="5.2"
+        rx="1.1"
+        fill="currentColor"
+      />
+      <rect
+        x="11.4"
+        y="8"
+        width="3.8"
+        height="5.2"
+        rx="1.1"
+        fill="currentColor"
+      />
     </S.StatusGlyph>
   );
 }
@@ -137,8 +151,10 @@ export function ScreenArea({
   if (powerStatus === 'off') {
     return (
       <S.ScreenWrapper $isMobile={isMobile}>
-        <S.BlankOffScreen onClick={onTogglePower} />
-        <S.GlassOverlay aria-hidden="true" />
+        <S.ScreenSurface $isMobile={isMobile}>
+          <S.BlankOffScreen onClick={onTogglePower} />
+          <S.GlassOverlay aria-hidden="true" />
+        </S.ScreenSurface>
       </S.ScreenWrapper>
     );
   }
@@ -146,13 +162,17 @@ export function ScreenArea({
   if (powerStatus === 'booting') {
     return (
       <S.ScreenWrapper $isMobile={isMobile}>
-        <S.BootScreen>
-          <S.BootTagEmoticon>:P</S.BootTagEmoticon>
-          <S.BootLoadingTrack>
-            <S.BootLoadingFill />
-          </S.BootLoadingTrack>
-        </S.BootScreen>
-        <S.GlassOverlay aria-hidden="true" />
+        <S.ScreenSurface $isMobile={isMobile}>
+          <S.BootScreen role="status" aria-label="Ligando o iPPod">
+            <S.BootBacklight>
+              <S.BootLogo aria-hidden="true">:P</S.BootLogo>
+              <S.BootProgressTrack aria-hidden="true">
+                <S.BootProgressFill />
+              </S.BootProgressTrack>
+            </S.BootBacklight>
+          </S.BootScreen>
+          <S.GlassOverlay aria-hidden="true" />
+        </S.ScreenSurface>
       </S.ScreenWrapper>
     );
   }
@@ -242,29 +262,32 @@ export function ScreenArea({
 
   return (
     <S.ScreenWrapper $isMobile={isMobile}>
-      <S.StatusBar>
-        <S.StatusTitle>{getHeaderTitle()}</S.StatusTitle>
-        <S.StatusRight>
-          {showHeadphones && <HeadphonesGlyph />}
-          <S.BatteryIcon aria-label="Bateria">
-            <S.BatteryFill />
-          </S.BatteryIcon>
-        </S.StatusRight>
-      </S.StatusBar>
+      <S.ScreenSurface $isMobile={isMobile}>
+        <S.StatusBar>
+          <S.StatusTitle>{getHeaderTitle()}</S.StatusTitle>
+          <S.StatusRight>
+            {showHeadphones && <HeadphonesGlyph />}
+            <S.BatteryIcon aria-label="Bateria">
+              <S.BatteryFill />
+            </S.BatteryIcon>
+          </S.StatusRight>
+        </S.StatusBar>
 
-      {renderActiveScreen()}
+        {renderActiveScreen()}
 
-      {showVolumeHud && (
-        <S.VolumeHudOverlay role="status" aria-label={`Volume ${volume}%`}>
-          <SpeakerGlyph loud={false} />
-          <S.VolumeTrack>
-            <S.VolumeFill $level={volume} />
-          </S.VolumeTrack>
-          <SpeakerGlyph loud />
-        </S.VolumeHudOverlay>
-      )}
+        {showVolumeHud && (
+          <S.VolumeHudOverlay role="status" aria-label={`Volume ${volume}%`}>
+            <SpeakerGlyph loud={false} />
+            <S.VolumeTrack>
+              <S.VolumeFill $level={volume} />
+            </S.VolumeTrack>
+            <SpeakerGlyph loud />
+          </S.VolumeHudOverlay>
+        )}
 
-      <S.GlassOverlay aria-hidden="true" />
+        <S.BootVeil aria-hidden="true" />
+        <S.GlassOverlay aria-hidden="true" />
+      </S.ScreenSurface>
     </S.ScreenWrapper>
   );
 }

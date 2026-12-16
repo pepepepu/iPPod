@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { ColorPicker } from '../../components/ColorPicker';
-import { KeyboardLegend } from '../../components/KeyboardLegend';
+import { ControlsBar } from '../../components/ControlsBar';
 import type { PowerStatus } from '../../components/ScreenArea';
 import { StatusHeader } from '../../components/StatusHeader';
 import { StickerAlbum } from '../../components/StickerAlbum';
@@ -124,15 +124,12 @@ export function WebView({
         onDropSticker={onDropSticker}
       />
 
-      <KeyboardLegend
-        powerStatus={powerStatus}
-        currentScreen={currentScreen}
-      />
-
       <ColorPicker
         activeColorId={colorPreset.id}
         onSelectColor={onSelectColor}
       />
+
+      <ControlsBar powerStatus={powerStatus} />
     </S.ViewportContainer>
   );
 }
