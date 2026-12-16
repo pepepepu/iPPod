@@ -257,7 +257,6 @@ export function DeviceBody({
     chassisMeshRef,
     bezelMeshRef,
     wheelElementRef,
-    isActive,
     isFrontFacing,
     handleWheelScroll,
     handleWheelPointerDown,
@@ -293,7 +292,7 @@ export function DeviceBody({
         }}
       >
         <meshStandardMaterial
-          color={isActive ? '#39ff14' : colorPreset.bodyColor}
+          color={colorPreset.bodyColor}
           metalness={0.82}
           roughness={0.28}
         />

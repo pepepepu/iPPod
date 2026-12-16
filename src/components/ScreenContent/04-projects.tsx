@@ -56,7 +56,12 @@ export function ProjectsScreen({
                 filter: isActive ? 'none' : 'brightness(0.86)',
               }}
             >
-              <JewelCase coverId={album.id} title={album.title} size={coverSize} />
+              <JewelCase
+                coverId={album.id}
+                imageSrc={album.imageSrc}
+                title={album.title}
+                size={coverSize}
+              />
             </S.CoverFlowItem>
           );
         })}

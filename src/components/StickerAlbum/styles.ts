@@ -1,20 +1,5 @@
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import { theme } from '../../styles/theme';
-
-const peelOffKeyframes = keyframes`
-  0% {
-    transform: perspective(400px) rotateX(0deg) rotateZ(0deg) scale(1);
-    filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.18));
-  }
-  45% {
-    transform: perspective(400px) rotateX(28deg) rotateY(-14deg) rotateZ(-6deg) scale(1.14);
-    filter: drop-shadow(0 18px 20px rgba(15, 23, 42, 0.35));
-  }
-  100% {
-    transform: perspective(400px) rotateX(8deg) rotateZ(-4deg) scale(1.08);
-    filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.32));
-  }
-`;
 
 export const StickerPackDock = styled.aside<{ $isOpen: boolean }>`
   position: absolute;
@@ -230,8 +215,7 @@ export const StickerSlot = styled.button<{ $isUsed: boolean }>`
   justify-content: center;
   background: transparent;
   border: 1.5px dashed
-    ${({ $isUsed }) =>
-    $isUsed ? 'rgba(203, 213, 225, 0.5)' : 'transparent'};
+    ${({ $isUsed }) => ($isUsed ? 'rgba(203, 213, 225, 0.5)' : 'transparent')};
   cursor: ${({ $isUsed }) => ($isUsed ? 'default' : 'grab')};
   touch-action: none;
 
@@ -240,41 +224,154 @@ export const StickerSlot = styled.button<{ $isUsed: boolean }>`
   }
 `;
 
-export const VinylStickerImg = styled.img<{ $isUsed: boolean }>`
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
-  pointer-events: none;
-  opacity: ${({ $isUsed }) => ($isUsed ? 0 : 1)};
-  transform-origin: bottom right;
-  filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.2));
-  transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.24s ease,
-    opacity 0.2s ease;
+const silhouetteMask = `
+  -webkit-mask-image: var(--sticker-art);
+  mask-image: var(--sticker-art);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+`;
 
-  ${StickerSlot}:hover & {
-    transform: ${({ $isUsed }) =>
-    $isUsed
-      ? 'none'
-      : 'perspective(300px) rotateX(16deg) rotateY(-12deg) scale(1.08)'};
-    filter: drop-shadow(0 10px 12px rgba(15, 23, 42, 0.28));
+export const PeelFrame = styled.span<{ $hidden?: boolean; $animated?: boolean }>`
+  --cut: calc((0.86 - 0.18 * var(--peel)) * 100%);
+  position: relative;
+  display: block;
+  width: var(--sticker-size);
+  height: var(--sticker-size);
+  flex-shrink: 0;
+  pointer-events: none;
+  opacity: ${({ $hidden }) => ($hidden ? 0 : 1)};
+  transition: ${({ $animated }) =>
+    $animated
+      ? '--peel 0.36s cubic-bezier(0.22, 1, 0.36, 1), --peel-angle 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease'
+      : 'opacity 0.2s ease'};
+
+  ${StickerSlot}:hover &,
+  ${StickerSlot}:focus-visible & {
+    --peel: ${({ $hidden, $animated }) => ($animated && !$hidden ? 0.5 : 0)};
+    --peel-angle: ${({ $hidden, $animated }) =>
+      $animated && !$hidden ? '132deg' : '0deg'};
   }
+`;
+
+export const PeelFace = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.22));
+  -webkit-mask-image: linear-gradient(135deg, #000 var(--cut), transparent var(--cut));
+  mask-image: linear-gradient(135deg, #000 var(--cut), transparent var(--cut));
+`;
+
+export const PeelFoldShade = styled.span`
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(18, 22, 30, 0) calc(var(--cut) - 22%),
+    rgba(18, 22, 30, calc(0.34 * var(--peel))) calc(var(--cut) - 0.5%),
+    rgba(18, 22, 30, 0) var(--cut)
+  );
+  ${silhouetteMask}
+`;
+
+export const PeelSheen = styled.span`
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) calc(var(--sheen) - 22%),
+    rgba(214, 236, 255, 0.28) calc(var(--sheen) - 7%),
+    rgba(255, 255, 255, 0.62) var(--sheen),
+    rgba(255, 226, 246, 0.24) calc(var(--sheen) + 7%),
+    rgba(255, 255, 255, 0) calc(var(--sheen) + 22%)
+  );
+  -webkit-mask-image: var(--sticker-art),
+    linear-gradient(135deg, #000 var(--cut), transparent var(--cut));
+  mask-image: var(--sticker-art),
+    linear-gradient(135deg, #000 var(--cut), transparent var(--cut));
+  -webkit-mask-size: contain, 100% 100%;
+  mask-size: contain, 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+`;
+
+export const PeelFlapShadow = styled.span`
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(
+    calc(-2px * var(--peel)) calc(3px * var(--peel)) calc(4px * var(--peel))
+      rgba(15, 23, 42, 0.38)
+  );
+`;
+
+export const PeelFlap = styled.span`
+  position: absolute;
+  inset: 0;
+  opacity: min(1, calc(var(--peel) * 8));
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0) 55%,
+      rgba(255, 255, 255, 0.85) 78%,
+      rgba(255, 255, 255, 0) 92%
+    ),
+    linear-gradient(135deg, #e9ebee 0%, #d9dce1 60%, #c4c8ce 100%);
+  transform-origin: var(--cut) var(--cut);
+  transform: perspective(260px) rotate3d(1, -1, 0, var(--peel-angle));
+  -webkit-mask-image: var(--sticker-art),
+    linear-gradient(135deg, transparent var(--cut), #000 var(--cut));
+  mask-image: var(--sticker-art),
+    linear-gradient(135deg, transparent var(--cut), #000 var(--cut));
+  -webkit-mask-size: contain, 100% 100%;
+  mask-size: contain, 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 `;
 
 export const DraggingStickerGhost = styled.div`
   position: fixed;
-  width: 84px;
-  height: 84px;
-  margin-left: -42px;
-  margin-top: -42px;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
   pointer-events: none;
   z-index: 9999;
-  animation: ${peelOffKeyframes} 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+`;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
+export const GhostShadow = styled.img`
+  position: absolute;
+  left: -42px;
+  top: -42px;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  filter: brightness(0) blur(2px);
+  opacity: 0.35;
+  will-change: transform, filter, opacity;
+`;
+
+export const GhostTilt = styled.div`
+  position: absolute;
+  left: -42px;
+  top: -42px;
+  width: 84px;
+  height: 84px;
+  transform-style: preserve-3d;
+  will-change: transform;
 `;

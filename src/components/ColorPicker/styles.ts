@@ -1,49 +1,30 @@
 import styled from 'styled-components';
 import { theme } from '../../styles/theme';
-import { paperLabel } from '../HudPrimitives/styles';
+import { aluminumSurface } from '../HudPrimitives/styles';
 
 export const BottomRightPanel = styled.footer`
   position: absolute;
-  bottom: 24px;
+  bottom: 28px;
   right: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
   z-index: 10;
 `;
 
-export const FinishCard = styled.div`
-  ${paperLabel}
+export const SwatchCapsule = styled.div`
+  ${aluminumSurface}
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 9px;
-  padding: 9px 12px 10px;
-  min-width: 228px;
-`;
-
-export const FinishHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid #d6d0bf;
-`;
-
-export const SwatchList = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 3px 2px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 18px;
 `;
 
 export const ColorSwatchButton = styled.button<{
   $hex: string;
   $active: boolean;
 }>`
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   flex-shrink: 0;
   position: relative;
@@ -65,44 +46,44 @@ export const ColorSwatchButton = styled.button<{
     $active
       ? `inset 0 -1px 2px rgba(0, 0, 0, 0.35),
          inset 0 1px 1px rgba(255, 255, 255, 0.5),
-         0 0 0 2px ${theme.colors.paperStock},
-         0 0 0 3.5px #a3a6ab,
-         0 0 0 4.5px #5d6066,
-         0 2px 5px 4px rgba(40, 36, 28, 0.16)`
+         0 0 0 2px #f2f2f0,
+         0 0 0 3px #8b8e93`
       : `inset 0 -1px 2px rgba(0, 0, 0, 0.35),
          inset 0 1px 1px rgba(255, 255, 255, 0.5),
-         0 0 0 1px rgba(40, 36, 28, 0.35),
-         0 1px 2px rgba(40, 36, 28, 0.3)`};
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+         0 0 0 1px rgba(30, 32, 36, 0.3),
+         0 1px 1px rgba(30, 32, 36, 0.25)`};
+  transition: transform 0.12s ease;
+
+  &::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translate(-50%, 3px);
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-family: ${theme.fonts.hud};
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #f4f4f2;
+    background: rgba(38, 40, 44, 0.88);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
 
   &:hover {
     transform: translateY(-1px);
   }
 
-  &:active {
-    transform: translateY(0.5px);
+  &:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 
   &:focus-visible {
     outline: 2px solid ${theme.colors.selectionBlueBottom};
-    outline-offset: 5px;
+    outline-offset: 3px;
   }
-`;
-
-export const FinishFooter = styled.div`
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 7px;
-  border-top: 1px solid #d6d0bf;
-`;
-
-export const FinishName = styled.span`
-  font-family: ${theme.fonts.hud};
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  color: ${theme.colors.inkBlack};
-  line-height: 1;
 `;

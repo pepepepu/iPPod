@@ -1,29 +1,37 @@
+export interface AboutTrack {
+  id: string;
+  label: string;
+  meta: string;
+  content: string;
+  imageSrc?: string;
+}
+
 export const aboutContent = {
-  title: 'Pedro Paulo — Pepe',
-  subtitle: 'Front-End Engineer & UI/UX Designer',
+  title: 'Pedro Paulo',
+  subtitle: 'Desenvolvedor front-end e designer de UI/UX',
   y2kGradient:
     'linear-gradient(135deg, #00f0ff 0%, #1d4ed8 52%, #090d16 100%)',
   tracks: [
     {
       id: 'bio-01',
-      label: '01. Identidade // Pepe',
-      tag: 'SYSTEM ID',
+      label: 'Quem sou',
+      meta: 'Pepe · Sergipe',
       content:
-        'Operando entre código e direção visual: crio interfaces digitais com estética afiada, velocidade de resposta e memória afetiva.',
+        'Trabalho entre o código e o design. Gosto de interfaces rápidas, bem acabadas e com um pouco de memória afetiva.',
     },
     {
       id: 'bio-02',
-      label: '02. SEAD // ZDoc',
-      tag: 'WORK DECK',
+      label: 'Onde trabalho',
+      meta: 'SEAD e ZDoc · Analista de sistemas',
       content:
-        'Analista de Sistemas projetando e desenvolvendo plataformas governamentais web e mobile que atendem milhares de cidadãos em Sergipe.',
+        'Sou analista de sistemas na SEAD, onde desenvolvo plataformas web e mobile do governo de Sergipe usadas por milhares de pessoas.',
     },
     {
       id: 'bio-03',
-      label: '03. UFS & LAWD',
-      tag: 'ACADEMY',
+      label: 'Onde estudo',
+      meta: 'UFS · Engenharia de Computação',
       content:
-        'Graduando em Engenharia de Computação na UFS e membro da Liga Acadêmica de Desenvolvimento Web (LAWD), pesquisando web e PLN.',
+        'Curso Engenharia de Computação na UFS e faço parte da LAWD, a liga acadêmica de desenvolvimento web, onde pesquiso web e processamento de linguagem natural.',
     },
-  ],
+  ] as AboutTrack[],
 };

@@ -1,7 +1,25 @@
+@property --peel {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --peel-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --sheen {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
 :root {
-  --studio-bg-center: #f3f1ec;
-  --studio-bg-mid: #dcdad4;
-  --studio-bg-edge: #b9b8b3;
+  --studio-bg-center: #f4f4f2;
+  --studio-bg-mid: #ebebea;
+  --studio-bg-edge: #e3e4e6;
   --frame-white: #fbfaf7;
 
   --ippod-space-gray-light: #6e737b;
@@ -21,8 +39,6 @@
   --font-ui: 'Tahoma', 'Plus Jakarta Sans', sans-serif;
   --font-os: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
   --font-hud: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
-  --font-hud-condensed: 'Arial Narrow', 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
-  --font-hud-mono: 'Menlo', 'SF Mono', 'Consolas', 'Liberation Mono', monospace;
 }
 
 *,

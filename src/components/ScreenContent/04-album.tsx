@@ -57,6 +57,7 @@ export function AlbumScreen({
         <S.RightPaneCentered>
           <JewelCase
             coverId={album.id}
+            imageSrc={album.imageSrc}
             title={album.title}
             size={122}
             mobileSize={64}

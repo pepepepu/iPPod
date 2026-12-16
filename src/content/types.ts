@@ -16,7 +16,6 @@ export interface IPPodColorPreset {
   wheelColor: string;
   centerButtonColor: string;
   swatchHex: string;
-  finishCode: string;
 }
 
 export interface StickerPreset {
@@ -50,6 +49,7 @@ export interface ProjectAlbum {
   credits: string;
   year: string;
   projectIds: string[];
+  imageSrc?: string;
 }
 
 export interface ProjectItem {
@@ -76,6 +76,7 @@ export interface SkillHighlightItem {
   y2kGradient: string;
   level: number;
   bars: number[];
+  imageSrc?: string;
 }
 
 export interface TrackItem {
@@ -97,8 +98,8 @@ export interface ContactLinkItem {
   label: string;
   value: string;
   url: string;
-  protocol: string;
   y2kGradient: string;
+  imageSrc?: string;
 }
 
 export interface MainMenuItem {
@@ -107,7 +108,7 @@ export interface MainMenuItem {
   previewTitle: string;
   previewSubtitle: string;
   y2kGradient: string;
-  badge: string;
+  imageSrc?: string;
 }
 
 export type HeadphonesState = 'idle' | 'plugging' | 'plugged';
@@ -143,9 +144,6 @@ export type CoverMotifId =
 
 export interface CoverArtSpec {
   id: string;
-  catalog: string;
   palette: CoverPaletteId;
   motif: CoverMotifId;
-  image?: string;
-  imageAlt?: string;
 }

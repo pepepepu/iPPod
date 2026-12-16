@@ -28,7 +28,8 @@ export function PlaylistScreen({
   statusFeedback,
   onOpenPlaylist,
 }: PlaylistScreenProps) {
-  const { name, owner, tracks, totalDuration } = spotifyPlaylistContent;
+  const { name, owner, tracks, totalDuration, imageSrc } =
+    spotifyPlaylistContent;
   const totalMinutes = Math.round(totalDuration / 60);
   const status = statusFeedback
     ? 'Toque em Abrir no Spotify para continuar.'
@@ -41,6 +42,7 @@ export function PlaylistScreen({
       <S.PlaylistHeader>
         <JewelCase
           coverId="playlist"
+          imageSrc={imageSrc}
           title={name}
           size={96}
           mobileSize={64}
@@ -70,10 +72,9 @@ export function PlaylistScreen({
 
       <S.TrackTable>
         <S.TrackTableHeader aria-hidden="true">
-          <span>Nº</span>
-          <span />
+          <span className="num">Nº</span>
           <span>Música</span>
-          <span>Tempo</span>
+          <span>Duração</span>
         </S.TrackTableHeader>
         <S.TrackList>
           {tracks.map((track) => (
@@ -85,7 +86,6 @@ export function PlaylistScreen({
                 title={`${track.title} · ${track.artist}`}
               >
                 <span className="num">{track.number}</span>
-                <img src={track.coverUrl} alt="" loading="lazy" />
                 <span className="title">
                   <strong>{track.title}</strong>
                   <small>{track.artist}</small>

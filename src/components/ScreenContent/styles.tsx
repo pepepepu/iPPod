@@ -462,15 +462,15 @@ export const TrackTable = styled.div`
 
 const trackColumns = css`
   display: grid;
-  grid-template-columns: 22px 22px minmax(0, 1fr) 38px;
+  grid-template-columns: 24px minmax(0, 1fr) 40px;
   align-items: center;
-  gap: 8px;
-  padding: 0 8px;
+  gap: 12px;
+  padding: 0 12px 0 8px;
 
   @media (max-width: 768px) {
-    grid-template-columns: 16px 18px minmax(0, 1fr) 30px;
-    gap: 6px;
-    padding: 0 6px;
+    grid-template-columns: 18px minmax(0, 1fr) 32px;
+    gap: 8px;
+    padding: 0 8px 0 6px;
   }
 `;
 
@@ -485,6 +485,7 @@ export const TrackTableHeader = styled.div`
   background: linear-gradient(180deg, #f7f8fa 0%, #e2e7ee 50%, #d6dce5 51%, #e0e5ec 100%);
   border-bottom: 1px solid #a7b2c2;
 
+  .num,
   span:last-child {
     text-align: right;
   }
@@ -507,7 +508,9 @@ export const TrackList = styled.ol`
 
 export const TrackRow = styled.a`
   ${trackColumns}
-  min-height: 28px;
+  min-height: 32px;
+  padding-top: 2px;
+  padding-bottom: 2px;
   color: #14181f;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
@@ -532,13 +535,6 @@ export const TrackRow = styled.a`
     text-align: right;
   }
 
-  img {
-    width: 22px;
-    height: 22px;
-    object-fit: cover;
-    box-shadow: 0 0 0 1px rgba(20, 24, 31, 0.25);
-  }
-
   .title {
     display: flex;
     flex-direction: column;
@@ -552,15 +548,19 @@ export const TrackRow = styled.a`
     text-overflow: ellipsis;
   }
 
+  .title {
+    gap: 1px;
+  }
+
   .title strong {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .title small {
-    font-size: 10px;
-    line-height: 1.2;
+    font-size: 10.5px;
+    line-height: 1.25;
     color: #4a5566;
   }
 
@@ -580,12 +580,7 @@ export const TrackRow = styled.a`
   }
 
   @media (max-width: 768px) {
-    min-height: 24px;
-
-    img {
-      width: 18px;
-      height: 18px;
-    }
+    min-height: 26px;
 
     .title strong {
       font-size: 10px;
