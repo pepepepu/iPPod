@@ -1,5 +1,6 @@
 import { aboutContent } from './sections/aboutContent';
 import { contactContent } from './sections/contactContent';
+import { coverArtContent, getCoverArtSpec } from './sections/coverArtContent';
 import {
   SPOTIFY_PLAYLIST_URL,
   colorPresetsContent,
@@ -19,6 +20,9 @@ import { whatIDoContent } from './sections/whatIDoContent';
 
 export type {
   ContactLinkItem,
+  CoverArtSpec,
+  CoverMotifId,
+  CoverPaletteId,
   HeadphonesState,
   IPPodColorPreset,
   MainMenuItem,
@@ -35,6 +39,8 @@ export type {
 
 export {
   SPOTIFY_PLAYLIST_URL,
+  coverArtContent,
+  getCoverArtSpec,
   getAlbumIndexForProject,
   getAlbumProjects,
   getProjectDetailActions,

@@ -114,11 +114,7 @@ export function MobileView({
             showVolumeHud={showVolumeHud}
             statusFeedback={statusFeedback}
             onTogglePower={onTurnOnOnly}
-            onPrev={onPrev}
-            onNext={onNext}
             onSelect={onSelect}
-            onMenuBack={onMenuBack}
-            onPlayPause={onPlayPause}
             onOpenPlaylist={onOpenPlaylist}
             onHoverIndex={onHoverIndex}
             onNavigateScreen={onNavigateScreen}

@@ -1,4 +1,5 @@
 import { homeContent, type PlacedSticker } from '../content/homeContent';
+import { sanitizePlacedStickers } from './stickerPlacement';
 
 const DESKTOP_STICKER_STORAGE_KEY = '@ippod:desktop-placed-stickers';
 const MOBILE_STICKER_STORAGE_KEY = '@ippod:mobile-placed-stickers';
@@ -109,6 +110,20 @@ function generateInitialRandomStickers(): PlacedSticker[] {
   });
 }
 
+function keepClearOfScreen(
+  stickers: PlacedSticker[],
+  storageKey: string
+): PlacedSticker[] {
+  const { stickers: sanitized, changed } = sanitizePlacedStickers(
+    stickers,
+    homeContent.stickers
+  );
+  if (changed) {
+    window.localStorage.setItem(storageKey, JSON.stringify(sanitized));
+  }
+  return sanitized;
+}
+
 export function getSavedStickers(isMobile = false): PlacedSticker[] {
   try {
     if (!isMobile) {
@@ -117,18 +132,23 @@ export function getSavedStickers(isMobile = false): PlacedSticker[] {
       );
       if (!rawDesktop) return [];
       const parsedDesktop = JSON.parse(rawDesktop) as PlacedSticker[];
-      return Array.isArray(parsedDesktop) ? parsedDesktop : [];
+      return Array.isArray(parsedDesktop)
+        ? keepClearOfScreen(parsedDesktop, DESKTOP_STICKER_STORAGE_KEY)
+        : [];
     }
 
     const rawMobile = window.localStorage.getItem(MOBILE_STICKER_STORAGE_KEY);
     if (rawMobile) {
       const parsedMobile = JSON.parse(rawMobile) as PlacedSticker[];
       if (Array.isArray(parsedMobile) && parsedMobile.length > 0) {
-        return parsedMobile;
+        return keepClearOfScreen(parsedMobile, MOBILE_STICKER_STORAGE_KEY);
       }
     }
 
-    const generated = generateInitialRandomStickers();
+    const generated = sanitizePlacedStickers(
+      generateInitialRandomStickers(),
+      homeContent.stickers
+    ).stickers;
     window.localStorage.setItem(
       MOBILE_STICKER_STORAGE_KEY,
       JSON.stringify(generated)

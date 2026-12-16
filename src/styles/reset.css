@@ -1,8 +1,8 @@
 :root {
-  --studio-bg-center: #f4f6f9;
-  --studio-bg-mid: #d9dfe8;
-  --studio-bg-edge: #b4becc;
-  --frame-white: #ffffff;
+  --studio-bg-center: #f3f1ec;
+  --studio-bg-mid: #dcdad4;
+  --studio-bg-edge: #b9b8b3;
+  --frame-white: #fbfaf7;
 
   --ippod-space-gray-light: #6e737b;
   --ippod-space-gray-mid: #4a4e54;
@@ -19,6 +19,10 @@
   --font-display: 'Orbitron', sans-serif;
   --font-lcd: 'VT323', monospace;
   --font-ui: 'Tahoma', 'Plus Jakarta Sans', sans-serif;
+  --font-os: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --font-hud: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --font-hud-condensed: 'Arial Narrow', 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --font-hud-mono: 'Menlo', 'SF Mono', 'Consolas', 'Liberation Mono', monospace;
 }
 
 *,

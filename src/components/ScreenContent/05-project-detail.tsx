@@ -3,6 +3,7 @@ import {
   getProjectDetailActions,
   homeContent,
 } from '../../content/homeContent';
+import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface ProjectDetailScreenProps {
@@ -26,48 +27,48 @@ export function ProjectDetailScreen({
 
   return (
     <S.FullScreenBody>
-      <div>
-        <S.DetailHeader>
-          <S.DetailMiniCover $gradient={proj.y2kGradient}>
-            {proj.trackNumber}
-          </S.DetailMiniCover>
-          <S.DetailTitleBlock>
-            <h3>{proj.title}</h3>
-            <span>
-              {proj.contextLabel}
-              {statusFeedback ? ` • ${statusFeedback}` : ''}
-            </span>
-            <S.TagRow style={{ justifyContent: 'flex-start' }}>
-              {proj.tags.map((t) => (
-                <S.MiniTag key={t}>{t}</S.MiniTag>
-              ))}
-            </S.TagRow>
-          </S.DetailTitleBlock>
-        </S.DetailHeader>
+      <S.DetailHeader>
+        <JewelCase
+          coverId={proj.albumId}
+          title={proj.title}
+          size={64}
+          mobileSize={46}
+          reflection={false}
+        />
+        <S.InfoTitleBlock>
+          <h2>{proj.title}</h2>
+          <p>
+            {proj.trackNumber} · {proj.contextLabel}
+            {statusFeedback ? ` · ${statusFeedback.toLowerCase()}` : ''}
+          </p>
+        </S.InfoTitleBlock>
+      </S.DetailHeader>
 
-        <S.DetailDescription>{proj.description}</S.DetailDescription>
+      <S.InfoRule />
+      <S.InfoMetaLine>{proj.tags.join(' · ')}</S.InfoMetaLine>
+      <S.InfoRule />
+      <S.InfoBody>{proj.description}</S.InfoBody>
 
-        <S.ActionButtonsList>
-          {actions.map((act, idx) => (
-            <S.MenuItemRow
-              key={act.label}
-              $active={idx === selectedIndex}
-              onMouseEnter={() => onHoverIndex(idx)}
-              onClick={() => {
-                onHoverIndex(idx);
-                onExecuteProjectAction(idx);
-              }}
-            >
-              <span className="truncate">{act.label}</span>
-              {act.type === 'back' ? (
-                <BsChevronRight size={14} />
-              ) : (
-                <BsLink45Deg size={18} />
-              )}
-            </S.MenuItemRow>
-          ))}
-        </S.ActionButtonsList>
-      </div>
+      <S.ActionButtonsList>
+        {actions.map((act, idx) => (
+          <S.MenuItemRow
+            key={act.label}
+            $active={idx === selectedIndex}
+            onMouseEnter={() => onHoverIndex(idx)}
+            onClick={() => {
+              onHoverIndex(idx);
+              onExecuteProjectAction(idx);
+            }}
+          >
+            <span className="truncate">{act.label}</span>
+            {act.type === 'back' ? (
+              <BsChevronRight size={13} />
+            ) : (
+              <BsLink45Deg size={16} />
+            )}
+          </S.MenuItemRow>
+        ))}
+      </S.ActionButtonsList>
     </S.FullScreenBody>
   );
 }

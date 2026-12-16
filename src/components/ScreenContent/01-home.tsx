@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { homeContent } from '../../content/homeContent';
-import { CoverArt } from '../AlbumCover';
+import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface HomeScreenProps {
@@ -38,13 +38,16 @@ export function HomeScreen({
       </S.LeftPane>
 
       <S.RightPane>
-        <S.RightPaneInner>
-          <S.AlbumArtFrame $size={128} $mobileSize={70}>
-            <CoverArt coverId={activeMenu.id} title={activeMenu.label} />
-          </S.AlbumArtFrame>
+        <S.RightPaneCentered>
+          <JewelCase
+            coverId={activeMenu.id}
+            title={activeMenu.label}
+            size={136}
+            mobileSize={72}
+          />
           <S.PreviewTitle>{activeMenu.previewTitle}</S.PreviewTitle>
           <S.PreviewSubtitle>{activeMenu.previewSubtitle}</S.PreviewSubtitle>
-        </S.RightPaneInner>
+        </S.RightPaneCentered>
       </S.RightPane>
     </S.SplitBody>
   );

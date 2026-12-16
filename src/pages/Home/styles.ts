@@ -14,6 +14,38 @@ export const ViewportContainer = styled.main`
   touch-action: none;
 `;
 
+const grainSvg = encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>"
+);
+
+export const StudioGrain = styled.div`
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 46% 9% at 50% 86%,
+      rgba(60, 54, 44, 0.14) 0%,
+      rgba(60, 54, 44, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 120% 90% at 50% 40%,
+      rgba(0, 0, 0, 0) 55%,
+      rgba(40, 36, 28, 0.14) 100%
+    );
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,${grainSvg}");
+    background-size: 220px 220px;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+`;
+
 export const MobileVirtualIPPod = styled.section<{
   $bodyColor: string;
   $backplateColor: string;
@@ -83,18 +115,28 @@ export const MobileQuickViewLink = styled.a`
   right: 12px;
   bottom: 12px;
   z-index: 6;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(10, 14, 22, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  font-family: ${theme.fonts.display};
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  backdrop-filter: blur(4px);
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 4px;
+  font-family: ${theme.fonts.hud};
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #26272a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: ${theme.gradients.brushedAluminum};
+  border: 1px solid #8f8e88;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(0, 0, 0, 0.35);
   touch-action: manipulation;
+
+  &:active {
+    background: ${theme.gradients.brushedAluminumPressed};
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
 
   &:focus-visible {
     outline: 3px solid #5ca9ff;

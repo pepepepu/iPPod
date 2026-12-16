@@ -5,7 +5,9 @@ import {
   OrbitControls,
 } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
-import { Suspense, type RefObject } from 'react';
+import gsap from 'gsap';
+import { Suspense, useEffect, useRef, type RefObject } from 'react';
+import type { Group } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type {
   HeadphonesState,
@@ -81,6 +83,38 @@ export function StudioStage3D({
   onOpenProjectDetail,
   onExecuteProjectAction,
 }: StudioStage3DProps) {
+  const floatRef = useRef<Group>(null);
+
+  useEffect(() => {
+    const floatGroup = floatRef.current;
+    if (!floatGroup || !isDeviceActive) return;
+
+    const syncMatrix = () => floatGroup.updateMatrix();
+    const tweens = [
+      gsap.to(floatGroup.rotation, {
+        x: 0,
+        y: 0,
+        z: 0,
+        duration: 0.85,
+        ease: 'power3.inOut',
+        onUpdate: syncMatrix,
+      }),
+      gsap.to(floatGroup.position, {
+        x: 0,
+        y: 0,
+        z: 0,
+        duration: 0.85,
+        ease: 'power3.inOut',
+        onUpdate: syncMatrix,
+        onComplete: syncMatrix,
+      }),
+    ];
+
+    return () => {
+      tweens.forEach((tween) => tween.kill());
+    };
+  }, [isDeviceActive]);
+
   return (
     <S.CanvasStage $isInteractive={!isDeviceActive}>
       <Canvas
@@ -88,15 +122,23 @@ export function StudioStage3D({
         camera={{ position: [0, 0, 7.6], fov: 40 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.9} />
-        <directionalLight position={[5, 8, 6]} intensity={1.6} castShadow />
-        <directionalLight position={[-5, -3, 4]} intensity={0.65} />
-        <pointLight position={[0, 3, 4]} intensity={0.5} color="#ffffff" />
+        <ambientLight intensity={0.72} color="#fff8ee" />
+        <directionalLight
+          position={[4.5, 7, 6]}
+          intensity={1.55}
+          color="#fff6ea"
+          castShadow
+        />
+        <directionalLight position={[-6, -2, 4]} intensity={0.55} color="#e8eefc" />
+        <directionalLight position={[0, 4, -6]} intensity={0.45} color="#ffffff" />
+        <pointLight position={[0, 3, 4]} intensity={0.4} color="#ffffff" />
 
         <Suspense fallback={null}>
           <Environment preset="studio" />
           <Float
-            speed={isDeviceActive ? 0 : 1.5}
+            ref={floatRef}
+            enabled={!isDeviceActive}
+            speed={1.5}
             rotationIntensity={isDeviceActive ? 0 : 0.1}
             floatIntensity={isDeviceActive ? 0 : 0.18}
           >
@@ -133,11 +175,13 @@ export function StudioStage3D({
             />
           </Float>
           <ContactShadows
-            position={[0, -2.15, 0]}
-            opacity={isDeviceActive ? 0.12 : 0.34}
-            scale={6}
-            blur={2.4}
-            far={4}
+            position={[0, -2.05, 0]}
+            opacity={isDeviceActive ? 0.1 : 0.46}
+            scale={5.2}
+            blur={2.6}
+            far={3.2}
+            resolution={512}
+            color="#2a251d"
           />
         </Suspense>
 
@@ -153,4 +197,4 @@ export function StudioStage3D({
       </Canvas>
     </S.CanvasStage>
   );
-}
+}
