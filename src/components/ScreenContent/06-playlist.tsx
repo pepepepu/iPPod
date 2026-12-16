@@ -1,105 +1,101 @@
-import { BsBoxArrowUpRight, BsHeadphones } from 'react-icons/bs';
+import { BsBoxArrowUpRight } from 'react-icons/bs';
 import {
   spotifyPlaylistContent,
   type HeadphonesState,
 } from '../../content/homeContent';
+import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface PlaylistScreenProps {
   isMobile?: boolean;
   headphonesState: HeadphonesState;
+  statusFeedback: string | null;
   onOpenPlaylist: () => void;
 }
 
 const formatDuration = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
-const statusLabel: Record<HeadphonesState, string> = {
-  idle: 'FONE DESCONECTADO',
-  plugging: 'CONECTANDO FONE…',
-  plugged: 'FONE CONECTADO',
+const statusLine: Record<HeadphonesState, string> = {
+  idle: 'Conecte o fone para ouvir.',
+  plugging: 'Conectando o fone na entrada P2…',
+  plugged: 'Fone conectado. Bora ouvir?',
 };
 
 export function PlaylistScreen({
   isMobile = false,
   headphonesState,
+  statusFeedback,
   onOpenPlaylist,
 }: PlaylistScreenProps) {
-  const isConnected = isMobile || headphonesState === 'plugged';
   const { name, owner, tracks, totalDuration } = spotifyPlaylistContent;
   const totalMinutes = Math.round(totalDuration / 60);
+  const status = statusFeedback
+    ? 'Toque em Abrir no Spotify para continuar.'
+    : isMobile
+      ? statusLine.plugged
+      : statusLine[headphonesState];
 
   return (
     <S.FullScreenBody>
-      <S.NowPlayingGrid>
-        <S.Y2KGradientCover
-          $gradient="linear-gradient(135deg, #1ed760 0%, #00b4d8 55%, #0b1a12 100%)"
-          $size={isMobile ? 86 : 138}
-          onClick={onOpenPlaylist}
-          style={{ cursor: 'pointer', justifyContent: 'center' }}
-        >
-          <BsHeadphones
-            size={isMobile ? 32 : 58}
-            color="#ffffff"
-            style={{
-              position: 'relative',
-              zIndex: 2,
-              filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.45))',
-            }}
-          />
-        </S.Y2KGradientCover>
-
-        <S.TrackMeta>
-          {!isMobile && (
-            <S.LiveStatusPill $isLive={isConnected}>
-              <S.LivePulseDot $isLive={isConnected} />
-              {statusLabel[headphonesState]}
-            </S.LiveStatusPill>
-          )}
+      <S.PlaylistHeader>
+        <JewelCase
+          coverId="playlist"
+          title={name}
+          size={96}
+          mobileSize={64}
+          reflection={false}
+        />
+        <S.PlaylistMeta>
           <h2>{name}</h2>
-          <p className="artist">
-            {owner} • {tracks.length} músicas, {totalMinutes} min
+          <p>
+            {owner} · {tracks.length} músicas · {totalMinutes} min
           </p>
-          <p className="album">
-            {isConnected
-              ? 'Fone plugado. Bora ouvir?'
-              : 'Plugando o fone na entrada P2…'}
+          <p className="muted" role="status">
+            {status}
           </p>
-
-          <div style={{ display: 'flex', marginTop: 6 }}>
-            <S.InScreenPlayerBtn
+          <S.ActionBar style={{ marginTop: 4 }}>
+            <S.AquaButton
               type="button"
               $primary
               onClick={onOpenPlaylist}
               title="Abrir playlist no Spotify"
             >
-              <BsBoxArrowUpRight size={10} />
-              <span>ABRIR NO SPOTIFY</span>
-            </S.InScreenPlayerBtn>
-          </div>
-        </S.TrackMeta>
-      </S.NowPlayingGrid>
+              <BsBoxArrowUpRight size={9} />
+              Abrir no Spotify
+            </S.AquaButton>
+          </S.ActionBar>
+        </S.PlaylistMeta>
+      </S.PlaylistHeader>
 
-      <S.PlaylistTrackList>
-        {tracks.map((track) => (
-          <li key={track.id}>
-            <S.PlaylistTrackRow
-              href={track.trackUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`${track.title} — ${track.artist}`}
-            >
-              <span>{track.number}</span>
-              <img src={track.coverUrl} alt={track.album} loading="lazy" />
-              <div>
-                <strong>{track.title}</strong>
-                <small>{track.artist}</small>
-              </div>
-              <span>{formatDuration(track.duration)}</span>
-            </S.PlaylistTrackRow>
-          </li>
-        ))}
-      </S.PlaylistTrackList>
+      <S.TrackTable>
+        <S.TrackTableHeader aria-hidden="true">
+          <span>Nº</span>
+          <span />
+          <span>Música</span>
+          <span>Tempo</span>
+        </S.TrackTableHeader>
+        <S.TrackList>
+          {tracks.map((track) => (
+            <li key={track.id}>
+              <S.TrackRow
+                href={track.trackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${track.title} · ${track.artist}`}
+              >
+                <span className="num">{track.number}</span>
+                <img src={track.coverUrl} alt="" loading="lazy" />
+                <span className="title">
+                  <strong>{track.title}</strong>
+                  <small>{track.artist}</small>
+                </span>
+                <span className="time">{formatDuration(track.duration)}</span>
+              </S.TrackRow>
+            </li>
+          ))}
+        </S.TrackList>
+      </S.TrackTable>
     </S.FullScreenBody>
   );
 }

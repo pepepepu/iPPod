@@ -425,11 +425,7 @@ export function DeviceBody({
             showVolumeHud={showVolumeHud}
             statusFeedback={statusFeedback}
             onTogglePower={onTogglePower}
-            onPrev={onPrev}
-            onNext={onNext}
             onSelect={onSelect}
-            onMenuBack={onMenuBack}
-            onPlayPause={onPlayPause}
             onOpenPlaylist={onOpenPlaylist}
             onHoverIndex={onHoverIndex}
             onNavigateScreen={onNavigateScreen}
@@ -520,4 +516,4 @@ export function DeviceBody({
       </Html>
     </group>
   );
-}
+}

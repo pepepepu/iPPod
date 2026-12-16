@@ -1,5 +1,5 @@
 import { homeContent, getAlbumProjects } from '../../content/homeContent';
-import { AlbumCover } from '../AlbumCover';
+import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface ProjectsScreenProps {
@@ -32,7 +32,7 @@ export function ProjectsScreen({
   const { albums } = homeContent;
   const activeAlbum = albums[selectedIndex] || albums[0];
   const trackCount = getAlbumProjects(activeAlbum).length;
-  const coverSize = isMobile ? 84 : 150;
+  const coverSize = isMobile ? 84 : 156;
   const spread = isMobile ? 68 : 132;
 
   return (
@@ -56,7 +56,7 @@ export function ProjectsScreen({
                 filter: isActive ? 'none' : 'brightness(0.86)',
               }}
             >
-              <AlbumCover albumId={album.id} title={album.title} />
+              <JewelCase coverId={album.id} title={album.title} size={coverSize} />
             </S.CoverFlowItem>
           );
         })}
@@ -66,7 +66,7 @@ export function ProjectsScreen({
         <h2>{activeAlbum.title}</h2>
         <p>{activeAlbum.artist}</p>
         <span>
-          {trackCount} {trackCount === 1 ? 'faixa' : 'faixas'} •{' '}
+          {trackCount} {trackCount === 1 ? 'faixa' : 'faixas'} ·{' '}
           {activeAlbum.year}
         </span>
       </S.CoverFlowCaption>

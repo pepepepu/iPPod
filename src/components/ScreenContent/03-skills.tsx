@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { homeContent } from '../../content/homeContent';
+import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface SkillsScreenProps {
@@ -30,28 +31,31 @@ export function SkillsScreen({
               onClick={() => onHoverIndex(idx)}
             >
               <span className="truncate">{topic.label}</span>
-              <BsChevronRight size={14} />
+              <BsChevronRight size={13} />
             </S.MenuItemRow>
           ))}
         </S.MenuList>
       </S.LeftPane>
 
       <S.RightPane>
-        <S.RightPaneInner>
-          <S.EqualizerBox>
-            {activeTopic.bars.map((barValue, idx) => (
-              <S.EqBarColumn key={`${activeTopic.id}-${idx}`}>
-                <S.EqBarFill $height={barValue} />
-              </S.EqBarColumn>
-            ))}
-          </S.EqualizerBox>
-          <S.PreviewTitle>{activeTopic.label}</S.PreviewTitle>
-          <S.PreviewSubtitle>{activeTopic.tools}</S.PreviewSubtitle>
-          <S.InfoTextCard>
-            <span className="label">{activeTopic.subtitle}</span>
-            <p className="val">{activeTopic.description}</p>
-          </S.InfoTextCard>
-        </S.RightPaneInner>
+        <S.InfoSheet>
+          <S.InfoHead>
+            <JewelCase
+              coverId={activeTopic.id}
+              title={activeTopic.label}
+              size={78}
+              mobileSize={56}
+            />
+            <S.InfoTitleBlock>
+              <h2>{activeTopic.label}</h2>
+              <p>{activeTopic.subtitle}</p>
+            </S.InfoTitleBlock>
+          </S.InfoHead>
+          <S.InfoRule />
+          <S.InfoMetaLine>{activeTopic.tools}</S.InfoMetaLine>
+          <S.InfoRule />
+          <S.InfoBody>{activeTopic.description}</S.InfoBody>
+        </S.InfoSheet>
       </S.RightPane>
     </S.SplitBody>
   );

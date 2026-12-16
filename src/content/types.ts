@@ -16,6 +16,7 @@ export interface IPPodColorPreset {
   wheelColor: string;
   centerButtonColor: string;
   swatchHex: string;
+  finishCode: string;
 }
 
 export interface StickerPreset {
@@ -110,3 +111,41 @@ export interface MainMenuItem {
 }
 
 export type HeadphonesState = 'idle' | 'plugging' | 'plugged';
+
+export type CoverPaletteId =
+  | 'signal'
+  | 'cobalt'
+  | 'lime'
+  | 'silver'
+  | 'graphite'
+  | 'paper'
+  | 'red';
+
+export type CoverMotifId =
+  | 'portrait'
+  | 'quad'
+  | 'disc'
+  | 'jack'
+  | 'sync'
+  | 'fingerprint'
+  | 'blocks'
+  | 'protractor'
+  | 'bezier'
+  | 'layers'
+  | 'nodes'
+  | 'keyframes'
+  | 'envelope'
+  | 'branch'
+  | 'link'
+  | 'halftone'
+  | 'beams'
+  | 'clock';
+
+export interface CoverArtSpec {
+  id: string;
+  catalog: string;
+  palette: CoverPaletteId;
+  motif: CoverMotifId;
+  image?: string;
+  imageAlt?: string;
+}

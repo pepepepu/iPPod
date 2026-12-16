@@ -5,7 +5,7 @@ import {
   getAlbumProjects,
   homeContent,
 } from '../../content/homeContent';
-import { AlbumCover } from '../AlbumCover';
+import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface AlbumScreenProps {
@@ -47,25 +47,24 @@ export function AlbumScreen({
               <span className="truncate">
                 {track.trackNumber}. {track.title}
               </span>
-              <BsChevronRight size={14} />
+              <BsChevronRight size={13} />
             </S.MenuItemRow>
           ))}
         </S.MenuList>
       </S.LeftPane>
 
       <S.RightPane>
-        <S.RightPaneInner>
-          <S.AlbumArtFrame $size={118} $mobileSize={64}>
-            <AlbumCover albumId={album.id} title={album.title} />
-          </S.AlbumArtFrame>
+        <S.RightPaneCentered>
+          <JewelCase
+            coverId={album.id}
+            title={album.title}
+            size={122}
+            mobileSize={64}
+          />
           <S.PreviewTitle>{activeTrack.title}</S.PreviewTitle>
           <S.PreviewSubtitle>{activeTrack.contextLabel}</S.PreviewSubtitle>
-          <S.TagRow>
-            {activeTrack.tags.slice(0, 4).map((tech) => (
-              <S.MiniTag key={tech}>{tech}</S.MiniTag>
-            ))}
-          </S.TagRow>
-        </S.RightPaneInner>
+          <S.PreviewSubtitle>{activeTrack.tags.slice(0, 4).join(' · ')}</S.PreviewSubtitle>
+        </S.RightPaneCentered>
       </S.RightPane>
     </S.SplitBody>
   );

@@ -11,11 +11,13 @@ import {
 import { Raycaster, Vector2, type Group, type Mesh } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PowerStatus } from '../components/ScreenArea';
-import type {
-  HeadphonesState,
-  PendingStickerDrop,
-  PlacedSticker,
+import {
+  homeContent,
+  type HeadphonesState,
+  type PendingStickerDrop,
+  type PlacedSticker,
 } from '../content/homeContent';
+import { resolveFrontStickerPlacement } from '../utils/stickerPlacement';
 
 export interface UseDeviceBodyParams {
   powerStatus: PowerStatus;
@@ -112,18 +114,31 @@ export function useDeviceBody({
 
         if (!blocked) {
           const randomTilt = (Math.random() - 0.5) * 0.24;
+          const preset = homeContent.stickers.find(
+            (item) => item.id === pendingDrop.stickerId
+          );
+          const placement =
+            isFrontSide && preset
+              ? resolveFrontStickerPlacement(
+                  localPoint.x,
+                  localPoint.y,
+                  randomTilt,
+                  preset
+                )
+              : { x: localPoint.x, y: localPoint.y, scale: 1 };
+
           onPlaceSticker({
             instanceId: `stk-${Date.now()}-${Math.random()
               .toString(36)
               .slice(2, 6)}`,
             stickerId: pendingDrop.stickerId,
             position: [
-              localPoint.x,
-              localPoint.y,
+              placement.x,
+              placement.y,
               isFrontSide ? 0.142 : -0.144,
             ],
             rotation: [0, isFrontSide ? 0 : Math.PI, randomTilt],
-            scale: 1,
+            scale: placement.scale,
           });
         }
       }
@@ -185,16 +200,16 @@ export function useDeviceBody({
       });
     } else if (isActive) {
       gsap.to(ipodGroupRef.current.scale, {
-        x: 1.55,
-        y: 1.55,
-        z: 1.55,
+        x: 1.45,
+        y: 1.45,
+        z: 1.45,
         duration: 0.85,
         ease: 'power3.inOut',
       });
       gsap.to(ipodGroupRef.current.position, {
         x: 0,
-        y: -1.68,
-        z: 1.15,
+        y: -0.95,
+        z: 1.05,
         duration: 0.85,
         ease: 'power3.inOut',
       });
@@ -299,4 +314,4 @@ export function useDeviceBody({
     handlePointerOver,
     handlePointerOut,
   };
-}
+}

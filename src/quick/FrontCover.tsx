@@ -1,7 +1,7 @@
 import { COVER_FONTS } from '../components/AlbumCover/fonts';
 import { CoverText, Sparkle } from '../components/AlbumCover/shared';
+import '../components/AlbumCover/coverFonts.css';
 
-// Capa do "álbum" da versão rápida, no mesmo estilo das capas do iPod.
 export function FrontCover({ uid }: { uid: string }) {
   return (
     <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true" style={{ display: 'block' }}>
@@ -19,7 +19,6 @@ export function FrontCover({ uid }: { uid: string }) {
         </linearGradient>
       </defs>
       <rect width="200" height="200" fill={`url(#${uid}-bg)`} />
-      {/* iPod em silhueta */}
       <g transform="translate(118 46) scale(0.82) rotate(-8 30 52) translate(-98 -50)">
         <rect x="98" y="50" width="62" height="104" rx="9" fill={`url(#${uid}-chrome)`} />
         <rect x="104" y="57" width="50" height="38" rx="3" fill="#0b1622" />
