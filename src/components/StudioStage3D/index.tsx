@@ -23,6 +23,7 @@ import * as S from './styles';
 export interface StudioStage3DProps {
   controlsRef: RefObject<OrbitControlsImpl | null>;
   isDeviceActive: boolean;
+  isInspectMode: boolean;
   powerStatus: PowerStatus;
   colorPreset: IPPodColorPreset;
   currentScreen: ScreenId;
@@ -55,6 +56,7 @@ export interface StudioStage3DProps {
 export function StudioStage3D({
   controlsRef,
   isDeviceActive,
+  isInspectMode,
   powerStatus,
   colorPreset,
   currentScreen,
@@ -84,6 +86,7 @@ export function StudioStage3D({
   onExecuteProjectAction,
 }: StudioStage3DProps) {
   const floatRef = useRef<Group>(null);
+  const isOrbitEnabled = !isDeviceActive || isInspectMode;
 
   useEffect(() => {
     const floatGroup = floatRef.current;
@@ -116,7 +119,7 @@ export function StudioStage3D({
   }, [isDeviceActive]);
 
   return (
-    <S.CanvasStage $isInteractive={!isDeviceActive}>
+    <S.CanvasStage $isInteractive={isOrbitEnabled}>
       <Canvas
         shadows
         camera={{ position: [0, 0, 7.6], fov: 40 }}
@@ -150,6 +153,7 @@ export function StudioStage3D({
               selectedIndex={selectedIndex}
               activeProjectIndex={activeProjectIndex}
               headphonesState={headphonesState}
+              isInspectMode={isInspectMode}
               volume={volume}
               showVolumeHud={showVolumeHud}
               statusFeedback={statusFeedback}
@@ -187,10 +191,10 @@ export function StudioStage3D({
 
         <OrbitControls
           ref={controlsRef}
-          enabled={!isDeviceActive}
+          enabled={isOrbitEnabled}
           enableZoom={false}
           enablePan={false}
-          enableRotate={!isDeviceActive}
+          enableRotate={isOrbitEnabled}
           minPolarAngle={Math.PI / 2 - 0.45}
           maxPolarAngle={Math.PI / 2 + 0.45}
         />

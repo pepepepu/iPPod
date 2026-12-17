@@ -216,6 +216,7 @@ export interface DeviceBodyProps {
   selectedIndex: number;
   activeProjectIndex: number;
   headphonesState: HeadphonesState;
+  isInspectMode: boolean;
   volume: number;
   showVolumeHud: boolean;
   statusFeedback: string | null;
@@ -248,6 +249,7 @@ export function DeviceBody({
   selectedIndex,
   activeProjectIndex,
   headphonesState,
+  isInspectMode,
   volume,
   showVolumeHud,
   statusFeedback,
@@ -286,6 +288,7 @@ export function DeviceBody({
   } = useDeviceBody({
     powerStatus,
     headphonesState,
+    isInspectMode,
     controlsRef,
     pendingDrop,
     onPlaceSticker,
@@ -293,6 +296,9 @@ export function DeviceBody({
     onNext,
     onPrev,
   });
+
+  const wheelAction = (action: () => void) =>
+    isInspectMode ? undefined : powerStatus === 'on' ? action : onTogglePower;
 
   const backplateRelief = useMemo(() => getBackplateEngravingTextures(), []);
 
@@ -441,6 +447,7 @@ export function DeviceBody({
         position={[0, 1.12, 0.166]}
         style={{
           display: isFrontFacing ? 'block' : 'none',
+          pointerEvents: isInspectMode ? 'none' : 'auto',
           backfaceVisibility: 'hidden',
           WebkitBackfaceVisibility: 'hidden',
         }}
@@ -492,6 +499,7 @@ export function DeviceBody({
         position={[0, -0.98, 0.17]}
         style={{
           display: isFrontFacing ? 'block' : 'none',
+          pointerEvents: isInspectMode ? 'none' : 'auto',
           backfaceVisibility: 'hidden',
           WebkitBackfaceVisibility: 'hidden',
         }}
@@ -499,6 +507,7 @@ export function DeviceBody({
         <ThemeProvider theme={theme}>
           <S.WheelOverlay
             ref={wheelElementRef}
+            $isLocked={isInspectMode}
             onWheel={handleWheelScroll}
             onPointerDown={handleWheelPointerDown}
             onPointerMove={handleWheelPointerMove}
@@ -508,7 +517,7 @@ export function DeviceBody({
             <S.WheelButton
               type="button"
               $position="top"
-              onClick={powerStatus === 'on' ? onMenuBack : onTogglePower}
+              onClick={wheelAction(onMenuBack)}
             >
               MENU
             </S.WheelButton>
@@ -516,7 +525,7 @@ export function DeviceBody({
             <S.WheelButton
               type="button"
               $position="left"
-              onClick={powerStatus === 'on' ? onPrev : onTogglePower}
+              onClick={wheelAction(onPrev)}
             >
               <BsFillSkipBackwardFill size={16} />
             </S.WheelButton>
@@ -524,7 +533,7 @@ export function DeviceBody({
             <S.WheelButton
               type="button"
               $position="right"
-              onClick={powerStatus === 'on' ? onNext : onTogglePower}
+              onClick={wheelAction(onNext)}
             >
               <BsFillSkipForwardFill size={16} />
             </S.WheelButton>
@@ -532,7 +541,7 @@ export function DeviceBody({
             <S.WheelButton
               type="button"
               $position="bottom"
-              onClick={powerStatus === 'on' ? onPlayPause : onTogglePower}
+              onClick={wheelAction(onPlayPause)}
             >
               <BsFillPlayFill size={15} />
               <BsPauseFill size={15} />
@@ -540,7 +549,7 @@ export function DeviceBody({
 
             <S.CenterSelectButton
               type="button"
-              onClick={powerStatus === 'on' ? onSelect : onTogglePower}
+              onClick={wheelAction(onSelect)}
               aria-label="Selecionar no iPPod"
             />
           </S.WheelOverlay>

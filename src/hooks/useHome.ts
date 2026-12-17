@@ -59,6 +59,9 @@ export function useHome() {
   const [volume, setVolume] = useState(70);
   const [showVolumeHud, setShowVolumeHud] = useState(false);
   const [statusFeedback, setStatusFeedback] = useState<string | null>(null);
+  const [isInspectRequested, setIsInspectRequested] = useState(false);
+  const isInspectMode =
+    isInspectRequested && powerStatus === 'on' && !isMobile;
 
   useEffect(() => {
     const handleResize = () => {
@@ -174,6 +177,7 @@ export function useHome() {
       handleTurnOnOnly();
     } else {
       clearBootTimer();
+      setIsInspectRequested(false);
       setHeadphonesState((prev) => (prev === 'plugging' ? 'idle' : prev));
       if (currentScreen === 'playlist') {
         setCurrentScreen('home');
@@ -184,7 +188,7 @@ export function useHome() {
   };
 
   const triggerVolumeHud = (nextVolume: number) => {
-    if (powerStatus !== 'on') return;
+    if (powerStatus !== 'on' || isInspectMode) return;
     setVolume(nextVolume);
     setShowVolumeHud(true);
     if (volumeTimerRef.current) {
@@ -256,19 +260,19 @@ export function useHome() {
   };
 
   const handleNext = () => {
-    if (powerStatus !== 'on') return;
+    if (powerStatus !== 'on' || isInspectMode) return;
     const len = getListLength(currentScreen);
     setSelectedIndex((prev) => (prev + 1) % len);
   };
 
   const handlePrev = () => {
-    if (powerStatus !== 'on') return;
+    if (powerStatus !== 'on' || isInspectMode) return;
     const len = getListLength(currentScreen);
     setSelectedIndex((prev) => (prev - 1 + len) % len);
   };
 
   const handleSelect = () => {
-    if (powerStatus !== 'on') return;
+    if (powerStatus !== 'on' || isInspectMode) return;
 
     if (currentScreen === 'home') {
       const target = homeContent.mainMenu[selectedIndex];
@@ -312,7 +316,7 @@ export function useHome() {
   };
 
   const handleMenuBack = () => {
-    if (powerStatus !== 'on') return;
+    if (powerStatus !== 'on' || isInspectMode) return;
     if (currentScreen === 'project-detail') {
       navigateToScreen('album', getTrackPositionInAlbum(activeProjectIndex));
       return;
@@ -330,7 +334,7 @@ export function useHome() {
   };
 
   const handlePlayPause = () => {
-    if (powerStatus !== 'on') return;
+    if (powerStatus !== 'on' || isInspectMode) return;
     if (currentScreen === 'playlist') openPlaylist();
   };
 
@@ -396,6 +400,23 @@ export function useHome() {
 
       if (powerStatus !== 'on') return;
 
+      if (pressedKey === 'v') {
+        const target = event.target;
+        if (
+          isMobile ||
+          (target instanceof HTMLElement &&
+            (target.isContentEditable ||
+              ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)))
+        ) {
+          return;
+        }
+        event.preventDefault();
+        setIsInspectRequested(!isInspectMode);
+        return;
+      }
+
+      if (isInspectMode) return;
+
       if (currentScreen === 'projects') {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
           event.preventDefault();
@@ -447,6 +468,7 @@ export function useHome() {
     isMobile,
     powerStatus,
     isDeviceActive,
+    isInspectMode,
     colorPreset,
     placedStickers,
     pendingDrop,
