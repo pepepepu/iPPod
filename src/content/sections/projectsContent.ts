@@ -1,9 +1,31 @@
 import type { ProjectAlbum, ProjectItem } from '../types';
 
-export const projectsContent: ProjectItem[] = [
+export type PortfolioProjectItem = ProjectItem & {
+  landingUrl?: string;
+  landingLabel?: string;
+};
+
+export const projectsContent: PortfolioProjectItem[] = [
+  {
+    id: 'bills',
+    trackNumber: '01',
+    albumId: 'autorais',
+    contextLabel: 'Projeto autoral · PWA de finanças da casa',
+    title: 'bills.',
+    description:
+      'PWA para organizar as contas da casa com rateio proporcional à renda, parcelas, assinaturas, agenda de vencimentos e lembretes por e-mail.',
+    tags: ['React', 'TypeScript', 'Styled Components', 'GSAP', 'PWA'],
+    y2kGradient:
+      'linear-gradient(135deg, #ff3e9a 0%, #6366f1 52%, #0f172a 100%)',
+    discCode: 'AUT-01',
+    liveUrl: 'https://bills-financas.vercel.app',
+    liveLabel: 'Abrir App',
+    landingUrl: 'https://bills-landing-page.vercel.app',
+    landingLabel: 'Landing Page',
+  },
   {
     id: 'aura',
-    trackNumber: '01',
+    trackNumber: '02',
     albumId: 'autorais',
     contextLabel: 'Projeto autoral · Visualizador de música',
     title: 'aura',
@@ -12,14 +34,14 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'TypeScript', 'GSAP', 'Last.fm API'],
     y2kGradient:
       'linear-gradient(135deg, #ff007f 0%, #7928ca 48%, #00f0ff 100%)',
-    discCode: 'AUT-01',
+    discCode: 'AUT-02',
     liveUrl: 'https://aaauraaa.vercel.app',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/aura',
   },
   {
     id: 'gap',
-    trackNumber: '02',
+    trackNumber: '03',
     albumId: 'autorais',
     contextLabel: 'Projeto autoral · Editor de imagem experimental',
     title: 'gap[]',
@@ -28,14 +50,14 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'TypeScript', 'UI/UX', 'Canvas API'],
     y2kGradient:
       'linear-gradient(135deg, #39ff14 0%, #3b82f6 48%, #0f172a 100%)',
-    discCode: 'AUT-02',
+    discCode: 'AUT-03',
     liveUrl: 'https://g-a-p.vercel.app/',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/gap',
   },
   {
     id: 'media',
-    trackNumber: '03',
+    trackNumber: '04',
     albumId: 'autorais',
     contextLabel: 'Projeto autoral · Painel de referências culturais',
     title: 'media .',
@@ -44,14 +66,14 @@ export const projectsContent: ProjectItem[] = [
     tags: ['Product Design', 'UX/UI', 'Figma', 'Branding'],
     y2kGradient:
       'linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #1d3557 100%)',
-    discCode: 'AUT-03',
+    discCode: 'AUT-04',
     liveUrl:
       'https://www.behance.net/gallery/241873165/media-Cultural-Identity-Hub-Dashboard',
     liveLabel: 'Ver no Behance',
   },
   {
     id: 'landing-ppage',
-    trackNumber: '04',
+    trackNumber: '05',
     albumId: 'autorais',
     contextLabel: 'Projeto autoral · Landing page',
     title: 'landingPPage',
@@ -60,14 +82,14 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'GSAP', 'TypeScript', 'UI/UX', 'Styled Components'],
     y2kGradient:
       'linear-gradient(135deg, #39ff14 0%, #00b4d8 52%, #03045e 100%)',
-    discCode: 'AUT-04',
+    discCode: 'AUT-05',
     liveUrl: 'https://landing-ppage-model.vercel.app/',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/landing-page.git',
   },
   {
     id: 'zine',
-    trackNumber: '05',
+    trackNumber: '06',
     albumId: 'autorais',
     contextLabel: 'Projeto autoral · Editor de fanzines',
     title: 'Zine',
@@ -76,7 +98,7 @@ export const projectsContent: ProjectItem[] = [
     tags: ['React', 'GSAP', 'TypeScript', 'UI/UX', 'PDF'],
     y2kGradient:
       'linear-gradient(135deg, #ffbe0b 0%, #ff006e 52%, #3a0ca3 100%)',
-    discCode: 'AUT-05',
+    discCode: 'AUT-06',
     liveUrl: 'https://make-my-zine.vercel.app/',
     liveLabel: 'Visitar Site',
     repoUrl: 'https://github.com/pepepepu/zine',
@@ -180,7 +202,7 @@ export const projectAlbumsContent: ProjectAlbum[] = [
     artist: 'Pedro Paulo',
     credits: 'Faixas autorais, do rascunho ao deploy',
     year: 'LADO A',
-    projectIds: ['aura', 'gap', 'media', 'landing-ppage', 'zine'],
+    projectIds: ['bills', 'aura', 'gap', 'media', 'landing-ppage', 'zine'],
   },
   {
     id: 'campus-sessions',
@@ -208,7 +230,7 @@ export const projectAlbumsContent: ProjectAlbum[] = [
 export function getAlbumProjects(album: ProjectAlbum) {
   return album.projectIds
     .map((id) => projectsContent.find((project) => project.id === id))
-    .filter((project): project is ProjectItem => Boolean(project));
+    .filter((project): project is PortfolioProjectItem => Boolean(project));
 }
 
 export function getAlbumIndexForProject(projectIndex: number) {
@@ -219,7 +241,7 @@ export function getAlbumIndexForProject(projectIndex: number) {
   return albumIndex >= 0 ? albumIndex : 0;
 }
 
-export function getProjectDetailActions(project: ProjectItem) {
+export function getProjectDetailActions(project: PortfolioProjectItem) {
   const actions: { label: string; type: 'live' | 'repo' | 'back'; url?: string }[] = [];
 
   if (project.liveUrl && project.liveUrl !== '#') {
@@ -227,6 +249,14 @@ export function getProjectDetailActions(project: ProjectItem) {
       label: project.liveLabel || 'Visitar Site',
       type: 'live',
       url: project.liveUrl,
+    });
+  }
+
+  if (project.landingUrl && project.landingUrl !== '#') {
+    actions.push({
+      label: project.landingLabel || 'Landing Page',
+      type: 'live',
+      url: project.landingUrl,
     });
   }
 
