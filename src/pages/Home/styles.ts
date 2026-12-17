@@ -42,21 +42,37 @@ export const StudioGrain = styled.div`
 `;
 
 export const MobileVirtualIPPod = styled.section<{
-  $bodyColor: string;
-  $backplateColor: string;
+  $light: string;
+  $mid: string;
+  $shade: string;
 }>`
   width: 100vw;
   height: 100dvh;
-  background: linear-gradient(
-    160deg,
-    ${({ $backplateColor }) => $backplateColor} 0%,
-    ${({ $bodyColor }) => $bodyColor} 38%,
-    #22262b 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 9%,
+      rgba(255, 255, 255, 0) 91%,
+      rgba(255, 255, 255, 0.22) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(0, 0, 0, 0.012) 2px,
+      rgba(255, 255, 255, 0) 3px
+    ),
+    linear-gradient(
+      172deg,
+      ${({ $light }) => $light} 0%,
+      ${({ $mid }) => $mid} 46%,
+      ${({ $shade }) => $shade} 100%
+    );
   box-shadow:
-    inset 0 0 0 3px rgba(255, 255, 255, 0.35),
-    inset 0 12px 28px rgba(255, 255, 255, 0.22),
-    inset 0 -18px 32px rgba(0, 0, 0, 0.65);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.4),
+    inset 0 14px 28px rgba(255, 255, 255, 0.28),
+    inset 0 -16px 30px rgba(40, 36, 44, 0.16);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -93,7 +109,7 @@ export const MobileBezelStickerBadge = styled.img<{
   object-fit: contain;
   transform: translate(-50%, -50%)
     rotate(${({ $rotateDeg }) => $rotateDeg}deg);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.42));
+  filter: drop-shadow(0 3px 6px rgba(30, 32, 36, 0.32));
   pointer-events: none;
   user-select: none;
   z-index: 1;
@@ -122,10 +138,11 @@ export const MobileQuickViewLink = styled.a`
   color: #26272a;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
   background: ${theme.gradients.brushedAluminum};
-  border: 1px solid #8f8e88;
+  border: 1px solid #7f7e78;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 2px rgba(0, 0, 0, 0.35);
+    0 1px 2px rgba(30, 32, 36, 0.3),
+    0 3px 8px rgba(30, 32, 36, 0.18);
   touch-action: manipulation;
 
   &:active {

@@ -35,9 +35,13 @@ import * as S from './styles';
 interface FoldedStickerMeshProps {
   placed: PlacedSticker;
   preset: StickerPreset;
+  layer: number;
 }
 
-function FoldedStickerMesh({ placed, preset }: FoldedStickerMeshProps) {
+const STICKER_BASE_LIFT = 0.0004;
+const STICKER_LAYER_LIFT = 0.0012;
+
+function FoldedStickerMesh({ placed, preset, layer }: FoldedStickerMeshProps) {
   const { map, bumpMap, iridescenceMap } = useMemo(
     () => getSticker3DTextures(preset.id),
     [preset.id]
@@ -162,11 +166,24 @@ function FoldedStickerMesh({ placed, preset }: FoldedStickerMeshProps) {
     geom.setAttribute('uv', new BufferAttribute(uvs, 2));
     geom.setIndex(indices);
     geom.computeVertexNormals();
+
+    const lift = STICKER_BASE_LIFT + layer * STICKER_LAYER_LIFT;
+    const normals = geom.getAttribute('normal');
+    for (let i = 0; i < numVerts; i++) {
+      positions[i * 3] += normals.getX(i) * lift;
+      positions[i * 3 + 1] += normals.getY(i) * lift;
+      positions[i * 3 + 2] += normals.getZ(i) * lift;
+    }
+    geom.getAttribute('position').needsUpdate = true;
+    geom.computeVertexNormals();
+    geom.computeBoundingSphere();
     return geom;
-  }, [placed, preset]);
+  }, [placed, preset, layer]);
+
+  const depthBias = -(2 + layer * 2);
 
   return (
-    <mesh geometry={geometry}>
+    <mesh geometry={geometry} renderOrder={10 + layer}>
       <meshPhysicalMaterial
         map={map}
         bumpMap={bumpMap}
@@ -181,9 +198,11 @@ function FoldedStickerMesh({ placed, preset }: FoldedStickerMeshProps) {
         metalness={0.25}
         transparent
         alphaTest={0.08}
+        depthWrite
         side={FrontSide}
         polygonOffset
-        polygonOffsetFactor={-4}
+        polygonOffsetFactor={depthBias}
+        polygonOffsetUnits={depthBias}
       />
     </mesh>
   );
@@ -276,6 +295,19 @@ export function DeviceBody({
   });
 
   const backplateRelief = useMemo(() => getBackplateEngravingTextures(), []);
+
+  const layeredStickers = useMemo(
+    () =>
+      placedStickers
+        .map((placed, index) => ({
+          placed,
+          order: placed.layerIndex ?? index,
+          index,
+        }))
+        .sort((a, b) => a.order - b.order || a.index - b.index)
+        .map(({ placed }, layer) => ({ placed, layer })),
+    [placedStickers]
+  );
 
   return (
     <group ref={ipodGroupRef} scale={0.76}>
@@ -386,7 +418,7 @@ export function DeviceBody({
         onPlugged={onHeadphonesPlugged}
       />
 
-      {placedStickers.map((placed) => {
+      {layeredStickers.map(({ placed, layer }) => {
         const preset = homeContent.stickers.find(
           (item) => item.id === placed.stickerId
         );
@@ -397,6 +429,7 @@ export function DeviceBody({
             key={placed.instanceId}
             placed={placed}
             preset={preset}
+            layer={layer}
           />
         );
       })}

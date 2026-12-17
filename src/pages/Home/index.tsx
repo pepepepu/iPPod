@@ -48,7 +48,6 @@ export function Home() {
       <MobileView
         mobileWheelRef={mobileWheelRef}
         powerStatus={powerStatus}
-        isDeviceActive={isDeviceActive}
         colorPreset={colorPreset}
         placedStickers={placedStickers}
         currentScreen={currentScreen}
@@ -111,4 +110,4 @@ export function Home() {
       onExecuteProjectAction={executeProjectAction}
     />
   );
-}
+}

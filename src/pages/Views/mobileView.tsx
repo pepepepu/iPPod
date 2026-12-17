@@ -13,7 +13,6 @@ import * as S from '../Home/styles';
 export interface MobileViewProps {
   mobileWheelRef: RefObject<HTMLDivElement | null>;
   powerStatus: PowerStatus;
-  isDeviceActive: boolean;
   colorPreset: IPPodColorPreset;
   placedStickers: PlacedSticker[];
   currentScreen: ScreenId;
@@ -42,7 +41,6 @@ export interface MobileViewProps {
 export function MobileView({
   mobileWheelRef,
   powerStatus,
-  isDeviceActive,
   colorPreset,
   placedStickers,
   currentScreen,
@@ -73,8 +71,9 @@ export function MobileView({
 
   return (
     <S.MobileVirtualIPPod
-      $bodyColor={colorPreset.bodyColor}
-      $backplateColor={colorPreset.backplateColor}
+      $light={colorPreset.anodized.light}
+      $mid={colorPreset.anodized.mid}
+      $shade={colorPreset.anodized.shade}
     >
       <S.MobileScreenBezel>
         {bezelStickers.map((placed) => {
@@ -130,10 +129,8 @@ export function MobileView({
 
       <MobileClickWheel
         wheelRef={mobileWheelRef}
-        wheelColor={colorPreset.wheelColor}
-        centerButtonColor={colorPreset.centerButtonColor}
+        finish={colorPreset.anodized}
         powerStatus={powerStatus}
-        isDeviceActive={isDeviceActive}
         placedStickers={placedStickers}
         onTurnOnOnly={onTurnOnOnly}
         onMenuBack={onMenuBack}
