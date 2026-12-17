@@ -1,7 +1,13 @@
 import styled from 'styled-components';
 import { theme } from '../../styles/theme';
 
-export const WheelOverlay = styled.div<{ $isLocked: boolean }>`
+export const WheelOverlay = styled.div<{
+  $isLocked: boolean;
+  $labelColor: string;
+  $hoverColor: string;
+}>`
+  --wheel-label: ${({ $labelColor }) => $labelColor};
+  --wheel-hover: ${({ $hoverColor }) => $hoverColor};
   width: 380px;
   height: 380px;
   border-radius: 50%;
@@ -22,16 +28,17 @@ export const WheelButton = styled.button<{
   $position: 'top' | 'bottom' | 'left' | 'right';
 }>`
   position: absolute;
-  color: #e6ebf2;
+  color: var(--wheel-label);
+  border-radius: 50%;
   font-family: ${theme.fonts.ui};
   font-weight: 700;
-  font-size: 16px;
+  font-size: 24px;
   letter-spacing: 1.5px;
   padding: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
   touch-action: manipulation;
 
   ${({ $position }) =>
@@ -67,11 +74,15 @@ export const WheelButton = styled.button<{
   `}
 
   &:hover {
-    color: #5ca9ff;
+    background-color: var(--wheel-hover);
+    box-shadow: 0 0 10px 6px var(--wheel-hover);
   }
 
   &:active {
-    color: #00f0ff;
+    background-color: var(--wheel-hover);
+    box-shadow:
+      0 0 10px 6px var(--wheel-hover),
+      inset 0 1px 3px rgba(0, 0, 0, 0.12);
   }
 `;
 

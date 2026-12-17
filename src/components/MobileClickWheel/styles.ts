@@ -12,7 +12,18 @@ export const MobileWheelSection = styled.div`
   position: relative;
 `;
 
-export const MobileClickWheel = styled.div`
+const rubberNoise = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
+export const MobileClickWheel = styled.div<{
+  $wheelColor: string;
+  $labelColor: string;
+  $hoverColor: string;
+  $isDark: boolean;
+}>`
+  --wheel-label: ${({ $labelColor }) => $labelColor};
+  --wheel-hover: ${({ $hoverColor }) => $hoverColor};
+  --wheel-label-shadow: ${({ $isDark }) =>
+    $isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.85)'};
   width: min(76vw, 40dvh);
   height: min(76vw, 40dvh);
   max-width: 300px;
@@ -21,17 +32,25 @@ export const MobileClickWheel = styled.div`
   min-height: 215px;
   border-radius: 50%;
   background:
+    ${rubberNoise},
     radial-gradient(
       circle at 50% 32%,
-      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, ${({ $isDark }) => ($isDark ? 0.08 : 0.45)}) 0%,
       rgba(255, 255, 255, 0) 55%
     ),
-    radial-gradient(circle at 50% 50%, #f7f7f5 0%, #ebecec 62%, #d9dbdd 100%);
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 62%,
+      rgba(20, 22, 26, ${({ $isDark }) => ($isDark ? 0.28 : 0.09)}) 100%
+    ),
+    ${({ $wheelColor }) => $wheelColor};
+  background-size: 140px 140px, auto, auto, auto;
   border: 1px solid rgba(40, 42, 48, 0.12);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.55),
     0 8px 18px rgba(40, 36, 44, 0.18),
-    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 2px 2px rgba(255, 255, 255, ${({ $isDark }) => ($isDark ? 0.14 : 0.9)}),
     inset 0 -3px 6px rgba(40, 42, 48, 0.1);
   position: relative;
   z-index: 3;
@@ -66,11 +85,13 @@ export const MobileWheelBtn = styled.button<{
   $position: 'top' | 'bottom' | 'left' | 'right';
 }>`
   position: absolute;
-  color: #8b9098;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: var(--wheel-label);
+  text-shadow: 0 1px 0 var(--wheel-label-shadow);
+  border-radius: 50%;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
   font-family: ${theme.fonts.display};
   font-weight: 700;
-  font-size: 13px;
+  font-size: clamp(14px, calc(var(--wheel-radius) * 0.105), 16px);
   letter-spacing: 1.5px;
   padding: 16px;
   display: flex;
@@ -111,11 +132,18 @@ export const MobileWheelBtn = styled.button<{
   `}
 
   svg {
-    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85));
+    width: 1.8em;
+    height: 1.8em;
+    filter: drop-shadow(0 1px 0 var(--wheel-label-shadow));
+  }
+
+  svg + svg {
+    margin-left: -0.15em;
   }
 
   &:active {
-    color: #5c6168;
+    background-color: var(--wheel-hover);
+    box-shadow: 0 0 8px 5px var(--wheel-hover);
   }
 `;
 

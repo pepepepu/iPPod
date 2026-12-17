@@ -130,6 +130,9 @@ export function MobileView({
       <MobileClickWheel
         wheelRef={mobileWheelRef}
         finish={colorPreset.anodized}
+        wheelColor={colorPreset.wheelColor}
+        wheelLabelColor={colorPreset.wheelLabelColor}
+        wheelHoverColor={colorPreset.wheelHoverColor}
         powerStatus={powerStatus}
         placedStickers={placedStickers}
         onTurnOnOnly={onTurnOnOnly}
