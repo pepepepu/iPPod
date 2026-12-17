@@ -105,6 +105,7 @@ export const ScreenWrapper = styled.div<{ $isMobile?: boolean }>`
   height: ${({ $isMobile }) => ($isMobile ? '100%' : '421px')};
   padding: ${({ $isMobile }) => ($isMobile ? '4px' : '6px')};
   border-radius: ${({ $isMobile }) => ($isMobile ? '12px' : '11px')};
+  zoom: ${({ $isMobile }) => ($isMobile ? 1 : 2)};
   background-color: #0a0a0a;
   position: relative;
   overflow: hidden;
