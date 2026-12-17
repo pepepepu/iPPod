@@ -9,6 +9,7 @@ export function Home() {
     isMobile,
     powerStatus,
     isDeviceActive,
+    isInspectMode,
     colorPreset,
     placedStickers,
     pendingDrop,
@@ -79,6 +80,7 @@ export function Home() {
     <WebView
       controlsRef={controlsRef}
       isDeviceActive={isDeviceActive}
+      isInspectMode={isInspectMode}
       powerStatus={powerStatus}
       colorPreset={colorPreset}
       placedStickers={placedStickers}

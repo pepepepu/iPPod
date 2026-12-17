@@ -18,6 +18,7 @@ import * as S from '../Home/styles';
 export interface WebViewProps {
   controlsRef: RefObject<OrbitControlsImpl | null>;
   isDeviceActive: boolean;
+  isInspectMode: boolean;
   powerStatus: PowerStatus;
   colorPreset: IPPodColorPreset;
   placedStickers: PlacedSticker[];
@@ -52,6 +53,7 @@ export interface WebViewProps {
 export function WebView({
   controlsRef,
   isDeviceActive,
+  isInspectMode,
   powerStatus,
   colorPreset,
   placedStickers,
@@ -90,6 +92,7 @@ export function WebView({
       <StudioStage3D
         controlsRef={controlsRef}
         isDeviceActive={isDeviceActive}
+        isInspectMode={isInspectMode}
         powerStatus={powerStatus}
         colorPreset={colorPreset}
         currentScreen={currentScreen}
@@ -129,7 +132,10 @@ export function WebView({
         onSelectColor={onSelectColor}
       />
 
-      <ControlsBar powerStatus={powerStatus} />
+      <ControlsBar
+        powerStatus={powerStatus}
+        isInspectMode={isInspectMode}
+      />
     </S.ViewportContainer>
   );
 }

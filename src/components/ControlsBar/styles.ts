@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { theme } from '../../styles/theme';
 import { aluminumSurface } from '../HudPrimitives/styles';
 
@@ -32,6 +32,24 @@ export const Bar = styled.nav<{ $visible: boolean }>`
   @media (max-width: 1040px) {
     bottom: 92px;
   }
+`;
+
+const hintsFadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+export const HintList = styled.div`
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  animation: ${hintsFadeIn} 0.3s ease;
 `;
 
 export const Hint = styled.div`

@@ -4,6 +4,7 @@ import * as S from './styles';
 
 export interface ControlsBarProps {
   powerStatus: PowerStatus;
+  isInspectMode: boolean;
 }
 
 interface ControlHint {
@@ -29,10 +30,19 @@ const controlHints: ControlHint[] = [
   },
   { keys: [{ label: '↵', name: 'Enter' }], action: 'Abrir' },
   { keys: [{ label: 'ESC', name: 'Esc', wide: true }], action: 'Voltar' },
+  { keys: [{ label: 'V', name: 'V' }], action: 'Visualizar' },
 ];
 
-export function ControlsBar({ powerStatus }: ControlsBarProps) {
+const inspectHints: ControlHint[] = [
+  { keys: [{ label: 'V', name: 'V' }], action: 'Sair da visualização' },
+];
+
+export function ControlsBar({
+  powerStatus,
+  isInspectMode,
+}: ControlsBarProps) {
   const isVisible = powerStatus !== 'off';
+  const hints = isInspectMode ? inspectHints : controlHints;
 
   return (
     <S.Bar
@@ -40,21 +50,23 @@ export function ControlsBar({ powerStatus }: ControlsBarProps) {
       aria-label="Controles do teclado"
       aria-hidden={!isVisible}
     >
-      {controlHints.map((hint, index) => (
-        <Fragment key={hint.action}>
-          {index > 0 && <S.Divider aria-hidden="true" />}
-          <S.Hint>
-            <S.KeyGroup>
-              {hint.keys.map((key) => (
-                <S.MetalKey key={key.label} $wide={key.wide} title={key.name}>
-                  {key.label}
-                </S.MetalKey>
-              ))}
-            </S.KeyGroup>
-            <S.HintLabel>{hint.action}</S.HintLabel>
-          </S.Hint>
-        </Fragment>
-      ))}
+      <S.HintList key={isInspectMode ? 'inspect' : 'default'}>
+        {hints.map((hint, index) => (
+          <Fragment key={hint.action}>
+            {index > 0 && <S.Divider aria-hidden="true" />}
+            <S.Hint>
+              <S.KeyGroup>
+                {hint.keys.map((key) => (
+                  <S.MetalKey key={key.label} $wide={key.wide} title={key.name}>
+                    {key.label}
+                  </S.MetalKey>
+                ))}
+              </S.KeyGroup>
+              <S.HintLabel>{hint.action}</S.HintLabel>
+            </S.Hint>
+          </Fragment>
+        ))}
+      </S.HintList>
     </S.Bar>
   );
 }

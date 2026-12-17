@@ -12,6 +12,7 @@ import {
   MathUtils,
   PerspectiveCamera,
   Raycaster,
+  Spherical,
   Vector2,
   type Camera,
   type Group,
@@ -30,6 +31,7 @@ import { resolveFrontStickerPlacement } from '../utils/stickerPlacement';
 export interface UseDeviceBodyParams {
   powerStatus: PowerStatus;
   headphonesState: HeadphonesState;
+  isInspectMode: boolean;
   controlsRef: RefObject<OrbitControlsImpl | null>;
   pendingDrop: PendingStickerDrop | null;
   onPlaceSticker: (sticker: PlacedSticker) => void;
@@ -79,6 +81,7 @@ function getReadingFraming(
 export function useDeviceBody({
   powerStatus,
   headphonesState,
+  isInspectMode,
   controlsRef,
   pendingDrop,
   onPlaceSticker,
@@ -91,10 +94,12 @@ export function useDeviceBody({
   const bezelMeshRef = useRef<Mesh>(null);
   const wheelElementRef = useRef<HTMLDivElement>(null);
   const lastWheelAngleRef = useRef<number | null>(null);
+  const cameraOrbitRef = useRef(new Spherical());
   const [isFrontFacing, setIsFrontFacing] = useState(true);
   const { camera, gl, size } = useThree();
   const isActive = powerStatus !== 'off';
   const isShowcase = isActive && headphonesState === 'plugging';
+  const isWheelLocked = powerStatus !== 'on' || isInspectMode;
 
   useFrame(() => {
     if (!ipodGroupRef.current) return;
@@ -204,16 +209,20 @@ export function useDeviceBody({
     ]);
 
     if (controlsRef.current) {
-      controlsRef.current.enabled = !isActive;
+      controlsRef.current.enabled = !isActive || isInspectMode;
     }
 
-    gsap.to(camera.position, {
-      x: 0,
-      y: 0,
-      z: 7.6,
+    const orbit = cameraOrbitRef.current;
+    gsap.killTweensOf(orbit);
+    orbit.setFromVector3(camera.position);
+    gsap.to(orbit, {
+      radius: CAMERA_DISTANCE,
+      phi: Math.PI / 2,
+      theta: 0,
       duration: 0.85,
       ease: 'power3.inOut',
       onUpdate: () => {
+        camera.position.setFromSpherical(orbit);
         camera.lookAt(0, 0, 0);
         if (controlsRef.current) {
           controlsRef.current.target.set(0, 0, 0);
@@ -222,7 +231,7 @@ export function useDeviceBody({
       },
     });
 
-    if (isShowcase) {
+    if (isShowcase || isInspectMode) {
       gsap.to(ipodGroupRef.current.scale, {
         x: 0.76,
         y: 0.76,
@@ -290,10 +299,18 @@ export function useDeviceBody({
         ease: 'power3.inOut',
       });
     }
-  }, [isActive, isShowcase, camera, controlsRef, size.width, size.height]);
+  }, [
+    isActive,
+    isShowcase,
+    isInspectMode,
+    camera,
+    controlsRef,
+    size.width,
+    size.height,
+  ]);
 
   const handleWheelScroll = (event: WheelEvent<HTMLDivElement>) => {
-    if (powerStatus !== 'on') return;
+    if (isWheelLocked) return;
     if (event.deltaY > 0) {
       onNext();
     } else if (event.deltaY < 0) {
@@ -310,12 +327,12 @@ export function useDeviceBody({
   };
 
   const handleWheelPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (powerStatus !== 'on') return;
+    if (isWheelLocked) return;
     lastWheelAngleRef.current = computeWheelAngle(e.clientX, e.clientY);
   };
 
   const handleWheelPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (powerStatus !== 'on' || lastWheelAngleRef.current === null) return;
+    if (isWheelLocked || lastWheelAngleRef.current === null) return;
     if (e.buttons === 0 && e.pointerType === 'mouse') return;
 
     const currentAngle = computeWheelAngle(e.clientX, e.clientY);

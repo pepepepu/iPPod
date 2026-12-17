@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { theme } from '../../styles/theme';
 
-export const WheelOverlay = styled.div`
+export const WheelOverlay = styled.div<{ $isLocked: boolean }>`
   width: 380px;
   height: 380px;
   border-radius: 50%;
@@ -10,6 +10,12 @@ export const WheelOverlay = styled.div`
   align-items: center;
   justify-content: center;
   touch-action: none;
+  pointer-events: ${({ $isLocked }) => ($isLocked ? 'none' : 'auto')};
+  cursor: ${({ $isLocked }) => ($isLocked ? 'default' : 'auto')};
+
+  & button {
+    cursor: ${({ $isLocked }) => ($isLocked ? 'default' : 'pointer')};
+  }
 `;
 
 export const WheelButton = styled.button<{
