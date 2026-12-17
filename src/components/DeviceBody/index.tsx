@@ -443,7 +443,7 @@ export function DeviceBody({
       <Html
         center
         transform
-        distanceFactor={1.65}
+        distanceFactor={0.825}
         position={[0, 1.12, 0.166]}
         style={{
           display: isFrontFacing ? 'block' : 'none',
