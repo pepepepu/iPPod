@@ -15,6 +15,9 @@ import * as S from './styles';
 export interface MobileClickWheelProps {
   wheelRef: RefObject<HTMLDivElement | null>;
   finish: AnodizedFinish;
+  wheelColor: string;
+  wheelLabelColor: string;
+  wheelHoverColor: string;
   powerStatus: PowerStatus;
   placedStickers: PlacedSticker[];
   onTurnOnOnly: () => void;
@@ -31,6 +34,9 @@ export interface MobileClickWheelProps {
 export function MobileClickWheel({
   wheelRef,
   finish,
+  wheelColor,
+  wheelLabelColor,
+  wheelHoverColor,
   powerStatus,
   placedStickers,
   onTurnOnOnly,
@@ -44,6 +50,7 @@ export function MobileClickWheel({
   onPointerUp,
 }: MobileClickWheelProps) {
   const isOn = powerStatus === 'on';
+  const isDarkWheel = parseInt(wheelColor.slice(1, 3), 16) < 128;
   const wheelStickers = placedStickers.filter(
     (item) => item.position[2] >= 0 && item.position[1] < 0.15
   );
@@ -81,6 +88,10 @@ export function MobileClickWheel({
 
       <S.MobileClickWheel
         ref={wheelRef}
+        $wheelColor={wheelColor}
+        $labelColor={wheelLabelColor}
+        $hoverColor={wheelHoverColor}
+        $isDark={isDarkWheel}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -99,7 +110,7 @@ export function MobileClickWheel({
           $position="left"
           onClick={isOn ? onPrev : onTurnOnOnly}
         >
-          <BsFillSkipBackwardFill size={18} />
+          <BsFillSkipBackwardFill />
         </S.MobileWheelBtn>
 
         <S.MobileWheelBtn
@@ -107,7 +118,7 @@ export function MobileClickWheel({
           $position="right"
           onClick={isOn ? onNext : onTurnOnOnly}
         >
-          <BsFillSkipForwardFill size={18} />
+          <BsFillSkipForwardFill />
         </S.MobileWheelBtn>
 
         <S.MobileWheelBtn
@@ -115,8 +126,8 @@ export function MobileClickWheel({
           $position="bottom"
           onClick={isOn ? onPlayPause : onTurnOnOnly}
         >
-          <BsFillPlayFill size={16} />
-          <BsPauseFill size={16} />
+          <BsFillPlayFill />
+          <BsPauseFill />
         </S.MobileWheelBtn>
 
         <S.MobileCenterSelectBtn

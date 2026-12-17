@@ -26,6 +26,8 @@ import { useDeviceBody } from '../../hooks/useDeviceBody';
 import { theme } from '../../styles/theme';
 import {
   getBackplateEngravingTextures,
+  getBrushedMetalTexture,
+  getRubberNoiseTexture,
   getSticker3DTextures,
 } from '../../utils/stickerCanvas';
 import { HeadphoneJack, Headphones3D } from '../Headphones3D';
@@ -300,7 +302,13 @@ export function DeviceBody({
   const wheelAction = (action: () => void) =>
     isInspectMode ? undefined : powerStatus === 'on' ? action : onTogglePower;
 
-  const backplateRelief = useMemo(() => getBackplateEngravingTextures(), []);
+  const isSilver = colorPreset.id === 'silver-classic';
+  const backplateRelief = useMemo(
+    () => getBackplateEngravingTextures(colorPreset),
+    [colorPreset]
+  );
+  const brushedMetal = useMemo(() => getBrushedMetalTexture(), []);
+  const rubberNoise = useMemo(() => getRubberNoiseTexture(), []);
 
   const layeredStickers = useMemo(
     () =>
@@ -330,9 +338,11 @@ export function DeviceBody({
         }}
       >
         <meshStandardMaterial
+          key={isSilver ? 'silver-button' : 'anodized-button'}
           color={colorPreset.bodyColor}
-          metalness={0.82}
-          roughness={0.28}
+          metalness={isSilver ? 0.9 : 0.82}
+          roughness={isSilver ? 0.3 : 0.28}
+          envMapIntensity={isSilver ? 0.8 : 1}
         />
       </RoundedBox>
 
@@ -349,9 +359,11 @@ export function DeviceBody({
         }}
       >
         <meshStandardMaterial
+          key={isSilver ? 'silver-button' : 'anodized-button'}
           color={colorPreset.bodyColor}
-          metalness={0.82}
-          roughness={0.28}
+          metalness={isSilver ? 0.9 : 0.82}
+          roughness={isSilver ? 0.3 : 0.28}
+          envMapIntensity={isSilver ? 0.8 : 1}
         />
       </RoundedBox>
 
@@ -368,9 +380,11 @@ export function DeviceBody({
         }}
       >
         <meshStandardMaterial
+          key={isSilver ? 'silver-button' : 'anodized-button'}
           color={colorPreset.bodyColor}
-          metalness={0.82}
-          roughness={0.28}
+          metalness={isSilver ? 0.9 : 0.82}
+          roughness={isSilver ? 0.3 : 0.28}
+          envMapIntensity={isSilver ? 0.8 : 1}
         />
       </RoundedBox>
 
@@ -384,23 +398,34 @@ export function DeviceBody({
         receiveShadow
       >
         <meshStandardMaterial
+          key={isSilver ? 'silver-chassis' : 'anodized-chassis'}
           color={colorPreset.bodyColor}
-          metalness={0.82}
-          roughness={0.26}
+          metalness={isSilver ? 0.9 : 0.82}
+          roughness={isSilver ? 1 : 0.26}
+          roughnessMap={isSilver ? brushedMetal : null}
+          envMapIntensity={isSilver ? 0.8 : 1}
         />
       </RoundedBox>
 
-      <mesh position={[0, 0, -0.141]} rotation={[0, Math.PI, 0]}>
+      <mesh
+        position={[0, 0, -0.141]}
+        rotation={[0, Math.PI, 0]}
+        renderOrder={5}
+      >
         <planeGeometry args={[2.3, 3.8]} />
         <meshStandardMaterial
           map={backplateRelief.map}
           bumpMap={backplateRelief.bumpMap}
-          bumpScale={0.016}
-          metalness={0.92}
-          roughness={0.18}
+          bumpScale={0.006}
+          roughnessMap={backplateRelief.roughnessMap}
+          metalness={0.9}
+          roughness={1}
+          envMapIntensity={isSilver ? 0.8 : 1}
           transparent
+          depthWrite={false}
           polygonOffset
           polygonOffsetFactor={-1}
+          polygonOffsetUnits={-1}
         />
       </mesh>
 
@@ -476,10 +501,18 @@ export function DeviceBody({
 
       <mesh position={[0, -0.98, 0.135]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.82, 0.82, 0.03, 64]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={colorPreset.wheelColor}
-          metalness={0.25}
-          roughness={0.65}
+          metalness={0}
+          roughness={1}
+          roughnessMap={rubberNoise}
+          bumpMap={rubberNoise}
+          bumpScale={0.0015}
+          clearcoat={0}
+          envMapIntensity={0.22}
+          sheen={0.2}
+          sheenRoughness={0.9}
+          sheenColor={colorPreset.wheelColor}
         />
       </mesh>
 
@@ -508,6 +541,8 @@ export function DeviceBody({
           <S.WheelOverlay
             ref={wheelElementRef}
             $isLocked={isInspectMode}
+            $labelColor={colorPreset.wheelLabelColor}
+            $hoverColor={colorPreset.wheelHoverColor}
             onWheel={handleWheelScroll}
             onPointerDown={handleWheelPointerDown}
             onPointerMove={handleWheelPointerMove}
@@ -527,7 +562,7 @@ export function DeviceBody({
               $position="left"
               onClick={wheelAction(onPrev)}
             >
-              <BsFillSkipBackwardFill size={16} />
+              <BsFillSkipBackwardFill size={28} />
             </S.WheelButton>
 
             <S.WheelButton
@@ -535,7 +570,7 @@ export function DeviceBody({
               $position="right"
               onClick={wheelAction(onNext)}
             >
-              <BsFillSkipForwardFill size={16} />
+              <BsFillSkipForwardFill size={28} />
             </S.WheelButton>
 
             <S.WheelButton
@@ -543,8 +578,8 @@ export function DeviceBody({
               $position="bottom"
               onClick={wheelAction(onPlayPause)}
             >
-              <BsFillPlayFill size={15} />
-              <BsPauseFill size={15} />
+              <BsFillPlayFill size={25} />
+              <BsPauseFill size={25} />
             </S.WheelButton>
 
             <S.CenterSelectButton

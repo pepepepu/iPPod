@@ -20,6 +20,8 @@ export interface IPPodColorPreset {
   bodyColor: string;
   backplateColor: string;
   wheelColor: string;
+  wheelLabelColor: string;
+  wheelHoverColor: string;
   centerButtonColor: string;
   swatchHex: string;
   anodized: AnodizedFinish;
