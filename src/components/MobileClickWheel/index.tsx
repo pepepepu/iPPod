@@ -6,6 +6,7 @@ import {
   BsPauseFill,
   BsPower,
 } from 'react-icons/bs';
+import type { AnodizedFinish } from '../../content/types';
 import type { PlacedSticker } from '../../content/homeContent';
 import { getStickerDataUrl } from '../../utils/stickerCanvas';
 import type { PowerStatus } from '../ScreenArea';
@@ -13,10 +14,8 @@ import * as S from './styles';
 
 export interface MobileClickWheelProps {
   wheelRef: RefObject<HTMLDivElement | null>;
-  wheelColor: string;
-  centerButtonColor: string;
+  finish: AnodizedFinish;
   powerStatus: PowerStatus;
-  isDeviceActive: boolean;
   placedStickers: PlacedSticker[];
   onTurnOnOnly: () => void;
   onMenuBack: () => void;
@@ -31,10 +30,8 @@ export interface MobileClickWheelProps {
 
 export function MobileClickWheel({
   wheelRef,
-  wheelColor,
-  centerButtonColor,
+  finish,
   powerStatus,
-  isDeviceActive,
   placedStickers,
   onTurnOnOnly,
   onMenuBack,
@@ -84,7 +81,6 @@ export function MobileClickWheel({
 
       <S.MobileClickWheel
         ref={wheelRef}
-        $wheelColor={wheelColor}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -125,8 +121,9 @@ export function MobileClickWheel({
 
         <S.MobileCenterSelectBtn
           type="button"
-          $centerColor={centerButtonColor}
-          $isOn={isDeviceActive}
+          $light={finish.light}
+          $mid={finish.mid}
+          $shade={finish.shade}
           onClick={powerStatus === 'off' ? onTurnOnOnly : onSelect}
           aria-label={
             powerStatus === 'off' ? 'Ligar iPPod' : 'Selecionar item'

@@ -131,6 +131,7 @@ export const colorPresetsContent: IPPodColorPreset[] = [
     wheelColor: '#1b1d21',
     centerButtonColor: '#50555c',
     swatchHex: '#4d5259',
+    anodized: { light: '#b9bdc4', mid: '#959aa3', shade: '#767b84' },
   },
   {
     id: 'silver-classic',
@@ -140,6 +141,7 @@ export const colorPresetsContent: IPPodColorPreset[] = [
     wheelColor: '#ffffff',
     centerButtonColor: '#cfd5df',
     swatchHex: '#cfd5df',
+    anodized: { light: '#f3f4f6', mid: '#dde0e5', shade: '#bcc1c9' },
   },
   {
     id: 'midnight-blue',
@@ -149,6 +151,7 @@ export const colorPresetsContent: IPPodColorPreset[] = [
     wheelColor: '#111c2d',
     centerButtonColor: '#2d5082',
     swatchHex: '#1f3a60',
+    anodized: { light: '#a9c3e8', mid: '#7499cc', shade: '#55789f' },
   },
   {
     id: 'y2k-lime',
@@ -158,6 +161,7 @@ export const colorPresetsContent: IPPodColorPreset[] = [
     wheelColor: '#1a2e05',
     centerButtonColor: '#65a30d',
     swatchHex: '#65a30d',
+    anodized: { light: '#c6e59a', mid: '#9ccb5c', shade: '#77a33e' },
   },
   {
     id: 'cyber-pink',
@@ -167,6 +171,7 @@ export const colorPresetsContent: IPPodColorPreset[] = [
     wheelColor: '#2e0716',
     centerButtonColor: '#be185d',
     swatchHex: '#be185d',
+    anodized: { light: '#f6b8d3', mid: '#e584ad', shade: '#c4628c' },
   },
   {
     id: 'crimson-red',
@@ -176,6 +181,7 @@ export const colorPresetsContent: IPPodColorPreset[] = [
     wheelColor: '#1f0808',
     centerButtonColor: '#b91c1c',
     swatchHex: '#b91c1c',
+    anodized: { light: '#f4b3ae', mid: '#e17f78', shade: '#bf5e58' },
   },
 ];
 
