@@ -26,6 +26,7 @@ import {
   getSavedStickers,
   savePlacedStickers,
 } from '../utils/stickerStorage';
+import { emitCoverFlowEdge } from '../utils/coverFlowEdge';
 
 export function useHome() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -262,12 +263,28 @@ export function useHome() {
   const handleNext = () => {
     if (powerStatus !== 'on' || isInspectMode) return;
     const len = getListLength(currentScreen);
+    if (currentScreen === 'projects') {
+      if (selectedIndex >= len - 1) {
+        emitCoverFlowEdge(1);
+        return;
+      }
+      setSelectedIndex((prev) => Math.min(prev + 1, len - 1));
+      return;
+    }
     setSelectedIndex((prev) => (prev + 1) % len);
   };
 
   const handlePrev = () => {
     if (powerStatus !== 'on' || isInspectMode) return;
     const len = getListLength(currentScreen);
+    if (currentScreen === 'projects') {
+      if (selectedIndex <= 0) {
+        emitCoverFlowEdge(-1);
+        return;
+      }
+      setSelectedIndex((prev) => Math.max(prev - 1, 0));
+      return;
+    }
     setSelectedIndex((prev) => (prev - 1 + len) % len);
   };
 

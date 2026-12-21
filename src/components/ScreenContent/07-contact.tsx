@@ -73,7 +73,7 @@ export function ContactScreen({
           <S.InfoHead>
             <JewelCase
               coverId={activeContact.id}
-              imageSrc={activeContact.imageSrc}
+              imageUrl={activeContact.imageSrc}
               title={activeContact.label}
               size={78}
               mobileSize={56}

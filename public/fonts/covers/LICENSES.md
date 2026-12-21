@@ -4,6 +4,7 @@ Fontes do Google Fonts, recortadas para latim (inclui acentos do português) e c
 
 | Arquivo | Fonte | Licença |
 | --- | --- | --- |
+| Archivo.woff2 | Archivo (variável, peso e largura) | SIL Open Font License 1.1 |
 | Audiowide.woff2 | Audiowide | SIL Open Font License 1.1 |
 | BebasNeue.woff2 | Bebas Neue | SIL Open Font License 1.1 |
 | MajorMonoDisplay.woff2 | Major Mono Display | SIL Open Font License 1.1 |

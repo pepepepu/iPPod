@@ -624,10 +624,9 @@ export const CoverFlowItem = styled.button<{ $size: number }>`
   border: none;
   background: transparent;
   cursor: pointer;
-  transition:
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.35s ease,
-    filter 0.35s ease;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 `;
 
 export const CoverFlowCaption = styled.div`

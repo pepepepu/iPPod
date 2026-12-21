@@ -123,37 +123,7 @@ export interface MainMenuItem {
 
 export type HeadphonesState = 'idle' | 'plugging' | 'plugged';
 
-export type CoverPaletteId =
-  | 'signal'
-  | 'cobalt'
-  | 'lime'
-  | 'silver'
-  | 'graphite'
-  | 'paper'
-  | 'red';
-
-export type CoverMotifId =
-  | 'portrait'
-  | 'quad'
-  | 'disc'
-  | 'jack'
-  | 'sync'
-  | 'fingerprint'
-  | 'blocks'
-  | 'protractor'
-  | 'bezier'
-  | 'layers'
-  | 'nodes'
-  | 'keyframes'
-  | 'envelope'
-  | 'branch'
-  | 'link'
-  | 'halftone'
-  | 'beams'
-  | 'clock';
-
 export interface CoverArtSpec {
   id: string;
-  palette: CoverPaletteId;
-  motif: CoverMotifId;
+  imageUrl?: string;
 }

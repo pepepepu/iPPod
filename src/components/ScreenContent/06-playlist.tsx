@@ -42,7 +42,7 @@ export function PlaylistScreen({
       <S.PlaylistHeader>
         <JewelCase
           coverId="playlist"
-          imageSrc={imageSrc}
+          imageUrl={imageSrc}
           title={name}
           size={96}
           mobileSize={64}
