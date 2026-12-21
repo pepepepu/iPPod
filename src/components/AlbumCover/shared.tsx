@@ -1,85 +1,58 @@
-export interface CoverProps {
+import type { ReactNode } from 'react';
+import { COVER_FONTS } from './fonts';
+
+export const COVER_W = 186;
+export const COVER_H = 200;
+
+export interface ArtworkProps {
   uid: string;
 }
 
-export function Sparkle({
-  x,
-  y,
-  r,
-  fill = '#ffffff',
-  opacity = 1,
-}: {
+interface TypeProps {
+  children: ReactNode;
   x: number;
   y: number;
-  r: number;
-  fill?: string;
-  opacity?: number;
-}) {
-  const k = r * 0.16;
-  return (
-    <path
-      d={`M${x} ${y - r} C${x + k} ${y - k} ${x + k} ${y - k} ${x + r} ${y} C${x + k} ${y + k} ${x + k} ${y + k} ${x} ${y + r} C${x - k} ${y + k} ${x - k} ${y + k} ${x - r} ${y} C${x - k} ${y - k} ${x - k} ${y - k} ${x} ${y - r} Z`}
-      fill={fill}
-      opacity={opacity}
-    />
-  );
-}
-
-interface CoverTextProps {
-  children: string;
-  font: string;
   size: number;
-  color?: string;
-  x: number;
-  y: number;
-  anchor?: 'start' | 'middle' | 'end';
-  spacing?: number;
-  rotate?: number;
+  fill: string;
   weight?: number;
-  italic?: boolean;
-  opacity?: number;
-  outline?: string;
-  outlineWidth?: number;
-  glow?: string;
+  stretch?: number;
+  anchor?: 'start' | 'middle' | 'end';
+  tracking?: number;
+  fit?: number;
 }
 
-export function CoverText({
+export function Type({
   children,
-  font,
-  size,
-  color = '#ffffff',
   x,
   y,
+  size,
+  fill,
+  weight = 800,
+  stretch = 100,
   anchor = 'start',
-  spacing,
-  rotate,
-  weight = 400,
-  italic,
-  opacity,
-  outline,
-  outlineWidth = 3,
-  glow,
-}: CoverTextProps) {
+  tracking,
+  fit,
+}: TypeProps) {
   return (
     <text
       x={x}
       y={y}
-      fontFamily={font}
+      fontFamily={COVER_FONTS.sans}
       fontSize={size}
       fontWeight={weight}
-      fontStyle={italic ? 'italic' : undefined}
-      letterSpacing={spacing}
-      fill={color}
-      opacity={opacity}
+      letterSpacing={tracking}
       textAnchor={anchor}
-      stroke={outline}
-      strokeWidth={outline ? outlineWidth : undefined}
-      strokeLinejoin="round"
-      paintOrder="stroke"
-      transform={rotate ? `rotate(${rotate} ${x} ${y})` : undefined}
-      style={glow ? { filter: `drop-shadow(0 0 3px ${glow})` } : undefined}
+      fill={fill}
+      textLength={fit}
+      lengthAdjust={fit ? 'spacingAndGlyphs' : undefined}
+      textRendering="geometricPrecision"
+      style={{ fontStretch: `${stretch}%` }}
     >
       {children}
     </text>
   );
+}
+
+export function Ground({ fill }: { fill: string }) {
+  return <rect width={COVER_W} height={COVER_H} fill={fill} />;
 }

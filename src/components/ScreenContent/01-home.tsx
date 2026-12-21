@@ -41,7 +41,7 @@ export function HomeScreen({
         <S.RightPaneCentered>
           <JewelCase
             coverId={activeMenu.id}
-            imageSrc={activeMenu.imageSrc}
+            imageUrl={activeMenu.imageSrc}
             title={activeMenu.label}
             size={136}
             mobileSize={72}

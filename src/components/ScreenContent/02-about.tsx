@@ -41,7 +41,7 @@ export function AboutScreen({
           <S.InfoHead>
             <JewelCase
               coverId={activeBioTrack.id}
-              imageSrc={activeBioTrack.imageSrc}
+              imageUrl={activeBioTrack.imageSrc}
               title={activeBioTrack.label}
               size={78}
               mobileSize={56}

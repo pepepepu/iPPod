@@ -1,4 +1,4 @@
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import { useEffect, useRef } from 'react';
 import {
@@ -9,6 +9,7 @@ import {
   type Mesh,
 } from 'three';
 import type { HeadphonesState } from '../../content/homeContent';
+import { PRESENTATION_LAYER } from '../../utils/renderLayers';
 
 const JACK_POSITION: [number, number, number] = [0.95, -2.25, 0];
 
@@ -21,7 +22,24 @@ const PLUG_INSERTED_Y = JACK_POSITION[1] + SHAFT_LENGTH;
 const PLUG_ALIGNED_Y = JACK_POSITION[1] - 0.4;
 const PLUG_START_Y = JACK_POSITION[1] - 4.5;
 
-const CABLE_END = new Vector3(JACK_POSITION[0] + 0.25, -22, 0.1);
+const PLUG_SHADOW_ANCHOR: [number, number, number] = [
+  JACK_POSITION[0],
+  PLUG_INSERTED_Y - PLUG_CABLE_EXIT,
+  JACK_POSITION[2],
+];
+
+const CABLE_PATH: [number, number, number][] = [
+  [0, -0.12, 0.02],
+  [0.01, -0.24, 0.16],
+  [0.03, -0.33, 0.42],
+  [0.07, -0.44, 0.82],
+  [0.14, -0.64, 1.5],
+  [0.24, -1.12, 2.5],
+  [0.36, -2.6, 4],
+  [0.46, -6, 6.6],
+  [0.55, -15, 10],
+];
+const CABLE_SEGMENTS = 180;
 
 const ZOOM_OUT_DELAY = 0.85;
 
@@ -92,6 +110,15 @@ export function Headphones3D({ state, onPlugged }: Headphones3DProps) {
   const cableRef = useRef<Mesh>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const onPluggedRef = useRef(onPlugged);
+  const camera = useThree((state) => state.camera);
+
+  useEffect(() => {
+    camera.layers.enable(PRESENTATION_LAYER);
+  }, [camera]);
+
+  useEffect(() => {
+    cableRef.current?.layers.set(PRESENTATION_LAYER);
+  }, []);
 
   useEffect(() => {
     onPluggedRef.current = onPlugged;
@@ -153,18 +180,20 @@ export function Headphones3D({ state, onPlugged }: Headphones3DProps) {
     lastPlugY.current = plug.position.y;
 
     plug.updateMatrix();
-    const a = new Vector3(0, -PLUG_CABLE_EXIT + 0.02, 0).applyMatrix4(plug.matrix);
-    const b = new Vector3(0, -PLUG_CABLE_EXIT - 0.6, 0).applyMatrix4(plug.matrix);
-    const mid = new Vector3(
-      (b.x + CABLE_END.x) / 2,
-      (b.y + CABLE_END.y) / 2,
-      0.06
+    const exit = new Vector3(0, -PLUG_CABLE_EXIT + 0.02, 0).applyMatrix4(
+      plug.matrix
     );
+    const points = [
+      exit,
+      ...CABLE_PATH.map(
+        ([dx, dy, dz]) => new Vector3(exit.x + dx, exit.y + dy, exit.z + dz)
+      ),
+    ];
 
     const old = cable.geometry;
     cable.geometry = new TubeGeometry(
-      new CatmullRomCurve3([a, b, mid, CABLE_END]),
-      120,
+      new CatmullRomCurve3(points, false, 'centripetal'),
+      CABLE_SEGMENTS,
       CABLE_RADIUS,
       10
     );
@@ -172,14 +201,18 @@ export function Headphones3D({ state, onPlugged }: Headphones3DProps) {
   });
 
   return (
-    <group ref={rootRef} visible={false}>
+    <group
+      ref={rootRef}
+      visible={false}
+      userData={{ shadowAnchor: PLUG_SHADOW_ANCHOR }}
+    >
       <group ref={plugRef}>
         <P2Plug />
       </group>
 
-      <mesh ref={cableRef}>
+      <mesh ref={cableRef} renderOrder={10}>
         <bufferGeometry />
-        <meshStandardMaterial color={WHITE} roughness={0.4} />
+        <meshStandardMaterial color={WHITE} roughness={0.4} transparent />
       </mesh>
     </group>
   );

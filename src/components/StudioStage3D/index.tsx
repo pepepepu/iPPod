@@ -1,9 +1,4 @@
-import {
-  ContactShadows,
-  Environment,
-  Float,
-  OrbitControls,
-} from '@react-three/drei';
+import { Environment, Float, OrbitControls } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import gsap from 'gsap';
 import { Suspense, useEffect, useRef, type RefObject } from 'react';
@@ -18,6 +13,7 @@ import type {
 } from '../../content/homeContent';
 import { DeviceBody } from '../DeviceBody';
 import type { PowerStatus } from '../ScreenArea';
+import { StageShadow } from './StageShadow';
 import * as S from './styles';
 
 export interface StudioStage3DProps {
@@ -178,15 +174,7 @@ export function StudioStage3D({
               onExecuteProjectAction={onExecuteProjectAction}
             />
           </Float>
-          <ContactShadows
-            position={[0, -2.05, 0]}
-            opacity={isDeviceActive ? 0.1 : 0.46}
-            scale={5.2}
-            blur={2.6}
-            far={3.2}
-            resolution={512}
-            color="#1d1f23"
-          />
+          <StageShadow targetRef={floatRef} isDeviceActive={isDeviceActive} />
         </Suspense>
 
         <OrbitControls

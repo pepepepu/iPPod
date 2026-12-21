@@ -21,8 +21,6 @@ import { whatIDoContent } from './sections/whatIDoContent';
 export type {
   ContactLinkItem,
   CoverArtSpec,
-  CoverMotifId,
-  CoverPaletteId,
   HeadphonesState,
   IPPodColorPreset,
   MainMenuItem,
