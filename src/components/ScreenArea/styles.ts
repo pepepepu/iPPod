@@ -333,12 +333,6 @@ export const StatusBar = styled.header`
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
   z-index: 2;
   flex-shrink: 0;
-
-  @media (max-width: 768px) {
-    height: 26px;
-    padding: 0 9px;
-    font-size: 12px;
-  }
 `;
 
 export const StatusTitle = styled.span`

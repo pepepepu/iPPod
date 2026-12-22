@@ -76,7 +76,6 @@ export function ContactScreen({
               imageUrl={activeContact.imageSrc}
               title={activeContact.label}
               size={78}
-              mobileSize={56}
             />
             <S.InfoTitleBlock>
               <h2>Pedro Paulo</h2>

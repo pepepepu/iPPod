@@ -36,10 +36,6 @@ export const SplitBody = styled.div`
   grid-template-columns: 50% 50%;
   min-height: 0;
   z-index: 2;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 46% 54%;
-  }
 `;
 
 export const LeftPane = styled.div`
@@ -95,12 +91,6 @@ export const MenuItemRow = styled.li<{ $active: boolean }>`
     flex-shrink: 0;
     opacity: ${({ $active }) => ($active ? 1 : 0.55)};
   }
-
-  @media (max-width: 768px) {
-    min-height: 33px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
 `;
 
 export const RightPane = styled.div`
@@ -115,10 +105,6 @@ export const RightPane = styled.div`
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   ${thinScrollbar}
-
-  @media (max-width: 768px) {
-    padding: 8px 8px;
-  }
 `;
 
 export const RightPaneCentered = styled.div`
@@ -136,11 +122,6 @@ export const PreviewTitle = styled.h2`
   font-weight: 700;
   color: #14181f;
   flex-shrink: 0;
-
-  @media (max-width: 768px) {
-    font-size: 12px;
-    margin-top: 2px;
-  }
 `;
 
 export const PreviewSubtitle = styled.p`
@@ -150,12 +131,6 @@ export const PreviewSubtitle = styled.p`
   line-height: 1.35;
   max-width: 235px;
   flex-shrink: 0;
-
-  @media (max-width: 768px) {
-    font-size: 10px;
-    line-height: 1.25;
-    max-width: 100%;
-  }
 `;
 
 export const InfoSheet = styled.div`
@@ -165,10 +140,6 @@ export const InfoSheet = styled.div`
   gap: 7px;
   text-align: left;
   margin: auto 0;
-
-  @media (max-width: 768px) {
-    gap: 5px;
-  }
 `;
 
 export const InfoHead = styled.div`
@@ -176,13 +147,6 @@ export const InfoHead = styled.div`
   grid-template-columns: auto 1fr;
   gap: 12px;
   align-items: start;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: 6px;
-  }
 `;
 
 export const InfoTitleBlock = styled.div`
@@ -204,16 +168,6 @@ export const InfoTitleBlock = styled.div`
     line-height: 1.3;
     color: #4a5566;
   }
-
-  @media (max-width: 768px) {
-    h2 {
-      font-size: 12px;
-    }
-
-    p {
-      font-size: 9.5px;
-    }
-  }
 `;
 
 export const InfoRule = styled.hr`
@@ -225,21 +179,12 @@ export const InfoMetaLine = styled.p`
   line-height: 1.35;
   color: #3b4556;
   font-variant-numeric: tabular-nums;
-
-  @media (max-width: 768px) {
-    font-size: 9px;
-  }
 `;
 
 export const InfoBody = styled.p`
   font-size: 11.5px;
   line-height: 1.42;
   color: #1f2633;
-
-  @media (max-width: 768px) {
-    font-size: 10px;
-    line-height: 1.32;
-  }
 `;
 
 export const InfoList = styled.dl`
@@ -268,19 +213,6 @@ export const InfoRow = styled.div`
     min-width: 0;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
-  }
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1px;
-
-    dt {
-      font-size: 8.5px;
-    }
-
-    dd {
-      font-size: 9.5px;
-    }
   }
 `;
 
@@ -347,12 +279,6 @@ export const AquaButton = styled.button<{ $primary?: boolean }>`
     outline: 2px solid #5ca9ff;
     outline-offset: 1px;
   }
-
-  @media (max-width: 768px) {
-    height: 20px;
-    padding: 0 8px;
-    font-size: 9.5px;
-  }
 `;
 
 export const FullScreenBody = styled.div`
@@ -368,11 +294,6 @@ export const FullScreenBody = styled.div`
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   ${thinScrollbar}
-
-  @media (max-width: 768px) {
-    padding: 8px 10px;
-    gap: 6px;
-  }
 `;
 
 export const DetailHeader = styled.div`
@@ -393,10 +314,6 @@ export const PlaylistHeader = styled.div`
   grid-template-columns: auto 1fr;
   gap: 14px;
   align-items: start;
-
-  @media (max-width: 768px) {
-    gap: 10px;
-  }
 `;
 
 export const PlaylistMeta = styled.div`
@@ -430,22 +347,6 @@ export const PlaylistMeta = styled.div`
     color: #5a6578;
     font-size: 11px;
   }
-
-  @media (max-width: 768px) {
-    gap: 2px;
-
-    h2 {
-      font-size: 14px;
-    }
-
-    p {
-      font-size: 10px;
-    }
-
-    p.muted {
-      font-size: 9.5px;
-    }
-  }
 `;
 
 export const TrackTable = styled.div`
@@ -466,12 +367,6 @@ const trackColumns = css`
   align-items: center;
   gap: 12px;
   padding: 0 12px 0 8px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 18px minmax(0, 1fr) 32px;
-    gap: 8px;
-    padding: 0 8px 0 6px;
-  }
 `;
 
 export const TrackTableHeader = styled.div`
@@ -488,11 +383,6 @@ export const TrackTableHeader = styled.div`
   .num,
   span:last-child {
     text-align: right;
-  }
-
-  @media (max-width: 768px) {
-    height: 15px;
-    font-size: 8px;
   }
 `;
 
@@ -578,20 +468,6 @@ export const TrackRow = styled.a`
   &:hover .title small {
     color: ${theme.colors.textLight};
   }
-
-  @media (max-width: 768px) {
-    min-height: 26px;
-
-    .title strong {
-      font-size: 10px;
-    }
-
-    .title small,
-    .num,
-    .time {
-      font-size: 8.5px;
-    }
-  }
 `;
 
 export const CoverFlowBody = styled.div`
@@ -652,19 +528,5 @@ export const CoverFlowCaption = styled.div`
     font-size: 10.5px;
     color: #5a6578;
     font-variant-numeric: tabular-nums;
-  }
-
-  @media (max-width: 768px) {
-    h2 {
-      font-size: 13px;
-    }
-
-    p {
-      font-size: 10.5px;
-    }
-
-    span {
-      font-size: 9px;
-    }
   }
 `;

@@ -1,7 +1,16 @@
 import { homeContent, type IPPodColorPreset } from '../content/homeContent';
 
 const DESKTOP_COLOR_STORAGE_KEY = '@ippod:desktop-color-preset-id';
-const MOBILE_COLOR_STORAGE_KEY = '@ippod:mobile-color-preset-id';
+const MOBILE_COLOR_STORAGE_KEY = '@ippod:mobile-color';
+const MOBILE_DEFAULT_COLOR_ID = 'y2k-lime';
+
+function getMobileDefaultPreset(): IPPodColorPreset {
+  return (
+    homeContent.colorPresets.find(
+      (item) => item.id === MOBILE_DEFAULT_COLOR_ID
+    ) ?? homeContent.colorPresets[0]
+  );
+}
 
 export function getSavedColorPreset(isMobile = false): IPPodColorPreset {
   try {
@@ -26,16 +35,9 @@ export function getSavedColorPreset(isMobile = false): IPPodColorPreset {
       if (found) return found;
     }
 
-    const randomIndex = Math.floor(
-      Math.random() * homeContent.colorPresets.length
-    );
-    const randomPreset =
-      homeContent.colorPresets[randomIndex] || homeContent.colorPresets[0];
-
-    window.localStorage.setItem(MOBILE_COLOR_STORAGE_KEY, randomPreset.id);
-    return randomPreset;
+    return getMobileDefaultPreset();
   } catch {
-    return homeContent.colorPresets[0];
+    return isMobile ? getMobileDefaultPreset() : homeContent.colorPresets[0];
   }
 }
 

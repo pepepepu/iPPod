@@ -1,11 +1,19 @@
+import { Suspense, lazy } from 'react';
 import { useHome } from '../../hooks/useHome';
 import { MobileView } from '../Views/mobileView';
-import { WebView } from '../Views/webView';
+import * as S from './styles';
+
+const loadWebView = () => import('../Views/webView');
+
+if (window.innerWidth > 768) void loadWebView();
+
+const WebView = lazy(() =>
+  loadWebView().then((module) => ({ default: module.WebView }))
+);
 
 export function Home() {
   const {
     controlsRef,
-    mobileWheelRef,
     isMobile,
     powerStatus,
     isDeviceActive,
@@ -30,6 +38,7 @@ export function Home() {
     handleVolumeUp,
     handleVolumeDown,
     openPlaylist,
+    openColors,
     handleHeadphonesPlugged,
     navigateToScreen,
     handleOpenProjectDetail,
@@ -39,18 +48,43 @@ export function Home() {
     handleSelect,
     handleMenuBack,
     handlePlayPause,
-    handleMobileWheelPointerDown,
-    handleMobileWheelPointerMove,
-    handleMobileWheelPointerUp,
   } = useHome();
 
   if (isMobile) {
     return (
       <MobileView
-        mobileWheelRef={mobileWheelRef}
+        powerStatus={powerStatus}
+        colorPreset={colorPreset}
+        currentScreen={currentScreen}
+        selectedIndex={selectedIndex}
+        activeProjectIndex={activeProjectIndex}
+        statusFeedback={statusFeedback}
+        onSelectColor={handleSelectColor}
+        onOpenColors={openColors}
+        onTurnOn={handleTurnOnOnly}
+        onPrev={handlePrev}
+        onNext={handleNext}
+        onSelect={handleSelect}
+        onMenuBack={handleMenuBack}
+        onPlayPause={handlePlayPause}
+        onSelectIndex={setSelectedIndex}
+        onNavigateScreen={navigateToScreen}
+        onOpenProjectDetail={handleOpenProjectDetail}
+        onExecuteProjectAction={executeProjectAction}
+      />
+    );
+  }
+
+  return (
+    <Suspense fallback={<S.ViewportContainer />}>
+      <WebView
+        controlsRef={controlsRef}
+        isDeviceActive={isDeviceActive}
+        isInspectMode={isInspectMode}
         powerStatus={powerStatus}
         colorPreset={colorPreset}
         placedStickers={placedStickers}
+        pendingDrop={pendingDrop}
         currentScreen={currentScreen}
         selectedIndex={selectedIndex}
         activeProjectIndex={activeProjectIndex}
@@ -58,58 +92,25 @@ export function Home() {
         volume={volume}
         showVolumeHud={showVolumeHud}
         statusFeedback={statusFeedback}
-        onTurnOnOnly={handleTurnOnOnly}
-        onPrev={handlePrev}
+        onSelectColor={handleSelectColor}
+        onDropSticker={handleDropSticker}
+        onPlaceSticker={handlePlaceSticker}
+        onConsumeDrop={handleConsumeDrop}
+        onTogglePower={handleTogglePower}
+        onVolumeUp={handleVolumeUp}
+        onVolumeDown={handleVolumeDown}
         onNext={handleNext}
+        onPrev={handlePrev}
         onSelect={handleSelect}
         onMenuBack={handleMenuBack}
         onPlayPause={handlePlayPause}
         onOpenPlaylist={openPlaylist}
+        onHeadphonesPlugged={handleHeadphonesPlugged}
         onHoverIndex={setSelectedIndex}
         onNavigateScreen={navigateToScreen}
         onOpenProjectDetail={handleOpenProjectDetail}
         onExecuteProjectAction={executeProjectAction}
-        onWheelPointerDown={handleMobileWheelPointerDown}
-        onWheelPointerMove={handleMobileWheelPointerMove}
-        onWheelPointerUp={handleMobileWheelPointerUp}
       />
-    );
-  }
-
-  return (
-    <WebView
-      controlsRef={controlsRef}
-      isDeviceActive={isDeviceActive}
-      isInspectMode={isInspectMode}
-      powerStatus={powerStatus}
-      colorPreset={colorPreset}
-      placedStickers={placedStickers}
-      pendingDrop={pendingDrop}
-      currentScreen={currentScreen}
-      selectedIndex={selectedIndex}
-      activeProjectIndex={activeProjectIndex}
-      headphonesState={headphonesState}
-      volume={volume}
-      showVolumeHud={showVolumeHud}
-      statusFeedback={statusFeedback}
-      onSelectColor={handleSelectColor}
-      onDropSticker={handleDropSticker}
-      onPlaceSticker={handlePlaceSticker}
-      onConsumeDrop={handleConsumeDrop}
-      onTogglePower={handleTogglePower}
-      onVolumeUp={handleVolumeUp}
-      onVolumeDown={handleVolumeDown}
-      onNext={handleNext}
-      onPrev={handlePrev}
-      onSelect={handleSelect}
-      onMenuBack={handleMenuBack}
-      onPlayPause={handlePlayPause}
-      onOpenPlaylist={openPlaylist}
-      onHeadphonesPlugged={handleHeadphonesPlugged}
-      onHoverIndex={setSelectedIndex}
-      onNavigateScreen={navigateToScreen}
-      onOpenProjectDetail={handleOpenProjectDetail}
-      onExecuteProjectAction={executeProjectAction}
-    />
+    </Suspense>
   );
 }

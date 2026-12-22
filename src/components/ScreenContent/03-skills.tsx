@@ -45,7 +45,6 @@ export function SkillsScreen({
               imageUrl={activeTopic.imageSrc}
               title={activeTopic.label}
               size={78}
-              mobileSize={56}
             />
             <S.InfoTitleBlock>
               <h2>{activeTopic.label}</h2>

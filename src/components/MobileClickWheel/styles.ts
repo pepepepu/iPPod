@@ -1,190 +1,168 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { theme } from '../../styles/theme';
+import { metalGrain } from '../../utils/metalFinish';
 
-export const MobileWheelSection = styled.div`
-  --wheel-radius: clamp(107.5px, min(38vw, 20dvh), 150px);
+export type WheelPosition = 'top' | 'bottom' | 'left' | 'right';
+
+const rubberNoise = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
+const matteSurface = css`
+  border: 1px solid transparent;
+  background:
+    ${rubberNoise} padding-box,
+    linear-gradient(
+        180deg,
+        var(--wheel-sheen) 0%,
+        rgba(255, 255, 255, 0) 60%
+      )
+      padding-box,
+    linear-gradient(var(--wheel), var(--wheel)) padding-box,
+    linear-gradient(180deg, var(--cut-shade) 0%, var(--cut-light) 100%)
+      border-box;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+`;
+
+export const Dock = styled.div`
+  position: relative;
   flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 0;
-  padding: 8px 0;
-  position: relative;
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    flex: 0 0 min(42vw, 280px);
+  }
 `;
 
-const rubberNoise = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+const pressTilt: Record<WheelPosition, string> = {
+  top: 'rotateX(3.5deg)',
+  bottom: 'rotateX(-3.5deg)',
+  left: 'rotateY(-3.5deg)',
+  right: 'rotateY(3.5deg)',
+};
 
-export const MobileClickWheel = styled.div<{
-  $wheelColor: string;
-  $labelColor: string;
-  $hoverColor: string;
-  $isDark: boolean;
-}>`
-  --wheel-label: ${({ $labelColor }) => $labelColor};
-  --wheel-hover: ${({ $hoverColor }) => $hoverColor};
-  --wheel-label-shadow: ${({ $isDark }) =>
-    $isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.85)'};
-  width: min(76vw, 40dvh);
-  height: min(76vw, 40dvh);
-  max-width: 300px;
-  max-height: 300px;
-  min-width: 215px;
-  min-height: 215px;
+export const Disk = styled.div<{ $pressed: WheelPosition | null }>`
+  ${matteSurface}
+  --disk: min(62vw, 32dvh);
+  width: var(--disk);
+  height: var(--disk);
   border-radius: 50%;
-  background:
-    ${rubberNoise},
-    radial-gradient(
-      circle at 50% 32%,
-      rgba(255, 255, 255, ${({ $isDark }) => ($isDark ? 0.08 : 0.45)}) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0) 62%,
-      rgba(20, 22, 26, ${({ $isDark }) => ($isDark ? 0.28 : 0.09)}) 100%
-    ),
-    ${({ $wheelColor }) => $wheelColor};
-  background-size: 140px 140px, auto, auto, auto;
-  border: 1px solid rgba(40, 42, 48, 0.12);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.55),
-    0 8px 18px rgba(40, 36, 44, 0.18),
-    inset 0 2px 2px rgba(255, 255, 255, ${({ $isDark }) => ($isDark ? 0.14 : 0.9)}),
-    inset 0 -3px 6px rgba(40, 42, 48, 0.1);
   position: relative;
-  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
   touch-action: none;
+  transform: perspective(600px)
+    ${({ $pressed }) => ($pressed ? pressTilt[$pressed] : 'rotateX(0deg)')};
+  transition: transform 0.12s ease-out;
+
+  @supports (width: 1cqh) {
+    --disk: min((100cqh - 32px) * 0.945, 70cqw, 274px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
 `;
 
-export const MobileStickerBadge = styled.img<{
-  $cos: number;
-  $sin: number;
-  $offsetPx: number;
-  $rotateDeg: number;
-}>`
-  --badge-radius: calc(var(--wheel-radius) + ${({ $offsetPx }) => $offsetPx}px);
-  position: absolute;
-  left: calc(50% + var(--badge-radius) * ${({ $cos }) => $cos});
-  top: calc(50% + var(--badge-radius) * ${({ $sin }) => $sin});
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  transform: translate(-50%, -50%)
-    rotate(${({ $rotateDeg }) => $rotateDeg}deg);
-  filter: drop-shadow(0 3px 6px rgba(30, 32, 36, 0.3));
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
-`;
+const positionStyles: Record<WheelPosition, string> = {
+  top: 'top: 2%; left: 50%; transform: translateX(-50%);',
+  bottom: 'bottom: 2%; left: 50%; transform: translateX(-50%);',
+  left: 'left: 2%; top: 50%; transform: translateY(-50%);',
+  right: 'right: 2%; top: 50%; transform: translateY(-50%);',
+};
 
-export const MobileWheelBtn = styled.button<{
-  $position: 'top' | 'bottom' | 'left' | 'right';
-}>`
-  position: absolute;
+const wheelLabel = css`
   color: var(--wheel-label);
-  text-shadow: 0 1px 0 var(--wheel-label-shadow);
-  border-radius: 50%;
-  transition: background-color 0.12s ease, box-shadow 0.12s ease;
-  font-family: ${theme.fonts.display};
+  font-family: ${theme.fonts.ui};
   font-weight: 700;
-  font-size: clamp(14px, calc(var(--wheel-radius) * 0.105), 16px);
-  letter-spacing: 1.5px;
-  padding: 16px;
+  letter-spacing: 1.2px;
+`;
+
+export const WheelButton = styled.button<{ $position: WheelPosition }>`
+  ${wheelLabel}
+  ${({ $position }) => positionStyles[$position]}
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  font-size: clamp(14px, calc(var(--disk) * 0.062), 17px);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  touch-action: manipulation;
-
-  ${({ $position }) =>
-    $position === 'top' &&
-    `
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-  `}
-
-  ${({ $position }) =>
-    $position === 'bottom' &&
-    `
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-  `}
-
-  ${({ $position }) =>
-    $position === 'left' &&
-    `
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-  `}
-
-  ${({ $position }) =>
-    $position === 'right' &&
-    `
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-  `}
+  touch-action: none;
 
   svg {
-    width: 1.8em;
-    height: 1.8em;
-    filter: drop-shadow(0 1px 0 var(--wheel-label-shadow));
+    width: 1.55em;
+    height: 1.55em;
   }
 
   svg + svg {
-    margin-left: -0.15em;
+    margin-left: -0.2em;
   }
 
   &:active {
-    background-color: var(--wheel-hover);
-    box-shadow: 0 0 8px 5px var(--wheel-hover);
+    background: radial-gradient(
+      circle,
+      var(--wheel-press) 0%,
+      var(--wheel-press) 45%,
+      transparent 72%
+    );
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5ca9ff;
+    outline-offset: -4px;
   }
 `;
 
-export const MobileCenterSelectBtn = styled.button<{
-  $light: string;
-  $mid: string;
-  $shade: string;
-}>`
-  width: 36%;
-  height: 36%;
+export const CenterButton = styled.button`
+  width: 35.5%;
+  height: 35.5%;
   border-radius: 50%;
+  touch-action: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
   background:
-    radial-gradient(
-      circle at 50% 22%,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0) 60%
-    ),
     linear-gradient(
-      180deg,
-      ${({ $light }) => $light} 0%,
-      ${({ $mid }) => $mid} 58%,
-      ${({ $shade }) => $shade} 100%
-    );
-  border: none;
-  box-shadow:
-    0 0 0 1px rgba(40, 42, 48, 0.1),
-    0 1px 0 1px rgba(255, 255, 255, 0.6),
-    inset 0 1px 1px rgba(255, 255, 255, 0.75),
-    inset 0 -2px 4px rgba(40, 36, 44, 0.16),
-    0 2px 4px rgba(40, 36, 44, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(40, 42, 48, 0.55);
-  touch-action: manipulation;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+        158deg,
+        var(--metal-base) 0%,
+        var(--metal-base) 40%,
+        var(--metal-high) 100%
+      )
+      padding-box,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 100%)
+      border-box;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+  transition: transform 0.1s ease-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: ${metalGrain};
+    background-size: 180px 180px;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
 
   &:active {
-    transform: scale(0.97);
-    box-shadow:
-      0 0 0 1px rgba(40, 42, 48, 0.12),
-      inset 0 2px 4px rgba(40, 36, 44, 0.22);
+    transform: scale(0.975);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.32);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5ca9ff;
+    outline-offset: 3px;
   }
 `;

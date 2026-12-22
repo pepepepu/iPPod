@@ -6,12 +6,15 @@ import { JewelCase } from '../AlbumCover';
 import * as S from './styles';
 
 export interface ProjectsScreenProps {
-  isMobile: boolean;
+  coverSize?: number;
   selectedIndex: number;
   onHoverIndex: (index: number) => void;
   onSelect: () => void;
 }
 
+const DEFAULT_COVER_SIZE = 156;
+const SPREAD_RATIO = 132 / DEFAULT_COVER_SIZE;
+const STACK_GAP_RATIO = 42 / DEFAULT_COVER_SIZE;
 const SIDE_ANGLE = 62;
 const SIDE_DEPTH = 90;
 const STACK_DEPTH = 60;
@@ -47,7 +50,7 @@ function getCoverPose(offset: number, { spread, stackGap }: CoverFlowMetrics) {
 }
 
 export function ProjectsScreen({
-  isMobile,
+  coverSize = DEFAULT_COVER_SIZE,
   selectedIndex,
   onHoverIndex,
   onSelect,
@@ -55,9 +58,8 @@ export function ProjectsScreen({
   const { albums } = homeContent;
   const activeAlbum = albums[selectedIndex] || albums[0];
   const trackCount = getAlbumProjects(activeAlbum).length;
-  const coverSize = isMobile ? 84 : 156;
-  const spread = isMobile ? 70 : 132;
-  const stackGap = isMobile ? 24 : 42;
+  const spread = coverSize * SPREAD_RATIO;
+  const stackGap = coverSize * STACK_GAP_RATIO;
 
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const motion = useRef({ position: selectedIndex, nudge: 0 });

@@ -11,7 +11,7 @@ import {
   type PendingStickerDrop,
   type PlacedSticker,
 } from '../../content/homeContent';
-import { getStickerDataUrl } from '../../utils/stickerCanvas';
+import { getStickerDataUrl } from '../../utils/stickerArtwork';
 import { PeelSticker } from './PeelSticker';
 import * as S from './styles';
 

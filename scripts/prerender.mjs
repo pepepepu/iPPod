@@ -1,6 +1,3 @@
-// Gera dist/rapido.html: a Visualização rápida já renderizada em HTML,
-// com meta tags próprias (Open Graph, Twitter Card, JSON-LD).
-// Roda depois de `vite build` e `vite build --ssr`.
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -58,6 +55,7 @@ if (!seoBlock.test(template) || !template.includes(rootDiv)) {
 }
 
 const page = template
+  .replace(', viewport-fit=cover', '')
   .replace(seoBlock, seo)
   .replace('</head>', `${styleTags}\n</head>`)
   .replace(noscript, '')

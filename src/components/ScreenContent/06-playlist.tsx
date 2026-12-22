@@ -45,7 +45,6 @@ export function PlaylistScreen({
           imageUrl={imageSrc}
           title={name}
           size={96}
-          mobileSize={64}
           reflection={false}
         />
         <S.PlaylistMeta>
