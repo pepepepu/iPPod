@@ -32,7 +32,6 @@ export function ProjectDetailScreen({
           coverId={proj.id}
           title={proj.title}
           size={64}
-          mobileSize={46}
           reflection={false}
         />
         <S.InfoTitleBlock>

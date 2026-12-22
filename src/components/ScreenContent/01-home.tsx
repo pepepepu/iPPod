@@ -44,7 +44,6 @@ export function HomeScreen({
             imageUrl={activeMenu.imageSrc}
             title={activeMenu.label}
             size={136}
-            mobileSize={72}
           />
           <S.PreviewTitle>{activeMenu.previewTitle}</S.PreviewTitle>
           <S.PreviewSubtitle>{activeMenu.previewSubtitle}</S.PreviewSubtitle>

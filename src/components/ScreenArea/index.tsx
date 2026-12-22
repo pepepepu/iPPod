@@ -207,7 +207,6 @@ export function ScreenArea({
       case 'projects':
         return (
           <ProjectsScreen
-            isMobile={isMobile}
             selectedIndex={selectedIndex}
             onHoverIndex={onHoverIndex}
             onSelect={onSelect}

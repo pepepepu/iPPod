@@ -15,7 +15,7 @@ export const CoverBlank = styled.div`
   background: linear-gradient(160deg, #eceef1 0%, #d4d8de 100%);
 `;
 
-export const CaseRoot = styled.div<{ $size: number; $mobileSize: number }>`
+export const CaseRoot = styled.div<{ $size: number }>`
   --case-size: ${({ $size }) => `${$size}px`};
   width: var(--case-size);
   flex-shrink: 0;
@@ -23,10 +23,6 @@ export const CaseRoot = styled.div<{ $size: number; $mobileSize: number }>`
   flex-direction: column;
   align-items: stretch;
   position: relative;
-
-  @media (max-width: 768px) {
-    --case-size: ${({ $mobileSize }) => `${$mobileSize}px`};
-  }
 `;
 
 export const CaseBody = styled.div`

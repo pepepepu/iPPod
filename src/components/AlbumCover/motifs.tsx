@@ -293,3 +293,43 @@ export function LinkedModulesMotif({ palette, chrome }: MotifProps) {
     </g>
   );
 }
+
+const FINISH_SWATCHES = [
+  '#4d5259',
+  '#dfe2e7',
+  '#1f3a60',
+  '#65a30d',
+  '#be185d',
+  '#b91c1c',
+];
+
+export function FinishesMotif({ palette }: MotifProps) {
+  const { ink } = palette;
+  return (
+    <g stroke={ink} strokeWidth={STROKE}>
+      {FINISH_SWATCHES.map((swatch, index) => (
+        <circle
+          key={swatch}
+          cx={58 + (index % 3) * 42}
+          cy={index < 3 ? 78 : 120}
+          r="16"
+          fill={swatch}
+        />
+      ))}
+      <Cota x1={42} y1={150} x2={158} y2={150} color={ink} />
+    </g>
+  );
+}
+
+export function LeafletMotif({ palette }: MotifProps) {
+  const { ink, accent } = palette;
+  return (
+    <g fill="none" stroke={ink} strokeWidth={STROKE}>
+      <path d="M62 46 H 122 L138 62 V 154 H 62 Z" />
+      <path d="M122 46 V 62 H 138" />
+      <path d="M74 78 H 126 M74 90 H 126 M74 102 H 108" />
+      <path d="M78 118 L96 130 L78 142 Z" fill={accent} />
+      <path d="M100 118 L118 130 L100 142 Z" fill={accent} />
+    </g>
+  );
+}

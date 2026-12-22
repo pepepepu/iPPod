@@ -44,7 +44,6 @@ export function AboutScreen({
               imageUrl={activeBioTrack.imageSrc}
               title={activeBioTrack.label}
               size={78}
-              mobileSize={56}
             />
             <S.InfoTitleBlock>
               <h2>{homeContent.about.title}</h2>

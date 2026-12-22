@@ -59,7 +59,6 @@ export function AlbumScreen({
             coverId={activeTrack.id}
             title={activeTrack.title}
             size={122}
-            mobileSize={64}
           />
           <S.PreviewTitle>{activeTrack.title}</S.PreviewTitle>
           <S.PreviewSubtitle>{activeTrack.contextLabel}</S.PreviewSubtitle>

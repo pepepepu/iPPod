@@ -157,7 +157,6 @@ export interface JewelCaseProps {
   imageUrl?: string;
   title?: string;
   size: number;
-  mobileSize?: number;
   reflection?: boolean;
   className?: string;
 }
@@ -167,12 +166,11 @@ export function JewelCase({
   imageUrl,
   title,
   size,
-  mobileSize,
   reflection = true,
   className,
 }: JewelCaseProps) {
   return (
-    <S.CaseRoot $size={size} $mobileSize={mobileSize ?? size} className={className}>
+    <S.CaseRoot $size={size} className={className}>
       <S.CaseBody>
         <S.ArtWindow>
           <CoverArt coverId={coverId} imageUrl={imageUrl} title={title} />

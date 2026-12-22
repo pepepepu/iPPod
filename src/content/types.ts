@@ -6,7 +6,8 @@ export type ScreenId =
   | 'album'
   | 'project-detail'
   | 'playlist'
-  | 'contact';
+  | 'contact'
+  | 'colors';
 
 export interface AnodizedFinish {
   light: string;
@@ -113,7 +114,10 @@ export interface ContactLinkItem {
 }
 
 export interface MainMenuItem {
-  id: Exclude<ScreenId, 'home' | 'album' | 'project-detail'>;
+  id: Exclude<
+    ScreenId,
+    'home' | 'album' | 'project-detail' | 'colors'
+  >;
   label: string;
   previewTitle: string;
   previewSubtitle: string;
