@@ -2,7 +2,7 @@
 
 <img src="./assets/banner.png" alt="iPPod — Hardware clássico para front-end moderno" width="100%" />
 
-# `:P` iPPod — 127GB Y2K Series
+# `:P` iPPod
 ### **Firmware de Engenharia Front-End & Direção de UI/UX // Pedro Paulo (Pepe)**
 
 ![Model](https://img.shields.io/badge/MODEL-A127--Y2K-00f0ff?style=for-the-badge&labelColor=090d16)
