@@ -19,6 +19,7 @@ export interface WebViewProps {
   controlsRef: RefObject<OrbitControlsImpl | null>;
   isDeviceActive: boolean;
   isInspectMode: boolean;
+  isStageReady: boolean;
   powerStatus: PowerStatus;
   colorPreset: IPPodColorPreset;
   placedStickers: PlacedSticker[];
@@ -48,12 +49,14 @@ export interface WebViewProps {
   onNavigateScreen: (screen: ScreenId, idx?: number) => void;
   onOpenProjectDetail: (projectIdx: number) => void;
   onExecuteProjectAction: (actionIdx: number) => void;
+  onStageReady: () => void;
 }
 
 export function WebView({
   controlsRef,
   isDeviceActive,
   isInspectMode,
+  isStageReady,
   powerStatus,
   colorPreset,
   placedStickers,
@@ -83,6 +86,7 @@ export function WebView({
   onNavigateScreen,
   onOpenProjectDetail,
   onExecuteProjectAction,
+  onStageReady,
 }: WebViewProps) {
   return (
     <S.ViewportContainer>
@@ -91,6 +95,7 @@ export function WebView({
 
       <StudioStage3D
         controlsRef={controlsRef}
+        isStageReady={isStageReady}
         isDeviceActive={isDeviceActive}
         isInspectMode={isInspectMode}
         powerStatus={powerStatus}
@@ -120,6 +125,7 @@ export function WebView({
         onNavigateScreen={onNavigateScreen}
         onOpenProjectDetail={onOpenProjectDetail}
         onExecuteProjectAction={onExecuteProjectAction}
+        onStageReady={onStageReady}
       />
 
       <StickerAlbum

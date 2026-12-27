@@ -13,6 +13,7 @@ import type {
 } from '../../content/homeContent';
 import { DeviceBody } from '../DeviceBody';
 import type { PowerStatus } from '../ScreenArea';
+import { StageReadySignal } from './StageReadySignal';
 import { StageShadow } from './StageShadow';
 import * as S from './styles';
 
@@ -20,6 +21,7 @@ export interface StudioStage3DProps {
   controlsRef: RefObject<OrbitControlsImpl | null>;
   isDeviceActive: boolean;
   isInspectMode: boolean;
+  isStageReady: boolean;
   powerStatus: PowerStatus;
   colorPreset: IPPodColorPreset;
   currentScreen: ScreenId;
@@ -47,12 +49,14 @@ export interface StudioStage3DProps {
   onNavigateScreen: (screen: ScreenId, idx?: number) => void;
   onOpenProjectDetail: (projectIdx: number) => void;
   onExecuteProjectAction: (actionIdx: number) => void;
+  onStageReady: () => void;
 }
 
 export function StudioStage3D({
   controlsRef,
   isDeviceActive,
   isInspectMode,
+  isStageReady,
   powerStatus,
   colorPreset,
   currentScreen,
@@ -80,6 +84,7 @@ export function StudioStage3D({
   onNavigateScreen,
   onOpenProjectDetail,
   onExecuteProjectAction,
+  onStageReady,
 }: StudioStage3DProps) {
   const floatRef = useRef<Group>(null);
   const isOrbitEnabled = !isDeviceActive || isInspectMode;
@@ -115,7 +120,7 @@ export function StudioStage3D({
   }, [isDeviceActive]);
 
   return (
-    <S.CanvasStage $isInteractive={isOrbitEnabled}>
+    <S.CanvasStage $isInteractive={isOrbitEnabled} $isReady={isStageReady}>
       <Canvas
         shadows
         camera={{ position: [0, 0, 7.6], fov: 40 }}
@@ -175,6 +180,7 @@ export function StudioStage3D({
             />
           </Float>
           <StageShadow targetRef={floatRef} isDeviceActive={isDeviceActive} />
+          <StageReadySignal onReady={onStageReady} />
         </Suspense>
 
         <OrbitControls

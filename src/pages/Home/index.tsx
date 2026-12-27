@@ -1,4 +1,5 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useCallback, useState } from 'react';
+import { StageLoader } from '../../components/StageLoader';
 import { useHome } from '../../hooks/useHome';
 import { MobileView } from '../Views/mobileView';
 import * as S from './styles';
@@ -12,6 +13,8 @@ const WebView = lazy(() =>
 );
 
 export function Home() {
+  const [isStageReady, setIsStageReady] = useState(false);
+  const handleStageReady = useCallback(() => setIsStageReady(true), []);
   const {
     controlsRef,
     isMobile,
@@ -76,41 +79,46 @@ export function Home() {
   }
 
   return (
-    <Suspense fallback={<S.ViewportContainer />}>
-      <WebView
-        controlsRef={controlsRef}
-        isDeviceActive={isDeviceActive}
-        isInspectMode={isInspectMode}
-        powerStatus={powerStatus}
-        colorPreset={colorPreset}
-        placedStickers={placedStickers}
-        pendingDrop={pendingDrop}
-        currentScreen={currentScreen}
-        selectedIndex={selectedIndex}
-        activeProjectIndex={activeProjectIndex}
-        headphonesState={headphonesState}
-        volume={volume}
-        showVolumeHud={showVolumeHud}
-        statusFeedback={statusFeedback}
-        onSelectColor={handleSelectColor}
-        onDropSticker={handleDropSticker}
-        onPlaceSticker={handlePlaceSticker}
-        onConsumeDrop={handleConsumeDrop}
-        onTogglePower={handleTogglePower}
-        onVolumeUp={handleVolumeUp}
-        onVolumeDown={handleVolumeDown}
-        onNext={handleNext}
-        onPrev={handlePrev}
-        onSelect={handleSelect}
-        onMenuBack={handleMenuBack}
-        onPlayPause={handlePlayPause}
-        onOpenPlaylist={openPlaylist}
-        onHeadphonesPlugged={handleHeadphonesPlugged}
-        onHoverIndex={setSelectedIndex}
-        onNavigateScreen={navigateToScreen}
-        onOpenProjectDetail={handleOpenProjectDetail}
-        onExecuteProjectAction={executeProjectAction}
-      />
-    </Suspense>
+    <>
+      <Suspense fallback={<S.ViewportContainer />}>
+        <WebView
+          controlsRef={controlsRef}
+          isStageReady={isStageReady}
+          isDeviceActive={isDeviceActive}
+          isInspectMode={isInspectMode}
+          powerStatus={powerStatus}
+          colorPreset={colorPreset}
+          placedStickers={placedStickers}
+          pendingDrop={pendingDrop}
+          currentScreen={currentScreen}
+          selectedIndex={selectedIndex}
+          activeProjectIndex={activeProjectIndex}
+          headphonesState={headphonesState}
+          volume={volume}
+          showVolumeHud={showVolumeHud}
+          statusFeedback={statusFeedback}
+          onSelectColor={handleSelectColor}
+          onDropSticker={handleDropSticker}
+          onPlaceSticker={handlePlaceSticker}
+          onConsumeDrop={handleConsumeDrop}
+          onTogglePower={handleTogglePower}
+          onVolumeUp={handleVolumeUp}
+          onVolumeDown={handleVolumeDown}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          onSelect={handleSelect}
+          onMenuBack={handleMenuBack}
+          onPlayPause={handlePlayPause}
+          onOpenPlaylist={openPlaylist}
+          onHeadphonesPlugged={handleHeadphonesPlugged}
+          onHoverIndex={setSelectedIndex}
+          onNavigateScreen={navigateToScreen}
+          onOpenProjectDetail={handleOpenProjectDetail}
+          onExecuteProjectAction={executeProjectAction}
+          onStageReady={handleStageReady}
+        />
+      </Suspense>
+      <StageLoader isReady={isStageReady} />
+    </>
   );
 }
