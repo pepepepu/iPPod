@@ -3,17 +3,17 @@
 <img src="./assets/banner.png" alt="iPPod — Hardware clássico para front-end moderno" width="100%" />
 
 # `:P` iPPod
-### **Firmware de Engenharia Front-End & Direção de UI/UX // Pedro Paulo (Pepe)**
+### **Design Engineer // Pedro Paulo (Pepe)**
 
 ![Model](https://img.shields.io/badge/MODEL-A127--Y2K-00f0ff?style=for-the-badge&labelColor=090d16)
 ![Storage](https://img.shields.io/badge/STORAGE-127GB-39ff14?style=for-the-badge&labelColor=090d16)
 ![Interface](https://img.shields.io/badge/DOCK-30--PIN_USB_2.0-ff007f?style=for-the-badge&labelColor=090d16)
 ![Engine](https://img.shields.io/badge/WEBGL-THREE.JS_%2B_R3F-3b82f6?style=for-the-badge&labelColor=090d16)
 
-[Experiência 3D](https://ippod.vercel.app) · [Versão Rápida](https://ippod.vercel.app/rapido)
+[Experiência 3D](https://ippod.vercel.app) · [Versão Rápida](https://ippod.vercel.app/rapido) · [English](https://ippod.vercel.app/en)
 
 <p align="center">
-  <i>"Operando entre código e direção visual: interfaces digitais com estética afiada, velocidade de resposta e memória afetiva."</i>
+  <i>"Desenho e construo produtos digitais com identidade própria, da direção de arte ao deploy."</i>
 </p>
 
 </div>
@@ -26,7 +26,7 @@ O **iPPod** é um portfólio interativo tridimensional inspirado nos clássicos 
 
 Quando desligado no Desktop, o **iPPod** flutua em um estúdio 3D onde pode ser girado em 360°, trocado de cor e customizado com adesivos holográficos que dobram na curvatura da carcaça e reagem à luz. Ao apertar **`[P]`** (ou o botão físico de *Power* na lateral do chassi), a câmera aproxima o dispositivo, o sistema executa a sequência de boot `:P` e libera a navegação completa pela **Click Wheel**.
 
-Para leitura imediata existe a **Versão Rápida** em [`/rapido`](https://ippod.vercel.app/rapido): um encarte editorial 100% tipográfico, no formato de *lyric book*, com todas as faixas, a ficha técnica e o contato direto, sem 3D.
+Para leitura imediata existe a **Versão Rápida** em [`/rapido`](https://ippod.vercel.app/rapido): um encarte editorial 100% tipográfico, no formato de *lyric book*, com todas as faixas, a ficha técnica e o contato direto, sem 3D. A mesma página existe em inglês em [`/en`](https://ippod.vercel.app/en).
 
 > *O iPPod é um projeto pessoal, sem fins lucrativos, inspirado nos tocadores de música portáteis dos anos 2000. Não possui vínculo, afiliação ou endosso da Apple Inc.*
 
@@ -43,7 +43,7 @@ Para leitura imediata existe a **Versão Rápida** em [`/rapido`](https://ippod.
 * **Modo de Visualização com a Tela Ligada:** Com o iPPod ligado, a tecla **`[V]`** afasta a câmera e libera o giro livre do chassi mantendo o LCD aceso exatamente na tela em que você parou. A Click Wheel e a navegação ficam travadas para evitar cliques acidentais, a troca de cor continua ativa e, ao apertar **`[V]`** de novo, o aparelho volta suavemente para a frente.
 * **Barra de Status & Controles do Estúdio:** Dica contextual no canto superior esquerdo, assinatura *Powered by Pedro Paulo* no canto superior direito e uma barra de atalhos em alumínio escovado na base da tela enquanto o aparelho está ligado.
 * **Dual View Responsiva:** Palco WebGL 3D completo no Desktop e aparelho virtual em tela cheia no Mobile, com gestos circulares de toque na *Click Wheel*.
-* **Versão Rápida (`/rapido`):** Encarte tipográfico pré-renderizado, organizado como o *lyric book* de um álbum, com as faixas separadas por disco, ficha técnica, nota do autor e links de contato.
+* **Versão Rápida (`/rapido` e `/en`):** Encarte tipográfico pré-renderizado em português e inglês, organizado como o *lyric book* de um álbum, com quatro faixas em destaque, as demais separadas por disco, ficha técnica, nota do autor e links de contato.
 
 ---
 
@@ -64,17 +64,17 @@ Para leitura imediata existe a **Versão Rápida** em [`/rapido`](https://ippod.
 
 ## 💽 04. DISCOGRAFIA // FAIXAS NO SISTEMA (`12 TRACKS`)
 
-1. **`CD-01 // BILLS`** — *bills.*: PWA para organizar as contas da casa com rateio proporcional à renda, parcelas, assinaturas, agenda de vencimentos e lembretes por e-mail.
-2. **`CD-02 // AURA`** — *aura*: Escolha uma música, duas ou três: o som e as cores da capa viram luz viva, um arquétipo e um cartão para compartilhar.
-3. **`CD-03 // GAP`** — *gap[ ]*: Editor de fotos que recorta imagens em pedaços e encaixa esses recortes no meio do texto, como numa composição tipográfica.
-4. **`CD-04 // MEDIA`** — *media .*: Conceito de painel que junta música, cinema e referências visuais a partir do que você costuma ouvir.
-5. **`CD-05 // LP-PRO`** — *landingPPage*: Landing page com animações em GSAP que acompanham a rolagem e um visual enxuto, pensado para converter.
-6. **`CD-06 // ZINE`** — *Zine*: Editor inspirado nos fanzines dos anos 2000, com colagem com cara de xerox e arquivo pronto para imprimir.
-7. **`CD-07 // CAFE`** — *Café com Case (LAWD/UFS)*: Site da 13ª edição do Café com Case na UFS, feito junto com a LAWD.
+1. **`CD-01 // BILLS`** — *bills.*: Tira as contas da casa da planilha e divide tudo de forma proporcional à renda de cada morador. Parcelas, assinaturas e vencimentos ficam num só lugar, com lembretes por e-mail.
+2. **`CD-02 // AURA`** — *aura*: Escolha uma música, duas ou três: o som e as cores da capa viram luz viva, um arquétipo e um cartão para compartilhar. A mesma escolha gera sempre a mesma aura, e não precisa de cadastro.
+3. **`CD-03 // GAP`** — *gap[ ]*: Editor para quem quer fazer colagem com cara de zine sem brigar com camadas e modelos prontos. Você recorta a foto, e o pedaço que saiu vai parar no meio da frase.
+4. **`CD-04 // MEDIA`** — *media .*: Conceito de painel para quem quer ver os próprios gostos culturais reunidos. Parte do que você costuma ouvir e junta música, cinema e referências visuais.
+5. **`CD-05 // LP-PRO`** — *landingPPage*: Modelo de landing page para profissionais como médicos, advogados e arquitetos. O visual é enxuto, e as animações em GSAP acompanham a rolagem.
+6. **`CD-06 // ZINE`** — *Zine*: Transforma até 8 fotos em uma revistinha feita com uma única folha A4, sem cola nem grampos. O app monta as páginas na ordem certa e entrega um PDF pronto para imprimir.
+7. **`CD-07 // CAFE`** — *Café com Case (LAWD/UFS)*: Site da 13ª edição do Café com Case, evento da Universidade Federal de Sergipe.
 8. **`CD-08 // SGD`** — *Projeto SGD (EBSERH/UFS/FAPESE)*: Sistema para organizar demandas, entregas e faturamento de projetos hospitalares e acadêmicos.
-9. **`CD-09 // PORTAL`** — *Portal do Servidor (SEAD/ZDoc)*: O portal dos servidores públicos de Sergipe, com contracheque, requerimentos, benefícios e outros serviços num só lugar.
-10. **`CD-10 // MOBILE`** — *Servidor.SE (SEAD/ZDoc)*: A versão para celular do Portal do Servidor, com carteira funcional digital, avisos e atalhos.
-11. **`CD-11 // AGENDA`** — *AgendaFÁCIL (SEAD/ZDoc)*: Agendamento de atendimento nas unidades do CEAC em Sergipe, feito para ser claro e acessível.
+9. **`CD-09 // PORTAL`** — *Portal do Servidor (SEAD/ZDoc)*: O portal dos servidores públicos de Sergipe, com contracheque, requerimentos, benefícios e outros serviços.
+10. **`CD-10 // MOBILE`** — *Servidor.SE (SEAD/ZDoc)*: O Portal do Servidor no celular, com carteira funcional digital, avisos e atalhos.
+11. **`CD-11 // AGENDA`** — *AgendaFÁCIL (SEAD/ZDoc)*: Agendamento de atendimento nas unidades do CEAC, em Sergipe.
 12. **`CD-12 // ADMIN`** — *AgendaADMIN (SEAD/ZDoc)*: Painel da equipe do CEAC para controlar vagas, guichês, unidades e os números do atendimento.
 
 ---

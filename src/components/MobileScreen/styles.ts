@@ -410,6 +410,23 @@ export const EntryText = styled.p`
   }
 `;
 
+export const HighlightList = styled.dl`
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+
+  dt {
+    color: ${metaColor};
+  }
+
+  dd {
+    color: ${textColor};
+  }
+`;
+
 export const GroupBar = styled.h2`
   position: sticky;
   top: 0;

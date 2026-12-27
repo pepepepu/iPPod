@@ -63,6 +63,12 @@ export interface ProjectAlbum {
   imageSrc?: string;
 }
 
+export interface ProjectHighlights {
+  part: string;
+  decision?: string;
+  result: string;
+}
+
 export interface ProjectItem {
   id: string;
   trackNumber: string;
@@ -70,6 +76,7 @@ export interface ProjectItem {
   contextLabel: string;
   title: string;
   description: string;
+  highlights?: ProjectHighlights;
   tags: string[];
   y2kGradient: string;
   discCode: string;

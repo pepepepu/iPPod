@@ -20,7 +20,9 @@ import {
   SPOTIFY_PLAYLIST_URL,
   getAlbumIndexForProject,
   getAlbumProjects,
+  getHighlightRows,
   getProjectDetailActions,
+  highlightLabels,
   homeContent,
   spotifyPlaylistContent,
   type IPPodColorPreset,
@@ -434,6 +436,7 @@ function ProjectPanel({
 >) {
   const project =
     homeContent.projects[activeProjectIndex] ?? homeContent.projects[0];
+  const highlights = getHighlightRows(project.highlights, highlightLabels);
 
   return (
     <Pane
@@ -456,6 +459,16 @@ function ProjectPanel({
       <S.Article>
         <S.EntryText>{project.description}</S.EntryText>
         <S.EntryMeta>{project.tags.join(' · ')}</S.EntryMeta>
+        {highlights.length > 0 && (
+          <S.HighlightList>
+            {highlights.map((item) => (
+              <div key={item.key}>
+                <dt>{item.label}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </S.HighlightList>
+        )}
       </S.Article>
       <S.ActionList>
         {getProjectDetailActions(project).map((action, idx) => {

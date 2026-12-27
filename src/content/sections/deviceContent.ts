@@ -202,7 +202,7 @@ export const mainMenuContent: MainMenuItem[] = [
     id: 'about',
     label: 'Sobre Mim',
     previewTitle: 'Pedro Paulo',
-    previewSubtitle: 'Desenvolvedor front-end e designer de UI/UX em Sergipe',
+    previewSubtitle: 'Design Engineer em Sergipe',
     y2kGradient:
       'linear-gradient(135deg, #00f0ff 0%, #0066ff 50%, #0a1128 100%)',
   },

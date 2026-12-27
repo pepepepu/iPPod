@@ -11,7 +11,9 @@ import {
 import {
   getAlbumIndexForProject,
   getAlbumProjects,
+  getHighlightRows,
   getProjectDetailActions,
+  highlightLabels,
   projectAlbumsContent,
   projectsContent,
 } from './sections/projectsContent';
@@ -41,7 +43,9 @@ export {
   getCoverArtSpec,
   getAlbumIndexForProject,
   getAlbumProjects,
+  getHighlightRows,
   getProjectDetailActions,
+  highlightLabels,
   spotifyPlaylistContent,
 };
 

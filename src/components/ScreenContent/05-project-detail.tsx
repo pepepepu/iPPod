@@ -1,6 +1,8 @@
 import { BsChevronRight, BsLink45Deg } from 'react-icons/bs';
 import {
+  getHighlightRows,
   getProjectDetailActions,
+  highlightLabels,
   homeContent,
 } from '../../content/homeContent';
 import { JewelCase } from '../AlbumCover';
@@ -24,6 +26,7 @@ export function ProjectDetailScreen({
   const proj =
     homeContent.projects[activeProjectIndex] || homeContent.projects[0];
   const actions = getProjectDetailActions(proj);
+  const highlights = getHighlightRows(proj.highlights, highlightLabels);
 
   return (
     <S.FullScreenBody>
@@ -47,6 +50,17 @@ export function ProjectDetailScreen({
       <S.InfoMetaLine>{proj.tags.join(' · ')}</S.InfoMetaLine>
       <S.InfoRule />
       <S.InfoBody>{proj.description}</S.InfoBody>
+
+      {highlights.length > 0 && (
+        <S.HighlightList>
+          {highlights.map((item) => (
+            <div key={item.key}>
+              <dt>{item.label}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </S.HighlightList>
+      )}
 
       <S.ActionButtonsList>
         {actions.map((act, idx) => (

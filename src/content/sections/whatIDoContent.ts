@@ -20,7 +20,7 @@ export const whatIDoContent = {
       id: 'topic-frontend',
       label: 'Front-End',
       subtitle: 'Interfaces para web e mobile',
-      tools: 'React · React Native · TypeScript · Vue.js · Angular · Swift',
+      tools: 'React · React Native · TypeScript',
       description:
         'Transformo layouts em componentes limpos e reaproveitáveis, com tipagem, boa performance e o mesmo cuidado na web, no iOS e no Android.',
       y2kGradient:
@@ -31,10 +31,10 @@ export const whatIDoContent = {
     {
       id: 'topic-backend',
       label: 'Back-End',
-      subtitle: 'APIs, bancos de dados e linguagem natural',
-      tools: 'Nest.js · Python · PHP e Laravel · PostgreSQL · Docker',
+      subtitle: 'APIs e bancos de dados',
+      tools: 'Node.js · Express · Prisma · PostgreSQL · Docker',
       description:
-        'Monto APIs REST, modelo bancos relacionais e uso Python para processar texto quando o projeto pede.',
+        'Monto APIs REST e modelo bancos relacionais. A API do bills. é feita com Node.js, Express e Prisma.',
       y2kGradient:
         'linear-gradient(135deg, #39ff14 0%, #059669 55%, #06281e 100%)',
       level: 88,

@@ -1,4 +1,4 @@
-import type { ProjectAlbum, ProjectItem } from "../types";
+import type { ProjectAlbum, ProjectHighlights, ProjectItem } from "../types";
 
 export type PortfolioProjectItem = ProjectItem & {
   landingUrl?: string;
@@ -13,7 +13,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "Projeto autoral · PWA de finanças da casa",
     title: "bills.",
     description:
-      "PWA para organizar as contas da casa com rateio proporcional à renda, parcelas, assinaturas, agenda de vencimentos e lembretes por e-mail.",
+      "Tira as contas da casa da planilha e divide tudo de forma proporcional à renda de cada morador. Parcelas, assinaturas e vencimentos ficam num só lugar, com lembretes por e-mail.",
     tags: ["React", "TypeScript", "Styled Components", "Motion", "PWA"],
     y2kGradient:
       "linear-gradient(135deg, #ff3e9a 0%, #6366f1 52%, #0f172a 100%)",
@@ -32,7 +32,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "Projeto autoral · Leitura visual de músicas",
     title: "aura",
     description:
-      "Escolha uma música, duas ou três: o som e as cores da capa viram luz viva, um arquétipo e um cartão para compartilhar.",
+      "Escolha uma música, duas ou três: o som e as cores da capa viram luz viva, um arquétipo e um cartão para compartilhar. A mesma escolha gera sempre a mesma aura, e não precisa de cadastro.",
     tags: ["React", "TypeScript", "Web Audio", "Canvas 2D", "GSAP"],
     y2kGradient:
       "linear-gradient(135deg, #ff007f 0%, #7928ca 48%, #00f0ff 100%)",
@@ -48,7 +48,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "Projeto autoral · Editor de imagem experimental",
     title: "gap[ ]",
     description:
-      "Um editor de fotos que recorta imagens em pedaços e encaixa esses recortes no meio do texto, como numa composição tipográfica.",
+      "Editor para quem quer fazer colagem com cara de zine sem brigar com camadas e modelos prontos. Você recorta a foto, e o pedaço que saiu vai parar no meio da frase.",
     tags: ["React", "TypeScript", "UI/UX", "Canvas API"],
     y2kGradient:
       "linear-gradient(135deg, #39ff14 0%, #3b82f6 48%, #0f172a 100%)",
@@ -64,7 +64,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "Projeto autoral · Painel de referências culturais",
     title: "media .",
     description:
-      "Conceito de painel que junta música, cinema e referências visuais a partir do que você costuma ouvir.",
+      "Conceito de painel para quem quer ver os próprios gostos culturais reunidos. Parte do que você costuma ouvir e junta música, cinema e referências visuais.",
     tags: ["Product Design", "UX/UI", "Figma", "Branding"],
     y2kGradient:
       "linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #1d3557 100%)",
@@ -80,7 +80,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "Projeto autoral · Landing page",
     title: "landingPPage",
     description:
-      "Landing page com animações em GSAP que acompanham a rolagem e um visual enxuto, pensado para converter.",
+      "Modelo de landing page para profissionais como médicos, advogados e arquitetos. O visual é enxuto, e as animações em GSAP acompanham a rolagem.",
     tags: ["React", "GSAP", "TypeScript", "UI/UX", "Styled Components"],
     y2kGradient:
       "linear-gradient(135deg, #39ff14 0%, #00b4d8 52%, #03045e 100%)",
@@ -96,8 +96,8 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "Projeto autoral · Editor de fanzines",
     title: "Zine",
     description:
-      "Editor inspirado nos fanzines dos anos 2000: colagem com cara de xerox e arquivo pronto para imprimir.",
-    tags: ["React", "GSAP", "TypeScript", "UI/UX", "PDF"],
+      "Transforma até 8 fotos em uma revistinha feita com uma única folha A4, sem cola nem grampos. O app monta as páginas na ordem certa e entrega um PDF pronto para imprimir.",
+    tags: ["React", "Motion", "TypeScript", "UI/UX", "PDF"],
     y2kGradient:
       "linear-gradient(135deg, #ffbe0b 0%, #ff006e 52%, #3a0ca3 100%)",
     discCode: "AUT-06",
@@ -112,8 +112,13 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "LAWD e UFS · Site de evento",
     title: "Café com Case",
     description:
-      "Site da 13ª edição do Café com Case na UFS, feito junto com a LAWD.",
-    tags: ["React", "UI/UX Design", "Motion", "LAWD"],
+      "Site da 13ª edição do Café com Case, evento da Universidade Federal de Sergipe.",
+    highlights: {
+      part:
+        "Versão mobile e responsividade do site, pela LAWD, a partir de protótipo fechado.",
+      result: "Site do evento publicado e divulgado.",
+    },
+    tags: ["React", "Motion", "LAWD"],
     y2kGradient:
       "linear-gradient(135deg, #fb923c 0%, #db2777 55%, #1f122b 100%)",
     discCode: "UFS-01",
@@ -128,6 +133,14 @@ export const projectsContent: PortfolioProjectItem[] = [
     title: "Projeto SGD",
     description:
       "Sistema para organizar demandas, entregas e faturamento de projetos hospitalares e acadêmicos.",
+    highlights: {
+      part:
+        "Frontend Lead e único front-end: prototipação, design de interface e desenvolvimento até a v3.0.",
+      decision:
+        "Visual limpo com glassmorphism, arquitetura organizada e componentização.",
+      result:
+        "Sistema em uso interno, com desenvolvimento em andamento.",
+    },
     tags: ["React", "TypeScript", "Faturamento", "UI/UX"],
     y2kGradient:
       "linear-gradient(135deg, #f43f5e 0%, #9333ea 52%, #0f172a 100%)",
@@ -142,7 +155,15 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "SEAD e ZDoc · Plataforma web",
     title: "Portal do Servidor",
     description:
-      "O portal dos servidores públicos de Sergipe: contracheque, requerimentos, benefícios e outros serviços num só lugar.",
+      "O portal dos servidores públicos de Sergipe, com contracheque, requerimentos, benefícios e outros serviços.",
+    highlights: {
+      part:
+        "Remodelação completa e nova interface (v2.0 e v3.0), com modo administrador, notícias e eventos anuais.",
+      decision:
+        "Estrutura modular com Bento Grids para organizar o sistema e escalar novas funcionalidades.",
+      result:
+        "Inscrições e comprovantes da Corrida do Servidor de 2025 e 2026 feitos pelo portal.",
+    },
     tags: ["React", "TypeScript", "UI/UX", "GovTech"],
     y2kGradient:
       "linear-gradient(135deg, #38bdf8 0%, #1d4ed8 55%, #0f172a 100%)",
@@ -157,7 +178,14 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "SEAD e ZDoc · App para iOS e Android",
     title: "Servidor.SE",
     description:
-      "A versão para celular do Portal do Servidor, com carteira funcional digital, avisos e atalhos.",
+      "O Portal do Servidor no celular, com carteira funcional digital, avisos e atalhos.",
+    highlights: {
+      part:
+        "Concepção inicial e identidade visual completa do aplicativo: cores, fontes e transições.",
+      decision:
+        "Interface voltada para consulta rápida e fácil acesso por usuários mais experientes.",
+      result: "Aplicativo divulgado e adotado pelos servidores.",
+    },
     tags: ["React Native", "TypeScript", "Mobile UI", "iOS & Android"],
     y2kGradient:
       "linear-gradient(135deg, #00f0ff 0%, #3b82f6 50%, #1e1b4b 100%)",
@@ -172,7 +200,15 @@ export const projectsContent: PortfolioProjectItem[] = [
     contextLabel: "SEAD e ZDoc · Agendamento para o cidadão",
     title: "AgendaFÁCIL",
     description:
-      "Agendamento de atendimento nas unidades do CEAC em Sergipe, feito para ser claro e acessível.",
+      "Agendamento de atendimento nas unidades do CEAC, em Sergipe.",
+    highlights: {
+      part:
+        "Aplicação web do cidadão criada do zero, separada do painel administrativo, em um fluxo direto de três etapas.",
+      decision:
+        "Manter a identidade visual das aplicações da SEAD para garantir consistência e fluidez.",
+      result:
+        "Implantado no sistema de agendamento do CEAC em Sergipe.",
+    },
     tags: ["React", "TypeScript", "UI/UX", "Serviço Público"],
     y2kGradient:
       "linear-gradient(135deg, #4ade80 0%, #0284c7 55%, #0f172a 100%)",
@@ -188,6 +224,13 @@ export const projectsContent: PortfolioProjectItem[] = [
     title: "AgendaADMIN",
     description:
       "Painel da equipe do CEAC para controlar vagas, guichês, unidades e os números do atendimento.",
+    highlights: {
+      part:
+        "Concepção, prototipação e nova interface do painel, além da implantação e do treinamento em Aracaju.",
+      decision:
+        "Estender a identidade visual das demais aplicações para um sistema com múltiplos papéis e regras.",
+      result: "Implantado nos CEACs de Sergipe.",
+    },
     tags: ["React", "TypeScript", "Dashboard", "Front-End"],
     y2kGradient:
       "linear-gradient(135deg, #a855f7 0%, #4f46e5 52%, #090d16 100%)",
@@ -218,9 +261,8 @@ export const projectAlbumsContent: ProjectAlbum[] = [
     id: "expediente",
     title: "Expediente",
     artist: "Pedro Paulo feat. SEAD / ZDoc",
-    credits:
-      "Sistemas do serviço público de Sergipe, feitos em horário comercial",
-    year: "9 ÀS 18",
+    credits: "Sistemas do serviço público de Sergipe",
+    year: "ATÉ AS 13H",
     projectIds: [
       "portal-do-servidor",
       "servidor-se-mobile",
@@ -229,6 +271,23 @@ export const projectAlbumsContent: ProjectAlbum[] = [
     ],
   },
 ];
+
+export const highlightLabels: Record<keyof ProjectHighlights, string> = {
+  part: "Minha parte",
+  decision: "Decisão",
+  result: "Resultado",
+};
+
+export function getHighlightRows(
+  highlights: ProjectHighlights | undefined,
+  labels: Record<keyof ProjectHighlights, string>,
+) {
+  const keys = ["part", "decision", "result"] as const;
+  return keys.flatMap((key) => {
+    const text = highlights?.[key];
+    return text ? [{ key, label: labels[key], text }] : [];
+  });
+}
 
 export function getAlbumProjects(album: ProjectAlbum) {
   return album.projectIds

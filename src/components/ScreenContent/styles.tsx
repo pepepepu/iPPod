@@ -216,6 +216,29 @@ export const InfoRow = styled.div`
   }
 `;
 
+export const HighlightList = styled.dl`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  > div {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.36;
+  }
+
+  dt {
+    color: #5a6578;
+  }
+
+  dd {
+    min-width: 0;
+    color: #1f2633;
+  }
+`;
+
 export const ActionBar = styled.div`
   display: flex;
   align-items: center;
