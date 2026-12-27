@@ -8,7 +8,6 @@ export default defineConfig({
     strictPort: true,
   },
   ssr: {
-    // Usado só na pré-renderização da /rapido (scripts/prerender.mjs).
     noExternal: ["styled-components"],
   },
 });

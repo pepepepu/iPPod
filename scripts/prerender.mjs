@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, quickMeta, personJsonLd } = await import(
+const { renderPages, alternates } = await import(
   pathToFileURL(path.join(ssrDir, 'prerender.js')).href
 );
 
@@ -17,16 +17,20 @@ const escapeAttr = (value) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-const m = Object.fromEntries(
-  Object.entries(quickMeta).map(([key, value]) => [key, escapeAttr(value)])
-);
+const alternateLinks = [
+  ...alternates,
+  { lang: 'x-default', url: alternates[0].url },
+]
+  .map(({ lang, url }) => `<link rel="alternate" hreflang="${lang}" href="${url}" />`)
+  .join('\n  ');
 
-const seo = `<!-- seo:start -->
+const buildSeo = (m, jsonLd) => `<!-- seo:start -->
   <title>${m.title}</title>
   <meta name="description" content="${m.description}" />
   <link rel="canonical" href="${m.url}" />
+  ${alternateLinks}
   <meta property="og:type" content="profile" />
-  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale" content="${m.ogLocale}" />
   <meta property="og:site_name" content="iPPod" />
   <meta property="og:title" content="${m.title}" />
   <meta property="og:description" content="${m.description}" />
@@ -40,28 +44,35 @@ const seo = `<!-- seo:start -->
   <meta name="twitter:title" content="${m.title}" />
   <meta name="twitter:description" content="${m.description}" />
   <meta name="twitter:image" content="${m.image}" />
-  <script type="application/ld+json">${JSON.stringify(personJsonLd()).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
   <!-- seo:end -->`;
 
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
-const { html, styleTags } = render();
+const htmlLang = '<html lang="pt-BR">';
 
 const seoBlock = /<!-- seo:start -->[\s\S]*?<!-- seo:end -->/;
 const rootDiv = '<div id="root"></div>';
 const noscript = /\s*<noscript>[\s\S]*?<\/noscript>/;
 
-if (!seoBlock.test(template) || !template.includes(rootDiv)) {
-  throw new Error('index.html sem os marcadores esperados (seo:start/seo:end ou #root).');
+if (!seoBlock.test(template) || !template.includes(rootDiv) || !template.includes(htmlLang)) {
+  throw new Error('index.html sem os marcadores esperados (seo:start/seo:end, #root ou lang).');
 }
 
-const page = template
-  .replace(', viewport-fit=cover', '')
-  .replace(seoBlock, seo)
-  .replace('</head>', `${styleTags}\n</head>`)
-  .replace(noscript, '')
-  .replace(rootDiv, `<div id="root">${html}</div>`);
+for (const { html, styleTags, meta, jsonLd } of renderPages()) {
+  const escapedMeta = Object.fromEntries(
+    Object.entries(meta).map(([key, value]) => [key, escapeAttr(value)])
+  );
+  const page = template
+    .replace(htmlLang, `<html lang="${meta.lang}">`)
+    .replace(', viewport-fit=cover', '')
+    .replace(seoBlock, () => buildSeo(escapedMeta, jsonLd))
+    .replace('</head>', () => `${styleTags}\n</head>`)
+    .replace(noscript, '')
+    .replace(rootDiv, () => `<div id="root">${html}</div>`);
+  const fileName = `${meta.path.slice(1)}.html`;
 
-await writeFile(path.join(distDir, 'rapido.html'), page);
+  await writeFile(path.join(distDir, fileName), page);
+  console.log(`✓ dist/${fileName} pré-renderizado`);
+}
+
 await rm(ssrDir, { recursive: true, force: true });
-
-console.log('✓ dist/rapido.html pré-renderizado');

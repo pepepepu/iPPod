@@ -239,7 +239,7 @@ export const SectionNav = styled.nav`
   }
 
   @media (max-width: 1080px) {
-    gap: 14px;
+    gap: 12px;
   }
 
   @media (max-width: 940px) {
@@ -284,6 +284,10 @@ export const BarLink = styled.a`
   @media (max-width: 520px) {
     padding: 0 6px;
     font-size: 12px;
+  }
+
+  @media (max-width: 380px) {
+    padding: 0 3px;
   }
 `;
 
@@ -895,6 +899,32 @@ export const TrackText = styled.p`
   font-size: 14.5px;
   line-height: 1.55;
   color: ${ink};
+`;
+
+export const TrackHighlights = styled.dl`
+  margin-top: 12px;
+  max-width: 52ch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+
+  > div {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+  }
+
+  dt {
+    font-weight: 600;
+    color: ${inkSoft};
+  }
+
+  dd {
+    min-width: 0;
+    color: ${ink};
+  }
 `;
 
 export const TrackStack = styled.p`

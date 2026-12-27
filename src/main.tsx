@@ -3,24 +3,29 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/reset.css';
 
 const rootElement = document.getElementById('root')!;
-const isQuickView = /^\/rapido\/?$/.test(window.location.pathname);
+const pathname = window.location.pathname.replace(/\/$/, '');
+const isQuickView = pathname === '/rapido' || pathname === '/en';
 
-// A Visualização rápida (/rapido) é uma página leve: não carrega Three.js.
-// Em produção ela chega pré-renderizada no HTML, então é hidratada.
 if (isQuickView) {
-  import('./quick/QuickApp').then(({ QuickApp }) => {
-    const app = (
-      <StrictMode>
-        <QuickApp />
-      </StrictMode>
-    );
+  Promise.all([import('./quick/QuickApp'), import('./quick/meta')]).then(
+    ([{ QuickApp }, { quickLocales }]) => {
+      const locale =
+        quickLocales.find((item) => item.path === pathname) ?? quickLocales[0];
+      const app = (
+        <StrictMode>
+          <QuickApp locale={locale} />
+        </StrictMode>
+      );
 
-    if (rootElement.hasChildNodes()) {
-      hydrateRoot(rootElement, app);
-    } else {
-      createRoot(rootElement).render(app);
-    }
-  });
+      document.documentElement.lang = locale.lang;
+
+      if (rootElement.hasChildNodes()) {
+        hydrateRoot(rootElement, app);
+      } else {
+        createRoot(rootElement).render(app);
+      }
+    },
+  );
 } else {
   import('./App.tsx').then(({ default: App }) => {
     createRoot(rootElement).render(
