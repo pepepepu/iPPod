@@ -5,7 +5,12 @@ import { quickContent, type QuickLocale } from './quickContent';
 
 type TranslatedFields = Pick<
   ProjectItem,
-  'contextLabel' | 'description' | 'highlights' | 'tags' | 'liveLabel'
+  | 'contextLabel'
+  | 'description'
+  | 'highlights'
+  | 'tags'
+  | 'liveLabel'
+  | 'caseStudyUrl'
 >;
 
 const translations: Record<string, TranslatedFields> = {
@@ -22,6 +27,7 @@ const translations: Record<string, TranslatedFields> = {
       'Pick one song, two or three: the sound and the cover colors turn into living light, an archetype and a card to share. The same pick always gives the same aura, and there is no sign-up.',
     tags: ['React', 'TypeScript', 'Web Audio', 'Canvas 2D', 'GSAP'],
     liveLabel: 'Visit site',
+    caseStudyUrl: 'https://aaauraaa.vercel.app/en/process',
   },
   gap: {
     contextLabel: 'Personal project · Experimental image editor',
@@ -100,7 +106,7 @@ const translations: Record<string, TranslatedFields> = {
       part:
         'Initial concept and full visual identity of the app: colors, typefaces and transitions.',
       decision:
-        'An interface built for quick lookups and easy access for more experienced users.',
+        'An interface built for quick lookups and easy access for older users.',
       result: 'App promoted to and adopted by public employees.',
     },
     tags: ['React Native', 'TypeScript', 'Mobile UI', 'iOS & Android'],
@@ -221,6 +227,7 @@ export const quickContentEn: QuickLocale = {
     copyFailed: "Couldn't copy",
     appStore: 'View on the App Store',
     openProject: 'Open project',
+    caseStudy: 'Case study',
     code: 'Code on GitHub',
     apiCode: 'API code',
     part: 'My part',

@@ -455,7 +455,10 @@ export function QuickView({ locale }: { locale: QuickLocale }) {
                               <S.TrackStack>
                                 {project.tags.join(' · ')}
                               </S.TrackStack>
-                              {(liveUrl || project.repoUrl || project.apiRepoUrl) && (
+                              {(liveUrl ||
+                                project.caseStudyUrl ||
+                                project.repoUrl ||
+                                project.apiRepoUrl) && (
                                 <S.TrackActions>
                                   {liveUrl && (
                                     <S.ActionLink
@@ -464,6 +467,20 @@ export function QuickView({ locale }: { locale: QuickLocale }) {
                                       rel="noopener noreferrer"
                                     >
                                       {getLiveLabel(project, ui)}
+                                      <span aria-hidden="true">↗</span>
+                                      <S.VisuallyHidden>
+                                        : {project.title}
+                                      </S.VisuallyHidden>
+                                      <NewTabHint />
+                                    </S.ActionLink>
+                                  )}
+                                  {project.caseStudyUrl && (
+                                    <S.ActionLink
+                                      href={project.caseStudyUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                    >
+                                      {ui.caseStudy}
                                       <span aria-hidden="true">↗</span>
                                       <S.VisuallyHidden>
                                         : {project.title}

@@ -70,6 +70,7 @@ export interface QuickLocale {
     copyFailed: string;
     appStore: string;
     openProject: string;
+    caseStudy: string;
     code: string;
     apiCode: string;
     part: string;
@@ -158,6 +159,7 @@ export const quickContent: QuickLocale = {
     copyFailed: 'Não deu para copiar',
     appStore: 'Ver na App Store',
     openProject: 'Abrir projeto',
+    caseStudy: 'Estudo de caso',
     code: 'Código no GitHub',
     apiCode: 'Código da API',
     part: highlightLabels.part,

@@ -23,7 +23,6 @@ export const projectsContent: PortfolioProjectItem[] = [
     landingUrl: "https://bills-landing-page.vercel.app",
     landingLabel: "Landing Page",
     repoUrl: "https://github.com/pepepepu/bills-web",
-    apiRepoUrl: "https://github.com/pepepepu/bills-api",
   },
   {
     id: "aura",
@@ -39,6 +38,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     discCode: "AUT-02",
     liveUrl: "https://aaauraaa.vercel.app",
     liveLabel: "Visitar Site",
+    caseStudyUrl: "https://aaauraaa.vercel.app/processo",
     repoUrl: "https://github.com/pepepepu/aura",
   },
   {
@@ -183,7 +183,7 @@ export const projectsContent: PortfolioProjectItem[] = [
       part:
         "Concepção inicial e identidade visual completa do aplicativo: cores, fontes e transições.",
       decision:
-        "Interface voltada para consulta rápida e fácil acesso por usuários mais experientes.",
+        "Interface voltada para consulta rápida e fácil acesso por servidores de mais idade.",
       result: "Aplicativo divulgado e adotado pelos servidores.",
     },
     tags: ["React Native", "TypeScript", "Mobile UI", "iOS & Android"],
@@ -323,6 +323,14 @@ export function getProjectDetailActions(project: PortfolioProjectItem) {
       label: project.landingLabel || "Landing Page",
       type: "live",
       url: project.landingUrl,
+    });
+  }
+
+  if (project.caseStudyUrl) {
+    actions.push({
+      label: "Estudo de caso",
+      type: "live",
+      url: project.caseStudyUrl,
     });
   }
 

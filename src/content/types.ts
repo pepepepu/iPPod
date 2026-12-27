@@ -82,6 +82,7 @@ export interface ProjectItem {
   discCode: string;
   liveUrl?: string;
   liveLabel?: string;
+  caseStudyUrl?: string;
   repoUrl?: string;
   apiRepoUrl?: string;
 }
