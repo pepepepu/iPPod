@@ -133,7 +133,7 @@ export function StudioStage3D({
         <pointLight position={[0, 3, 4]} intensity={0.4} color="#ffffff" />
 
         <Suspense fallback={null}>
-          <Environment preset="studio" />
+          <Environment files="/hdri/studio.exr" />
           <Float
             ref={floatRef}
             enabled={!isDeviceActive}
