@@ -107,10 +107,10 @@ const barcodeRects = BARS.reduce<{ x: number; rects: ReactNode[] }>(
 );
 
 function getLiveLabel(project: ProjectItem) {
-  const label = project.liveLabel?.toLowerCase() ?? '';
-  if (label.includes('behance')) return 'Ver no Behance';
-  if (label.includes('app')) return 'Ver na App Store';
-  return 'Abrir projeto';
+  if (project.liveUrl?.startsWith('https://apps.apple.com/')) {
+    return 'Ver na App Store';
+  }
+  return project.liveLabel ?? 'Abrir projeto';
 }
 
 function NewTabHint() {
@@ -433,7 +433,7 @@ export function QuickView() {
                             <S.TrackStack>
                               {project.tags.join(' · ')}
                             </S.TrackStack>
-                            {(liveUrl || project.repoUrl) && (
+                            {(liveUrl || project.repoUrl || project.apiRepoUrl) && (
                               <S.TrackActions>
                                 {liveUrl && (
                                   <S.ActionLink
@@ -456,6 +456,20 @@ export function QuickView() {
                                     rel="noopener noreferrer"
                                   >
                                     Código no GitHub
+                                    <span aria-hidden="true">↗</span>
+                                    <S.VisuallyHidden>
+                                      : {project.title}
+                                    </S.VisuallyHidden>
+                                    <NewTabHint />
+                                  </S.ActionLink>
+                                )}
+                                {project.apiRepoUrl && (
+                                  <S.ActionLink
+                                    href={project.apiRepoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    Código da API
                                     <span aria-hidden="true">↗</span>
                                     <S.VisuallyHidden>
                                       : {project.title}

@@ -14,7 +14,7 @@ export const projectsContent: PortfolioProjectItem[] = [
     title: "bills.",
     description:
       "PWA para organizar as contas da casa com rateio proporcional à renda, parcelas, assinaturas, agenda de vencimentos e lembretes por e-mail.",
-    tags: ["React", "TypeScript", "Styled Components", "GSAP", "PWA"],
+    tags: ["React", "TypeScript", "Styled Components", "Motion", "PWA"],
     y2kGradient:
       "linear-gradient(135deg, #ff3e9a 0%, #6366f1 52%, #0f172a 100%)",
     discCode: "AUT-01",
@@ -22,16 +22,18 @@ export const projectsContent: PortfolioProjectItem[] = [
     liveLabel: "Abrir App",
     landingUrl: "https://bills-landing-page.vercel.app",
     landingLabel: "Landing Page",
+    repoUrl: "https://github.com/pepepepu/bills-web",
+    apiRepoUrl: "https://github.com/pepepepu/bills-api",
   },
   {
     id: "aura",
     trackNumber: "02",
     albumId: "autorais",
-    contextLabel: "Projeto autoral · Visualizador de música",
+    contextLabel: "Projeto autoral · Leitura visual de músicas",
     title: "aura",
     description:
-      "Lê o que você está ouvindo no Spotify pelo Last.fm e transforma a música numa aura de cores que muda em tempo real.",
-    tags: ["React", "TypeScript", "GSAP", "Last.fm API"],
+      "Escolha uma música, duas ou três: o som e as cores da capa viram luz viva, um arquétipo e um cartão para compartilhar.",
+    tags: ["React", "TypeScript", "Web Audio", "Canvas 2D", "GSAP"],
     y2kGradient:
       "linear-gradient(135deg, #ff007f 0%, #7928ca 48%, #00f0ff 100%)",
     discCode: "AUT-02",
@@ -270,6 +272,14 @@ export function getProjectDetailActions(project: PortfolioProjectItem) {
       label: "Repositório GitHub",
       type: "repo",
       url: project.repoUrl,
+    });
+  }
+
+  if (project.apiRepoUrl) {
+    actions.push({
+      label: "Repositório da API",
+      type: "repo",
+      url: project.apiRepoUrl,
     });
   }
 

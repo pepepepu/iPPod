@@ -76,6 +76,7 @@ export interface ProjectItem {
   liveUrl?: string;
   liveLabel?: string;
   repoUrl?: string;
+  apiRepoUrl?: string;
 }
 
 export interface SkillHighlightItem {

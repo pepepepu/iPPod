@@ -65,7 +65,7 @@ Para leitura imediata existe a **Versão Rápida** em [`/rapido`](https://ippod.
 ## 💽 04. DISCOGRAFIA // FAIXAS NO SISTEMA (`12 TRACKS`)
 
 1. **`CD-01 // BILLS`** — *bills.*: PWA para organizar as contas da casa com rateio proporcional à renda, parcelas, assinaturas, agenda de vencimentos e lembretes por e-mail.
-2. **`CD-02 // AURA`** — *aura*: Lê o que você está ouvindo no Spotify pelo Last.fm e transforma a música numa aura de cores que muda em tempo real.
+2. **`CD-02 // AURA`** — *aura*: Escolha uma música, duas ou três: o som e as cores da capa viram luz viva, um arquétipo e um cartão para compartilhar.
 3. **`CD-03 // GAP`** — *gap[ ]*: Editor de fotos que recorta imagens em pedaços e encaixa esses recortes no meio do texto, como numa composição tipográfica.
 4. **`CD-04 // MEDIA`** — *media .*: Conceito de painel que junta música, cinema e referências visuais a partir do que você costuma ouvir.
 5. **`CD-05 // LP-PRO`** — *landingPPage*: Landing page com animações em GSAP que acompanham a rolagem e um visual enxuto, pensado para converter.
